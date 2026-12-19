@@ -4,3 +4,14 @@ export const SITE_NAME = 'Moonbloom Labs';
 export const BOOKING_EMAIL = 'michal@maxian.sk';
 export const TURNSTILE_SITEKEY = import.meta.env.PUBLIC_TURNSTILE_SITEKEY?.trim() ?? '';
 export const CF_ANALYTICS_TOKEN = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim() ?? '';
+/** Production builds hide copy that is still a [TODO]; PUBLIC_SHOW_TODOS=1 shows it (review builds). */
+export const SHOW_TODOS = !import.meta.env.PROD || import.meta.env.PUBLIC_SHOW_TODOS === '1';
+/** Renders unpublished blog drafts, always noindex. Review builds only. */
+export const SHOW_DRAFTS = import.meta.env.PUBLIC_SHOW_DRAFTS === '1';
+/**
+ * Google Tag Manager container, production builds only (dev runs send no hits). Consent Mode v2:
+ * cookies only after "Allow"; PUBLIC_GTM_ID overrides, an empty value turns tracking off.
+ */
+export const GTM_ID = import.meta.env.PROD
+  ? (import.meta.env.PUBLIC_GTM_ID ?? 'GTM-KVR9LDXZ').trim()
+  : '';

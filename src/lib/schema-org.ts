@@ -1,10 +1,11 @@
 import { SITE_URL, SITE_NAME } from '../config/site';
 import type { Dictionary } from '../i18n/dictionary';
-import { LOCALE_META, type Locale } from '../i18n/routes';
+import { LOCALE_META, SERVICE_KEYS, type Locale } from '../i18n/routes';
 import { ACTIVE_LOCALES } from '../i18n/active';
 import { plain, hasTodo } from '../i18n';
 
 export const ORG_ID = `${SITE_URL}/#org`;
+export const FOUNDER_ID = `${SITE_URL}/#founder`;
 type Json = Record<string, unknown>;
 
 const clean = (o: Json): Json =>
@@ -26,7 +27,12 @@ export function organization(d: Dictionary): Json {
     legalName: o.legal_name,
     email: o.email,
     areaServed: o.area_served,
-    founder: { '@type': 'Person', name: o.founder_name },
+    founder: {
+      '@type': 'Person',
+      '@id': FOUNDER_ID,
+      name: o.founder_name,
+      jobTitle: d.about.founder.role,
+    },
     knowsLanguage: ACTIVE_LOCALES.map((l) => LOCALE_META[l].formatLang),
   });
 }
@@ -103,4 +109,22 @@ export function webPage(
     inLanguage: LOCALE_META[locale].formatLang,
     isPartOf: { '@id': `${SITE_URL}/#website` },
   };
+}
+
+/** Full founder entity for the About page; Organization.founder points at it by @id. */
+export function person(d: Dictionary, aboutUrl: string): Json {
+  const f = d.about.founder;
+  return clean({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: f.name,
+    jobTitle: f.role,
+    description: f.body[0],
+    url: aboutUrl,
+    worksFor: { '@id': ORG_ID },
+    knowsAbout: SERVICE_KEYS.map(
+      (k) => d.home.services.cards.find((c) => c.key === k)?.title,
+    ).filter(Boolean),
+  });
 }

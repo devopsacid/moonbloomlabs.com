@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { BLOG_UI } from '../i18n/blog-ui';
+import { posts } from '../lib/blog';
+import { webPage } from '../lib/schema-org';
+import { SITE_URL, SHOW_DRAFTS } from '../config/site';
+import { BLOG_PATHS, type Locale, type PageRef } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  pageRef: PageRef;
+}
+const { locale, pageRef } = Astro.props;
+const ui = BLOG_UI[locale];
+const list = posts([locale], SHOW_DRAFTS);
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
+---
+
+<Base
+  locale={locale}
+  pageRef={pageRef}
+  title={ui.title}
+  description={ui.description}
+  ridge="dawn-50"
+  noindex={list.every((p) => p.draft)}
+  jsonld={[webPage('WebPage', ui.h1, `${SITE_URL}${BLOG_PATHS[locale]}`, locale)]}
+>
+  <section class="intro surface-night" style="padding-bottom: var(--space-8)">
+    <div class="container">
+      <h1>{ui.h1}</h1>
+      <p class="lead">{ui.intro}</p>
+    </div>
+  </section>
+  <section class="section surface-dawn" style="padding-top: var(--space-8)">
+    <div class="container">
+      <ul class="post-list reading" role="list">
+        {list.map((p) => (
+          <li>
+            <h2>
+              <a href={p.path}>{p.title}</a>
+            </h2>
+            <p class="small muted">
+              <time datetime={p.date}>{fmt.format(new Date(p.date))}</time>
+              {p.draft && <> · {ui.draft}</>}
+            </p>
+            <p>{p.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

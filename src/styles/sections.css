@@ -534,3 +534,54 @@
   margin-top: var(--space-5);
   max-width: 40rem;
 }
+
+/* Blog */
+.post-list > li + li {
+  margin-top: var(--space-8);
+}
+.post-list h2 {
+  font-size: var(--text-h3);
+  font-weight: 500;
+}
+.post-list p {
+  margin-top: var(--space-2);
+}
+.post > * + * {
+  margin-top: var(--space-4);
+}
+.post h2 {
+  font-size: var(--text-h3);
+  font-weight: 500;
+  margin-top: var(--space-8);
+}
+.post h3 {
+  margin-top: var(--space-6);
+}
+.post ul,
+.post ol {
+  padding-left: var(--space-5);
+}
+.post blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border);
+}
+/* Wide tables scroll inside themselves, never the page (360px rule). */
+.post table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.post th,
+.post td {
+  border: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+.post-related {
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+}

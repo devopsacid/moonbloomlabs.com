@@ -9,6 +9,8 @@
 #                         to ~/moonbloomlabs.com/config.php (outside the docroot), mode 600
 #   --delete-placeholder  back up remote web/index.php into ./backup/ and delete it
 #
+# Refuses to deploy pages with a visible [TODO: ...] unless ALLOW_TODOS=1 is set.
+#
 # Credentials: `pass show www.moonbloomlabs.com` (line 1) -> mode-0600 temp netrc
 # referenced from a mode-0600 curl config. The password is never echoed, never on
 # a command line, and the temp files are removed on exit.
@@ -59,6 +61,18 @@ dist="${dist%/}"
 [[ -f "$dist/index.html" ]] || die "$dist/index.html missing - is this a built site?"
 [[ -f "$dist/.htaccess" ]] || warn "$dist/.htaccess missing - redirects and security headers will not be deployed"
 [[ -f "$dist/api/contact.php" ]] || warn "$dist/api/contact.php missing - contact form endpoint will not be deployed"
+
+# Launch gate: a visible [TODO: ...] (rendered as class="todo") must not reach production by accident.
+todo_pages="$(grep -rl --include='*.html' 'class="todo"' "$dist" | sed "s|^$dist/||" | LC_ALL=C sort || true)"
+if [[ -n "$todo_pages" ]]; then
+  if [[ "${ALLOW_TODOS:-}" == "1" ]]; then
+    warn "ALLOW_TODOS=1: deploying $(wc -l <<<"$todo_pages") page(s) with visible [TODO] placeholders"
+  else
+    err "visible [TODO] placeholders in $(wc -l <<<"$todo_pages") page(s):"
+    printf '  %s\n' $todo_pages >&2
+    die "fill them in, or re-run with ALLOW_TODOS=1 to deploy them knowingly"
+  fi
+fi
 
 if (( with_config )); then
   [[ -n "${CONFIG_PHP:-}" ]] || die "--config needs CONFIG_PHP=/path/to/config.php"

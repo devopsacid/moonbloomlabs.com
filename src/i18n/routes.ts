@@ -134,13 +134,39 @@ export function servicePath(locale: Locale, key: ServiceKey): string {
   return `${PAGE_PATHS.services[locale]}${SERVICE_SLUGS[key][locale]}/`;
 }
 
+/** Blog index per locale; post paths are BLOG_PATHS[locale] + slug (see src/lib/blog.ts). */
+export const BLOG_PATHS: Record<Locale, string> = {
+  en: '/blog/',
+  cs: '/cs/blog/',
+  sk: '/sk/blog/',
+  de: '/de/blog/',
+  es: '/es/blog/',
+};
+
 /** What a page is, independent of language. Used for alternates and the language switcher. */
 export type PageRef =
-  { kind: 'page'; key: PageKey } | { kind: 'service'; key: ServiceKey } | { kind: 'notFound' };
+  | { kind: 'page'; key: PageKey }
+  | { kind: 'service'; key: ServiceKey }
+  | { kind: 'notFound' }
+  /** Blog index; `locales` = those with at least one post. */
+  | { kind: 'blog'; locales: readonly Locale[] }
+  /** One post; `paths` holds only the translations that exist. */
+  | { kind: 'post'; key: string; paths: Partial<Record<Locale, string>> };
+
+/** Locales a page exists in (blog pages are not translated into every locale). */
+export function refLocales(ref: PageRef, active: readonly Locale[]): Locale[] {
+  if (ref.kind === 'blog') return active.filter((l) => ref.locales.includes(l));
+  if (ref.kind === 'post') return active.filter((l) => l in ref.paths);
+  return [...active];
+}
 
 export function refPath(locale: Locale, ref: PageRef): string {
   if (ref.kind === 'page') return pagePath(locale, ref.key);
   if (ref.kind === 'service') return servicePath(locale, ref.key);
+  // A blog page missing in this locale falls back to that locale's home.
+  if (ref.kind === 'blog')
+    return ref.locales.includes(locale) ? BLOG_PATHS[locale] : pagePath(locale, 'home');
+  if (ref.kind === 'post') return ref.paths[locale] ?? pagePath(locale, 'home');
   return '/404.html';
 }
 

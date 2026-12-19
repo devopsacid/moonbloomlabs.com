@@ -11,6 +11,7 @@ import {
   PAGE_KEYS,
   PAGE_PATHS,
   refPath,
+  refLocales,
   type Locale,
   type PageKey,
   type PageRef,
@@ -28,7 +29,10 @@ export interface Alternate {
 }
 /** All translations of a page that are built, default locale first. */
 export function alternatesFor(ref: PageRef): Alternate[] {
-  const order = [DEFAULT_LOCALE, ...ACTIVE_LOCALES.filter((l) => l !== DEFAULT_LOCALE)];
+  const exists = refLocales(ref, ACTIVE_LOCALES);
+  const order = [DEFAULT_LOCALE, ...ACTIVE_LOCALES.filter((l) => l !== DEFAULT_LOCALE)].filter(
+    (l) => exists.includes(l),
+  );
   return order.map((locale) => ({ locale, path: refPath(locale, ref) }));
 }
 

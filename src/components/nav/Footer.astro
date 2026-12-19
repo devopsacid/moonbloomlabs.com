@@ -3,6 +3,11 @@ import { getDictionary, rich } from '../../i18n';
 import { SERVICE_KEYS, pagePath, servicePath, type Locale, type PageRef } from '../../i18n/routes';
 import Mark from '../art/Mark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import { BLOG_UI } from '../../i18n/blog-ui';
+import { BLOG_PATHS } from '../../i18n/routes';
+import { posts } from '../../lib/blog';
+import { SHOW_DRAFTS, GTM_ID } from '../../config/site';
+import { CONSENT_UI } from '../../i18n/consent-ui';
 
 interface Props {
   locale: Locale;
@@ -14,6 +19,7 @@ const d = getDictionary(locale);
 const f = d.common.footer;
 const cards = d.home.services.cards;
 const cardTitle = (k: string) => cards.find((c) => c.key === k)?.title ?? k;
+const hasBlog = posts([locale], SHOW_DRAFTS).length > 0;
 ---
 
 {ridge !== 'none' && (
@@ -54,6 +60,11 @@ const cardTitle = (k: string) => cards.find((c) => c.key === k)?.title ?? k;
           <li>
             <a href={pagePath(locale, 'about')}>{d.common.nav.about}</a>
           </li>
+          {hasBlog && (
+            <li>
+              <a href={BLOG_PATHS[locale]}>{BLOG_UI[locale].nav}</a>
+            </li>
+          )}
           <li>
             <a href={pagePath(locale, 'contact')}>{d.common.nav.contact}</a>
           </li>
@@ -68,6 +79,13 @@ const cardTitle = (k: string) => cards.find((c) => c.key === k)?.title ?? k;
           <li>
             <a href={pagePath(locale, 'imprint')}>{f.imprint}</a>
           </li>
+          {GTM_ID && (
+            <li>
+              <button type="button" class="link-button" data-consent-open>
+                {CONSENT_UI[locale].settings}
+              </button>
+            </li>
+          )}
         </ul>
         <div style="margin-top: var(--space-5)">
           <LanguageSwitcher locale={locale} pageRef={pageRef} variant="list" />

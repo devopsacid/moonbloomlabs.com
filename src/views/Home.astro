@@ -4,7 +4,8 @@ import HeroScene from '../components/art/HeroScene.astro';
 import Horizon from '../components/art/Horizon.astro';
 import Bloom from '../components/art/Bloom.astro';
 import Icon from '../components/art/Icon.astro';
-import { getDictionary, rich } from '../i18n';
+import { getDictionary, rich, hasTodo } from '../i18n';
+import { SHOW_TODOS } from '../config/site';
 import { faqPage, website } from '../lib/schema-org';
 import { pagePath, servicePath, type Locale, type ServiceKey } from '../i18n/routes';
 
@@ -196,17 +197,19 @@ const proofReady = !h.proof.body.includes('[TODO');
         </div>
       </div>
       <div class="faq">
-        {h.faq.items.map((f, i) => (
-          <details data-testid={`faq-item-${i + 1}`}>
-            <summary>
-              <span>{f.q}</span>
-              <Icon name="chevron" size={24} />
-            </summary>
-            <div class="answer">
-              <p set:html={rich(f.a, locale)} />
-            </div>
-          </details>
-        ))}
+        {h.faq.items
+          .filter((f) => SHOW_TODOS || !hasTodo(f.a))
+          .map((f, i) => (
+            <details data-testid={`faq-item-${i + 1}`}>
+              <summary>
+                <span>{f.q}</span>
+                <Icon name="chevron" size={24} />
+              </summary>
+              <div class="answer">
+                <p set:html={rich(f.a, locale)} />
+              </div>
+            </details>
+          ))}
       </div>
     </div>
   </section>

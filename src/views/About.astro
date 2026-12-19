@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Horizon from '../components/art/Horizon.astro';
 import AboutArt from '../components/art/AboutArt.astro';
-import { getDictionary, rich } from '../i18n';
-import { webPage } from '../lib/schema-org';
-import { SITE_URL } from '../config/site';
+import { getDictionary, rich, hasTodo } from '../i18n';
+import { person, webPage } from '../lib/schema-org';
+import { SITE_URL, SHOW_TODOS } from '../config/site';
 import { pagePath, type Locale } from '../i18n/routes';
 
 interface Props {
@@ -23,7 +23,7 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
   description={a.seo.description}
   ogTitle={a.og.title}
   ogDescription={a.og.description}
-  jsonld={[webPage('AboutPage', a.h1, url, locale)]}
+  jsonld={[webPage('AboutPage', a.h1, url, locale), person(d, url)]}
 >
   <section class="intro surface-night">
     <div class="container intro__grid intro__grid--art">
@@ -37,7 +37,9 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
         </div>
         <figcaption>
           <strong>{a.founder.name}</strong>, {a.founder.role}.
-          <span set:html={rich(a.founder.photo, locale)} />
+          {(SHOW_TODOS || !hasTodo(a.founder.photo)) && (
+            <span set:html={rich(a.founder.photo, locale)} />
+          )}
         </figcaption>
       </figure>
     </div>

@@ -1,0 +1,95 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Base from '../layouts/Base.astro';
+import { getDictionary } from '../i18n';
+import { BLOG_UI } from '../i18n/blog-ui';
+import { posts } from '../lib/blog';
+import { breadcrumbs, FOUNDER_ID, ORG_ID } from '../lib/schema-org';
+import { SITE_URL, SHOW_DRAFTS } from '../config/site';
+import {
+  BLOG_PATHS,
+  LOCALE_META,
+  pagePath,
+  servicePath,
+  type Locale,
+  type PageRef,
+} from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  pageRef: PageRef;
+  path: string;
+}
+const { locale, pageRef, path } = Astro.props;
+const post = posts([locale], SHOW_DRAFTS).find((p) => p.path === path)!;
+const mods = import.meta.glob<{ Content: AstroComponentFactory }>('../blog/*/*.md', {
+  eager: true,
+});
+const Content = mods[`../blog/${locale}/${post.slug}.md`]!.Content;
+const d = getDictionary(locale);
+const ui = BLOG_UI[locale];
+const url = `${SITE_URL}${post.path}`;
+const service = post.service
+  ? {
+      href: servicePath(locale, post.service),
+      title: d.home.services.cards.find((c) => c.key === post.service)?.title ?? post.service,
+    }
+  : undefined;
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
+---
+
+<Base
+  locale={locale}
+  pageRef={pageRef}
+  title={`${post.title} | Moonbloom Labs`}
+  description={post.description}
+  ogTitle={post.title}
+  ridge="dawn-50"
+  noindex={post.draft}
+  jsonld={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      datePublished: post.date,
+      inLanguage: LOCALE_META[locale].formatLang,
+      mainEntityOfPage: url,
+      author: { '@id': FOUNDER_ID },
+      publisher: { '@id': ORG_ID },
+    },
+    breadcrumbs([
+      { name: d.common.breadcrumbs.home, url: `${SITE_URL}${pagePath(locale, 'home')}` },
+      { name: ui.nav, url: `${SITE_URL}${BLOG_PATHS[locale]}` },
+      { name: post.title, url },
+    ]),
+  ]}
+>
+  <section class="intro surface-night" style="padding-bottom: var(--space-8)">
+    <div class="container reading">
+      <p class="small muted">
+        <a href={BLOG_PATHS[locale]}>{ui.nav}</a> ·
+        <span>
+          {ui.published} <time datetime={post.date}>{fmt.format(new Date(post.date))}</time>
+        </span>
+        {post.draft && <> · {ui.draft}</>}
+      </p>
+      <h1>{post.title}</h1>
+    </div>
+  </section>
+  <section class="section surface-dawn" style="padding-top: var(--space-8)">
+    <div class="container">
+      <article class="post reading">
+        <Content />
+        {service && (
+          <aside class="post-related" aria-label={ui.related}>
+            <p class="small muted">{ui.related}</p>
+            <p>
+              <a href={service.href}>{service.title}</a>
+            </p>
+          </aside>
+        )}
+      </article>
+    </div>
+  </section>
+</Base>
