@@ -156,6 +156,11 @@ if (form && summary && live) {
       if (res.ok && data.ok) {
         form.reset();
         summary.classList.add('status--ok');
+        // GA4 conversion via GTM (no form contents, no personal data).
+        (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+          event: 'generate_lead',
+          form: 'contact',
+        });
         show(m.success_title, m.success_body);
         return;
       }

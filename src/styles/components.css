@@ -439,3 +439,38 @@
     padding: 0 var(--space-3);
   }
 }
+
+/* Analytics consent banner: not modal, both choices equally prominent. */
+.consent {
+  position: fixed;
+  inset: auto var(--space-4) var(--space-4);
+  z-index: 40;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  background: var(--color-night-950);
+  color: var(--fg);
+}
+.consent[hidden] {
+  display: none;
+}
+.consent .btn-row {
+  margin-top: var(--space-4);
+}
+.consent a {
+  color: var(--link);
+}
+.link-button {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+}

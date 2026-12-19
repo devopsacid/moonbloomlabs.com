@@ -837,8 +837,8 @@ export const es: Dictionary = {
       },
       {
         key: 'analytics',
-        title: 'Analítica sin cookies',
-        body: 'Usamos Cloudflare Web Analytics para contar visitas y saber qué páginas se leen. No instala cookies ni usa el almacenamiento local de su navegador. Los datos los trata Cloudflare, Inc. como encargado del tratamiento por cuenta nuestra y solo nos llegan de forma agregada. [TODO: confirm Cloudflare data processing terms and any transfer outside the EU]',
+        title: 'Analítica, solo con su consentimiento',
+        body: 'Si permite la analítica en el aviso de cookies, usamos Google Analytics 4, cargado mediante Google Tag Manager, para ver cómo se usa el sitio: qué páginas se leen, cómo se mueven los visitantes entre ellas, qué botones y enlaces usan y si se envió el formulario de contacto. Google Ireland Limited trata estos datos por cuenta nuestra. Los datos pueden transferirse a Google LLC en EE. UU., certificada en el Marco de Privacidad de Datos UE-EE. UU. La base jurídica es su consentimiento (artículo 6.1.a del RGPD). Mientras no decida, y si lo rechaza, Google Analytics no guarda nada en su dispositivo y solo recibe señales sin cookies ni identificadores (Google Consent Mode). Puede cambiar su elección en cualquier momento en «Configuración de cookies», al pie de cada página. [TODO: accept the data processing terms in the GA4 property and confirm its data retention period]',
       },
       {
         key: 'spam_protection',
@@ -848,12 +848,12 @@ export const es: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'Este sitio web no usa cookies de analítica ni de publicidad. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
+        body: 'Con su consentimiento, Google Analytics instala las cookies _ga y _ga_<ID> para distinguir las visitas; duran como máximo dos años. Guardamos su elección del aviso de cookies en el almacenamiento local de su navegador (mb-consent) para no volver a preguntar; no contiene datos personales. Sin su consentimiento, este sitio no instala cookies de analítica ni de publicidad. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
       },
       {
         key: 'recipients',
         title: 'Quién más ve sus datos',
-        body: 'Solo los proveedores mencionados, que actúan por cuenta nuestra: nuestro proveedor de alojamiento, nuestro proveedor de correo electrónico y Cloudflare para la analítica y la protección contra el spam. No comunicamos sus datos a nadie más, salvo obligación legal.',
+        body: 'Solo los proveedores mencionados, que actúan por cuenta nuestra: nuestro proveedor de alojamiento, nuestro proveedor de correo, Cloudflare para la protección contra el spam y, si permite la analítica, Google para la analítica. No compartimos sus datos con nadie más salvo que la ley lo exija.',
       },
       {
         key: 'rights',

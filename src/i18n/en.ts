@@ -871,8 +871,8 @@ export const en = {
       },
       {
         key: 'analytics',
-        title: 'Analytics without cookies',
-        body: "We use Cloudflare Web Analytics to count visits and see which pages are read. It does not set cookies and does not use your browser's local storage. The data is processed by Cloudflare, Inc. as our processor and is reported to us only in aggregate. [TODO: confirm Cloudflare data processing terms and any transfer outside the EU]",
+        title: 'Analytics, only with your consent',
+        body: 'If you allow analytics in the cookie banner, we use Google Analytics 4, loaded through Google Tag Manager, to see how the site is used: which pages are read, how visitors move between them, which buttons and links they use and whether the contact form was sent. Google Ireland Limited processes this data on our behalf. Data may be transferred to Google LLC in the USA, which is certified under the EU-US Data Privacy Framework. The legal basis is your consent (Article 6(1)(a) GDPR). Until you choose, and if you decline, Google Analytics stores nothing on your device and receives only cookieless signals without identifiers (Google Consent Mode). You can change your choice at any time under “Cookie settings” at the bottom of every page. [TODO: accept the data processing terms in the GA4 property and confirm its data retention period]',
       },
       {
         key: 'spam_protection',
@@ -882,12 +882,12 @@ export const en = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'This website does not use cookies for analytics or advertising. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
+        body: "With your consent, Google Analytics sets the cookies _ga and _ga_<ID> to tell visits apart; they last up to two years. Your choice in the cookie banner is kept in your browser's local storage (mb-consent) so that we do not ask again; it contains no personal data. Without your consent, this website sets no cookies for analytics or advertising. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]",
       },
       {
         key: 'recipients',
         title: 'Who else sees your data',
-        body: 'Only the providers named above, acting on our behalf: our hosting provider, our email provider and Cloudflare for analytics and spam protection. We do not share your data with anyone else unless the law requires it.',
+        body: 'Only the providers named above, acting on our behalf: our hosting provider, our email provider, Cloudflare for spam protection and, if you allow analytics, Google for analytics. We do not share your data with anyone else unless the law requires it.',
       },
       {
         key: 'rights',

@@ -5,7 +5,9 @@ import Header from '../components/nav/Header.astro';
 import Footer from '../components/nav/Footer.astro';
 import { getDictionary } from '../i18n';
 import { organization } from '../lib/schema-org';
-import { CF_ANALYTICS_TOKEN } from '../config/site';
+import { CF_ANALYTICS_TOKEN, GTM_ID } from '../config/site';
+import { CONSENT_UI } from '../i18n/consent-ui';
+import { pagePath } from '../i18n/routes';
 import type { Locale, PageRef } from '../i18n/routes';
 
 interface Props {
@@ -33,6 +35,7 @@ const {
   ridge = 'dawn-200',
 } = Astro.props;
 const d = getDictionary(locale);
+const c = CONSENT_UI[locale];
 ---
 
 <!doctype html>
@@ -59,7 +62,29 @@ const d = getDictionary(locale);
       <slot />
     </main>
     <Footer locale={locale} pageRef={pageRef} ridge={ridge} />
+    {GTM_ID && (
+      <section
+        class="consent surface-night"
+        data-consent
+        data-gtm={GTM_ID}
+        aria-label={c.label}
+        hidden
+      >
+        <p>
+          {c.text} <a href={pagePath(locale, 'privacy')}>{c.more}</a>
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" data-consent-reject>
+            {c.reject}
+          </button>
+          <button type="button" class="btn btn--secondary" data-consent-accept>
+            {c.accept}
+          </button>
+        </div>
+      </section>
+    )}
     <script src="../scripts/site.ts"></script>
+    {GTM_ID && <script src="../scripts/consent.ts"></script>}
     <slot name="scripts" />
     {CF_ANALYTICS_TOKEN && (
       <script

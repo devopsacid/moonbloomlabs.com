@@ -46,10 +46,16 @@ Read the relevant plan doc before changing a page, a token or copy.
 ## Hard constraints
 
 - CSP: no inline scripts or inline event handlers. All JS is external.
-- Total JS shipped: under 50 kB.
+- Total JS shipped: under 50 kB (own code). Google Tag Manager is third-party and outside this budget by the owner's choice of GA4 (2026-12-19).
 - Lighthouse score 95 or higher in every category.
 - Zero axe errors on every page.
 - Directory-style URLs with trailing slashes.
+
+## Blog
+
+- Posts: `src/blog/<locale>/<slug>.md`, flat frontmatter (`title`, `description`, `date`, `key` shared by translations, `service`, `draft`). Read by `src/lib/blog.ts`.
+- `draft: true` posts are not built in production. A published post containing `[TODO` fails the build.
+- The blog index, footer link, sitemap entries and hreflang appear per locale only once that locale has a published post.
 
 ## Contact form
 
@@ -60,7 +66,10 @@ Read the relevant plan doc before changing a page, a token or copy.
 ## Build-time environment
 
 - `PUBLIC_TURNSTILE_SITEKEY`: optional, enables the Turnstile widget.
-- `PUBLIC_CF_ANALYTICS_TOKEN`: optional, Cloudflare Web Analytics beacon.
+- `PUBLIC_CF_ANALYTICS_TOKEN`: optional, Cloudflare Web Analytics beacon. Not enabled; the privacy policy no longer mentions it, so update it before enabling.
+- `PUBLIC_GTM_ID`: GTM container, default `GTM-KVR9LDXZ`, empty turns analytics off. Production builds only. See `docs/analytics-gtm.md`.
+- `PUBLIC_SHOW_TODOS=1`: review build that shows `[TODO]` items production hides (FAQ answers, founder photo).
+- `PUBLIC_SHOW_DRAFTS=1`: review build that renders blog drafts (always `noindex`).
 
 ## Commands
 
@@ -77,7 +86,7 @@ Verify these against `package.json` before relying on them.
 
 ## Deploy
 
-Deploy with the `deploying-moonbloomlabs` skill (`.claude/skills/deploying-moonbloomlabs/SKILL.md`). Do not improvise SFTP commands. Production uploads need the owner's explicit yes in chat.
+The deploy script refuses pages with a visible `[TODO]` unless `ALLOW_TODOS=1`. Deploy with the `deploying-moonbloomlabs` skill (`.claude/skills/deploying-moonbloomlabs/SKILL.md`). Do not improvise SFTP commands. Production uploads need the owner's explicit yes in chat.
 
 ## Git rules
 

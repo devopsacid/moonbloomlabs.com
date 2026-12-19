@@ -862,8 +862,8 @@ export const sk: Dictionary = {
       },
       {
         key: 'analytics',
-        title: 'Analytika bez cookies',
-        body: 'Na počítanie návštev a zistenie, ktoré stránky sa čítajú, používame Cloudflare Web Analytics. Nenastavuje cookies a nepoužíva lokálne úložisko vášho prehliadača. Údaje spracúva spoločnosť Cloudflare, Inc. ako náš sprostredkovateľ a nám ich poskytuje iba v súhrnnej podobe. [TODO: confirm Cloudflare data processing terms and any transfer outside the EU]',
+        title: 'Analytika, iba s vaším súhlasom',
+        body: 'Ak v lište cookies povolíte analytiku, používame Google Analytics 4, načítané cez Google Tag Manager, aby sme videli, ako sa web používa: ktoré stránky sa čítajú, ako sa návštevníci medzi nimi pohybujú, ktoré tlačidlá a odkazy používajú a či bol odoslaný kontaktný formulár. Tieto údaje pre nás spracúva Google Ireland Limited. Údaje sa môžu prenášať do spoločnosti Google LLC v USA, ktorá je certifikovaná v rámci EU-US Data Privacy Framework. Právnym základom je váš súhlas (článok 6 ods. 1 písm. a) GDPR). Kým sa nerozhodnete, a ak súhlas odmietnete, Google Analytics vo vašom zariadení nič neukladá a dostáva iba signály bez cookies a bez identifikátorov (Google Consent Mode). Svoju voľbu môžete kedykoľvek zmeniť cez „Nastavenia cookies“ v pätičke každej stránky. [TODO: accept the data processing terms in the GA4 property and confirm its data retention period]',
       },
       {
         key: 'spam_protection',
@@ -873,12 +873,12 @@ export const sk: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'Tento web nepoužíva cookies na analytiku ani reklamu. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
+        body: 'S vaším súhlasom nastaví Google Analytics cookies _ga a _ga_<ID>, ktoré rozlišujú návštevy; platia najviac dva roky. Vašu voľbu z lišty cookies si pamätáme v lokálnom úložisku prehliadača (mb-consent), aby sme sa nepýtali znova; neobsahuje žiadne osobné údaje. Bez vášho súhlasu tento web nenastavuje cookies na analytiku ani reklamu. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
       },
       {
         key: 'recipients',
         title: 'Kto ďalší vidí vaše údaje',
-        body: 'Iba uvedení poskytovatelia, ktorí konajú v našom mene: poskytovateľ hostingu, poskytovateľ e-mailu a Cloudflare pre analytiku a ochranu pred spamom. Nikomu inému vaše údaje neposkytujeme, ak to nevyžaduje zákon.',
+        body: 'Iba uvedení poskytovatelia, ktorí konajú v našom mene: poskytovateľ hostingu, poskytovateľ e-mailu, Cloudflare na ochranu pred spamom a, ak povolíte analytiku, Google na analytiku. Vaše údaje nikomu inému neposkytujeme, ak to nevyžaduje zákon.',
       },
       {
         key: 'rights',
