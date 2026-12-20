@@ -32,7 +32,7 @@ export const sk: Dictionary = {
       legal_heading: 'Právne informácie',
       privacy: 'Ochrana osobných údajov',
       imprint: 'Údaje o prevádzkovateľovi',
-      contact_line: 'Napíšte nám: michal@maxian.sk',
+      contact_line: 'Napíšte nám: info@moonbloomlabs.com',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'Každé vydanie schvaľuje človek.',
     },
@@ -772,20 +772,20 @@ export const sk: Dictionary = {
       success_body: 'Ďakujeme. Ozveme sa e-mailom a dohodneme rozsah aj večer, kedy začneme.',
       failure_title: 'Správa sa neodoslala.',
       failure_body:
-        'Niečo sa pokazilo na našej strane. Skúste to, prosím, znova alebo nám napíšte na michal@maxian.sk.',
+        'Niečo sa pokazilo na našej strane. Skúste to, prosím, znova alebo nám napíšte na info@moonbloomlabs.com.',
       rate_limited:
         'V krátkom čase ste poslali niekoľko správ. Počkajte, prosím, pár minút a skúste to znova.',
       error_invalid: 'Niektoré polia treba skontrolovať. Opravte ich, prosím, a odošlite znova.',
       error_captcha: 'Bezpečnostnú kontrolu sa nepodarilo overiť. Skúste to, prosím, znova.',
       error_delivery:
-        'Správa sa nedoručila. Skúste to, prosím, znova alebo nám napíšte na michal@maxian.sk.',
+        'Správa sa nedoručila. Skúste to, prosím, znova alebo nám napíšte na info@moonbloomlabs.com.',
       error_method: 'Pri formulári sa niečo pokazilo. Obnovte, prosím, stránku a skúste to znova.',
       error_noscript_generic:
-        'Správa sa neodoslala. Skontrolujte, prosím, polia a skúste to znova alebo nám napíšte na michal@maxian.sk.',
+        'Správa sa neodoslala. Skontrolujte, prosím, polia a skúste to znova alebo nám napíšte na info@moonbloomlabs.com.',
     },
     turnstile_note: 'Formulár používa Cloudflare Turnstile na ochranu pred spamom.',
     talk: {
-      line: 'Radšej sa porozprávate? [Dohodnite si hovor](mailto:michal@maxian.sk?subject=Dohodnutie%20hovoru%20%E2%80%93%20Moonbloom%20Labs) a napíšte nám, kedy sa vám to hodí.',
+      line: 'Radšej sa porozprávate? [Dohodnite si hovor](mailto:info@moonbloomlabs.com?subject=Dohodnutie%20hovoru%20%E2%80%93%20Moonbloom%20Labs) a napíšte nám, kedy sa vám to hodí.',
       mailto_subject: 'Moonbloom Labs – hovor',
       mailto_body: 'Dobrý deň, chcem sa porozprávať o nápade. Hodí sa mi: ',
     },
@@ -838,7 +838,7 @@ export const sk: Dictionary = {
       {
         key: 'controller',
         title: 'Kto zodpovedá za vaše údaje',
-        body: 'Prevádzkovateľom vašich osobných údajov je [TODO: company legal name], IČO: [TODO: IČO], so sídlom [TODO: registered address], Slovensko. V otázkach ochrany údajov nás kontaktujte na michal@maxian.sk.',
+        body: 'Prevádzkovateľom vašich osobných údajov je [TODO: company legal name], IČO: [TODO: IČO], so sídlom [TODO: registered address], Slovensko. V otázkach ochrany údajov nás kontaktujte na info@moonbloomlabs.com.',
       },
       {
         key: 'contact_form',
@@ -883,7 +883,7 @@ export const sk: Dictionary = {
       {
         key: 'rights',
         title: 'Vaše práva',
-        body: 'Máte právo na prístup k svojim údajom, na ich opravu alebo vymazanie, na obmedzenie spracúvania, právo namietať a právo na prenosnosť údajov. Napíšte nám na michal@maxian.sk a odpovieme do jedného mesiaca. Máte tiež právo podať sťažnosť dozornému orgánu na ochranu údajov, najmä v krajine EÚ, kde žijete alebo pracujete. Na Slovensku je to Úrad na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk).',
+        body: 'Máte právo na prístup k svojim údajom, na ich opravu alebo vymazanie, na obmedzenie spracúvania, právo namietať a právo na prenosnosť údajov. Napíšte nám na info@moonbloomlabs.com a odpovieme do jedného mesiaca. Máte tiež právo podať sťažnosť dozornému orgánu na ochranu údajov, najmä v krajine EÚ, kde žijete alebo pracujete. Na Slovensku je to Úrad na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk).',
       },
       {
         key: 'changes',
@@ -919,7 +919,7 @@ export const sk: Dictionary = {
       register_value:
         '[TODO: register entry, e.g. Obchodný register Okresného súdu ..., oddiel ..., vložka č. ...]',
       contact_label: 'Kontakt',
-      contact_value: 'michal@maxian.sk',
+      contact_value: 'info@moonbloomlabs.com',
       hosting_label: 'Hosting',
       hosting_value: 'Websupport s.r.o., Slovensko',
       representative_label: '',
@@ -957,7 +957,7 @@ export const sk: Dictionary = {
         'Moonbloom Labs je AI štúdio, ktoré z nápadu do rána urobí funkčný prototyp. Klient večer opíše nápad, AI agenti ho cez noc postavia a otestujú a ráno si klient pozrie funkčný prototyp, jeho testy a zoznam otvorených rozhodnutí. Rozhoduje človek, stavajú agenti.',
       founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
-      email: 'michal@maxian.sk',
+      email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',
     },
     services: {

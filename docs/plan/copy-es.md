@@ -19,7 +19,7 @@ claims_checked_against:
 - Register: formal **usted** everywhere (imperatives "Siembre", "Cuéntenos", "Escríbanos"). Owner to approve the choice of register (copy.md §11.1).
 - Fixed terms (EN → ES): AI → IA; prototype → prototipo funcional; tests → pruebas; AI agents → agentes de IA; open decisions → decisiones pendientes; evening intake → llamada inicial por la tarde; refine → pulir; approve → aprobar; path to production → camino a producción; plant your idea → siembre su idea; overnight → en una noche / durante la noche (hook: "de la noche a la mañana" in the tagline only).
 - Banned (ES equivalents, any casing): sin parar, 24/7, turno de noche, revolucionario, a destajo, sin descanso, currar, garantía / garantizamos.
-- Contact email is `michal@maxian.sk` (owner decision). All other `[TODO: ...]` placeholders are kept verbatim in English.
+- Contact email is `info@moonbloomlabs.com` (owner decision). All other `[TODO: ...]` placeholders are kept verbatim in English.
 - Routes: `/es/`, `/es/servicios/`, `/es/sobre-nosotros/`, `/es/contacto/`, `/es/gracias/`, `/es/privacidad/`, `/es/aviso-legal/`.
 
 ---
@@ -56,7 +56,7 @@ common:
     legal_heading: "Legal"
     privacy: "Política de privacidad"
     imprint: "Aviso legal"
-    contact_line: "Escríbanos: michal@maxian.sk"
+    contact_line: "Escríbanos: info@moonbloomlabs.com"
     copyright: "© 2026 Moonbloom Labs"
     principle_line: "Cada versión la aprueba una persona."
   breadcrumbs:
@@ -631,16 +631,16 @@ contact:
     success_title: "Su idea ya está sembrada."
     success_body: "Gracias. Le responderemos por correo electrónico para acordar el alcance y una tarde para empezar."
     failure_title: "Su mensaje no se ha enviado."
-    failure_body: "Algo ha fallado por nuestra parte. Inténtelo de nuevo o escríbanos a michal@maxian.sk."
+    failure_body: "Algo ha fallado por nuestra parte. Inténtelo de nuevo o escríbanos a info@moonbloomlabs.com."
     rate_limited: "Ha enviado varios mensajes en poco tiempo. Espere unos minutos y vuelva a intentarlo."
     error_invalid: "Algunos campos necesitan un segundo vistazo. Revíselos y vuelva a enviar el formulario."
     error_captcha: "No hemos podido confirmar la comprobación de seguridad. Inténtelo de nuevo."
-    error_delivery: "Su mensaje no se ha entregado. Inténtelo de nuevo o escríbanos a michal@maxian.sk."
+    error_delivery: "Su mensaje no se ha entregado. Inténtelo de nuevo o escríbanos a info@moonbloomlabs.com."
     error_method: "Algo ha fallado en el formulario. Recargue la página e inténtelo de nuevo."
-    error_noscript_generic: "Su mensaje no se ha enviado. Revise los campos e inténtelo de nuevo, o escríbanos a michal@maxian.sk."
+    error_noscript_generic: "Su mensaje no se ha enviado. Revise los campos e inténtelo de nuevo, o escríbanos a info@moonbloomlabs.com."
   turnstile_note: "Este formulario usa Cloudflare Turnstile para evitar el spam."
   talk:
-    line: "¿Prefiere hablar? [Reserve una llamada](mailto:michal@maxian.sk?subject=Moonbloom%20Labs%20%E2%80%93%20llamada) y díganos qué horario le viene bien."
+    line: "¿Prefiere hablar? [Reserve una llamada](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20llamada) y díganos qué horario le viene bien."
     mailto_subject: "Moonbloom Labs – llamada"
     mailto_body: "Hola, me gustaría hablar sobre una idea. Horarios que me vienen bien: "
   keywords:
@@ -698,7 +698,7 @@ privacy:
   sections:
     - key: "controller"
       title: "Responsable del tratamiento"
-      body: "El responsable del tratamiento de sus datos personales es [TODO: company legal name], con número de identificación (IČO) [TODO: IČO] y domicilio social en [TODO: registered address], Eslovaquia. Para cualquier cuestión sobre privacidad puede escribirnos a michal@maxian.sk."
+      body: "El responsable del tratamiento de sus datos personales es [TODO: company legal name], con número de identificación (IČO) [TODO: IČO] y domicilio social en [TODO: registered address], Eslovaquia. Para cualquier cuestión sobre privacidad puede escribirnos a info@moonbloomlabs.com."
     - key: "contact_form"
       title: "Qué datos recogemos con el formulario de contacto"
       body: "Cuando envía el formulario de contacto, recibimos su nombre, su dirección de correo electrónico, su empresa (si la indica), la descripción de su idea y su idioma preferido. Usamos esta información solo para responderle y hablar del trabajo que le interesa. No la usamos para boletines ni para marketing, y no la vendemos."
@@ -725,7 +725,7 @@ privacy:
       body: "Solo los proveedores mencionados, que actúan por cuenta nuestra: nuestro proveedor de alojamiento, nuestro proveedor de correo electrónico y Cloudflare para la analítica y la protección contra el spam. No comunicamos sus datos a nadie más, salvo obligación legal."
     - key: "rights"
       title: "Sus derechos"
-      body: "Tiene derecho a acceder a sus datos, a rectificarlos o suprimirlos, a limitar su tratamiento u oponerse a él y a recibirlos en un formato portable. Escríbanos a michal@maxian.sk y le responderemos en el plazo de un mes. También tiene derecho a presentar una reclamación ante una autoridad de control de protección de datos, en particular la del Estado miembro de la UE en el que resida o trabaje. Nuestra autoridad de control principal es la Oficina de Protección de Datos Personales de la República Eslovaca (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk). En España, la autoridad competente es la Agencia Española de Protección de Datos (AEPD, aepd.es)."
+      body: "Tiene derecho a acceder a sus datos, a rectificarlos o suprimirlos, a limitar su tratamiento u oponerse a él y a recibirlos en un formato portable. Escríbanos a info@moonbloomlabs.com y le responderemos en el plazo de un mes. También tiene derecho a presentar una reclamación ante una autoridad de control de protección de datos, en particular la del Estado miembro de la UE en el que resida o trabaje. Nuestra autoridad de control principal es la Oficina de Protección de Datos Personales de la República Eslovaca (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk). En España, la autoridad competente es la Agencia Española de Protección de Datos (AEPD, aepd.es)."
     - key: "changes"
       title: "Cambios en esta política"
       body: "Si cambiamos la forma en que tratamos los datos personales, actualizaremos esta página y la fecha que figura al principio."
@@ -763,7 +763,7 @@ imprint:
     register_label: "Datos registrales"
     register_value: "[TODO: register entry, e.g. Business Register of the District Court ..., Section ..., Insert No. ...]"
     contact_label: "Correo electrónico"
-    contact_value: "michal@maxian.sk"
+    contact_value: "info@moonbloomlabs.com"
     hosting_label: "Alojamiento web"
     hosting_value: "Websupport s.r.o., Eslovaquia"
   trade_name_note: "Moonbloom Labs es el nombre comercial que utiliza [TODO: company legal name]."
@@ -807,7 +807,7 @@ jsonld:
     description: "Moonbloom Labs es un estudio de IA que convierte una idea en un prototipo funcional para la mañana siguiente. El cliente describe la idea por la tarde, los agentes de IA la construyen y la prueban durante la noche y, por la mañana, el cliente revisa un prototipo funcional, sus pruebas y una lista de decisiones pendientes. Decide una persona; construyen los agentes."
     founder_name: "Michal Maxian"
     area_served: "[TODO: confirm area served, e.g. Slovakia, European Union]"
-    email: "michal@maxian.sk"
+    email: "info@moonbloomlabs.com"
     legal_name: "[TODO: company legal name]"
   services:
     rag_ai_search: "Prototipo de chat con generación aumentada por recuperación (RAG) sobre los documentos privados de un cliente, con respuestas que citan sus fuentes, construido en una noche."

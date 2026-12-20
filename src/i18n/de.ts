@@ -32,7 +32,7 @@ export const de: Dictionary = {
       legal_heading: 'Rechtliches',
       privacy: 'Datenschutz',
       imprint: 'Impressum',
-      contact_line: 'Schreiben Sie uns: michal@maxian.sk',
+      contact_line: 'Schreiben Sie uns: info@moonbloomlabs.com',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'Jedes Release gibt ein Mensch frei.',
     },
@@ -780,7 +780,7 @@ export const de: Dictionary = {
         'Vielen Dank. Wir melden uns per E-Mail, um den Umfang und einen Abend für den Start abzustimmen.',
       failure_title: 'Ihre Nachricht wurde nicht gesendet.',
       failure_body:
-        'Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an michal@maxian.sk.',
+        'Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@moonbloomlabs.com.',
       rate_limited:
         'Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Bitte warten Sie ein paar Minuten und versuchen Sie es dann erneut.',
       error_invalid:
@@ -788,15 +788,15 @@ export const de: Dictionary = {
       error_captcha:
         'Die Sicherheitsprüfung konnte nicht bestätigt werden. Bitte versuchen Sie es erneut.',
       error_delivery:
-        'Ihre Nachricht wurde nicht zugestellt. Bitte versuchen Sie es erneut oder schreiben Sie uns an michal@maxian.sk.',
+        'Ihre Nachricht wurde nicht zugestellt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@moonbloomlabs.com.',
       error_method:
         'Mit dem Formular ist etwas schiefgelaufen. Bitte laden Sie die Seite neu und versuchen Sie es erneut.',
       error_noscript_generic:
-        'Ihre Nachricht wurde nicht gesendet. Bitte prüfen Sie die Felder und versuchen Sie es erneut, oder schreiben Sie uns an michal@maxian.sk.',
+        'Ihre Nachricht wurde nicht gesendet. Bitte prüfen Sie die Felder und versuchen Sie es erneut, oder schreiben Sie uns an info@moonbloomlabs.com.',
     },
     turnstile_note: 'Dieses Formular nutzt Cloudflare Turnstile, um Spam fernzuhalten.',
     talk: {
-      line: 'Lieber sprechen? [Vereinbaren Sie ein Gespräch](mailto:michal@maxian.sk?subject=Moonbloom%20Labs%20%E2%80%93%20Gespr%C3%A4ch) und nennen Sie uns Zeiten, die Ihnen passen.',
+      line: 'Lieber sprechen? [Vereinbaren Sie ein Gespräch](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20Gespr%C3%A4ch) und nennen Sie uns Zeiten, die Ihnen passen.',
       mailto_subject: 'Moonbloom Labs – Gespräch',
       mailto_body: 'Guten Tag, ich würde gern über eine Idee sprechen. Diese Zeiten passen mir: ',
     },
@@ -850,7 +850,7 @@ export const de: Dictionary = {
       {
         key: 'controller',
         title: 'Verantwortlicher',
-        body: 'Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten im Sinne der DSGVO ist [TODO: company legal name], Identifikationsnummer (IČO): [TODO: IČO], Sitz: [TODO: registered address], Slowakei. Bei Fragen zum Datenschutz erreichen Sie uns unter michal@maxian.sk.',
+        body: 'Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten im Sinne der DSGVO ist [TODO: company legal name], Identifikationsnummer (IČO): [TODO: IČO], Sitz: [TODO: registered address], Slowakei. Bei Fragen zum Datenschutz erreichen Sie uns unter info@moonbloomlabs.com.',
       },
       {
         key: 'contact_form',
@@ -895,7 +895,7 @@ export const de: Dictionary = {
       {
         key: 'rights',
         title: 'Ihre Rechte',
-        body: 'Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung und auf Datenübertragbarkeit. Schreiben Sie dazu an michal@maxian.sk; wir antworten innerhalb eines Monats. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem EU-Mitgliedstaat, in dem Sie leben oder arbeiten. In Deutschland ist das die Datenschutzaufsichtsbehörde Ihres Bundeslandes, in Österreich die Datenschutzbehörde (dsb.gv.at). Federführend für uns zuständig ist das Amt für den Schutz personenbezogener Daten der Slowakischen Republik (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk).',
+        body: 'Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung und auf Datenübertragbarkeit. Schreiben Sie dazu an info@moonbloomlabs.com; wir antworten innerhalb eines Monats. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem EU-Mitgliedstaat, in dem Sie leben oder arbeiten. In Deutschland ist das die Datenschutzaufsichtsbehörde Ihres Bundeslandes, in Österreich die Datenschutzbehörde (dsb.gv.at). Federführend für uns zuständig ist das Amt für den Schutz personenbezogener Daten der Slowakischen Republik (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk).',
       },
       {
         key: 'changes',
@@ -931,7 +931,7 @@ export const de: Dictionary = {
       register_value:
         '[TODO: register entry, e.g. Business Register of the District Court ..., Section ..., Insert No. ...]',
       contact_label: 'Kontakt',
-      contact_value: 'michal@maxian.sk',
+      contact_value: 'info@moonbloomlabs.com',
       hosting_label: 'Hosting',
       hosting_value: 'Websupport s.r.o., Slowakei',
       representative_label: 'Vertretungsberechtigt',
@@ -969,7 +969,7 @@ export const de: Dictionary = {
         'Moonbloom Labs ist ein KI-Studio, das aus einer Idee bis zum nächsten Morgen einen funktionierenden Prototyp macht. Am Abend beschreibt der Kunde die Idee, über Nacht bauen und testen KI-Agenten sie, und am Morgen prüft der Kunde einen funktionierenden Prototyp, seine Tests und eine Liste offener Entscheidungen. Ein Mensch entscheidet, Agenten bauen.',
       founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
-      email: 'michal@maxian.sk',
+      email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',
     },
     services: {

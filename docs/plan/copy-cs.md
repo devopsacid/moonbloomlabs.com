@@ -13,7 +13,7 @@ claims_checked_against:
 
 - Same keys as the EN blocks in `docs/plan/copy.md`. Every `### CS` / `#### CS` block below is read by `scripts/import-copy.mjs`.
 - Address: vykání, lowercase "vy" / "váš".
-- Placeholders stay in English, exactly as in the EN master. The contact email is filled in as michal@maxian.sk.
+- Placeholders stay in English, exactly as in the EN master. The contact email is filled in as info@moonbloomlabs.com.
 - When rendered, put a non-breaking space (U+00A0) after the one-letter prepositions and conjunctions k, s, v, z, o, u, a, i.
 - Numbers in `{max}` use Czech formatting when rendered (5 000, with a space).
 
@@ -51,7 +51,7 @@ common:
     legal_heading: "Právní informace"
     privacy: "Ochrana osobních údajů"
     imprint: "Údaje o provozovateli"
-    contact_line: "Napište nám: michal@maxian.sk"
+    contact_line: "Napište nám: info@moonbloomlabs.com"
     copyright: "© 2026 Moonbloom Labs"
     principle_line: "Každé vydání schvaluje člověk."
   breadcrumbs:
@@ -628,16 +628,16 @@ contact:
     success_title: "Váš nápad je zasazený."
     success_body: "Děkujeme. Ozveme se e-mailem a domluvíme rozsah i večer, kdy začneme."
     failure_title: "Zpráva se neodeslala."
-    failure_body: "Něco se pokazilo na naší straně. Zkuste to prosím znovu, nebo nám napište na michal@maxian.sk."
+    failure_body: "Něco se pokazilo na naší straně. Zkuste to prosím znovu, nebo nám napište na info@moonbloomlabs.com."
     rate_limited: "Během krátké doby jste poslali několik zpráv. Počkejte prosím pár minut a zkuste to znovu."
     error_invalid: "Některá pole je potřeba zkontrolovat. Opravte je prosím a odešlete znovu."
     error_captcha: "Bezpečnostní kontrolu se nepodařilo ověřit. Zkuste to prosím znovu."
-    error_delivery: "Zprávu se nepodařilo doručit. Zkuste to prosím znovu, nebo nám napište na michal@maxian.sk."
+    error_delivery: "Zprávu se nepodařilo doručit. Zkuste to prosím znovu, nebo nám napište na info@moonbloomlabs.com."
     error_method: "Ve formuláři se něco pokazilo. Obnovte prosím stránku a zkuste to znovu."
-    error_noscript_generic: "Zpráva se neodeslala. Zkontrolujte prosím pole a zkuste to znovu, nebo nám napište na michal@maxian.sk."
+    error_noscript_generic: "Zpráva se neodeslala. Zkontrolujte prosím pole a zkuste to znovu, nebo nám napište na info@moonbloomlabs.com."
   turnstile_note: "Formulář používá Cloudflare Turnstile na ochranu před spamem."
   talk:
-    line: "Raději si promluvíte? [Domluvte si hovor](mailto:michal@maxian.sk?subject=Moonbloom%20Labs%20%E2%80%93%20hovor) a napište nám, kdy se vám to hodí."
+    line: "Raději si promluvíte? [Domluvte si hovor](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20hovor) a napište nám, kdy se vám to hodí."
     mailto_subject: "Moonbloom Labs – hovor"
     mailto_body: "Dobrý den, chci s vámi probrat nápad. Hodí se mi: "
   keywords:
@@ -695,7 +695,7 @@ privacy:
   sections:
     - key: "controller"
       title: "Kdo odpovídá za vaše údaje"
-      body: "Správcem vašich osobních údajů je [TODO: company legal name], IČO: [TODO: IČO], se sídlem [TODO: registered address], Slovensko. V otázkách ochrany osobních údajů nás kontaktujte na michal@maxian.sk."
+      body: "Správcem vašich osobních údajů je [TODO: company legal name], IČO: [TODO: IČO], se sídlem [TODO: registered address], Slovensko. V otázkách ochrany osobních údajů nás kontaktujte na info@moonbloomlabs.com."
     - key: "contact_form"
       title: "Co získáváme přes kontaktní formulář"
       body: "Když odešlete kontaktní formulář, obdržíme vaše jméno, e-mailovou adresu, název firmy (pokud ho uvedete), popis nápadu a preferovaný jazyk. Tyto údaje použijeme jen k tomu, abychom vám odpověděli a probrali s vámi práci, o kterou máte zájem. Nepoužíváme je pro newslettery ani marketing a neprodáváme je."
@@ -722,7 +722,7 @@ privacy:
       body: "Jen výše uvedení poskytovatelé, kteří jednají naším jménem: poskytovatel hostingu, poskytovatel e-mailu a Cloudflare pro analytiku a ochranu před spamem. Nikomu jinému vaše údaje nepředáváme, pokud to nevyžaduje zákon."
     - key: "rights"
       title: "Vaše práva"
-      body: "Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku a právo na přenositelnost údajů. Napište nám na michal@maxian.sk a odpovíme do jednoho měsíce. Máte také právo podat stížnost u dozorového úřadu pro ochranu osobních údajů, zejména v zemi EU, kde žijete nebo pracujete. Naším vedoucím dozorovým úřadem je slovenský Úrad na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk). V Česku je dozorovým úřadem Úřad pro ochranu osobních údajů, ÚOOÚ (uoou.gov.cz)."
+      body: "Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku a právo na přenositelnost údajů. Napište nám na info@moonbloomlabs.com a odpovíme do jednoho měsíce. Máte také právo podat stížnost u dozorového úřadu pro ochranu osobních údajů, zejména v zemi EU, kde žijete nebo pracujete. Naším vedoucím dozorovým úřadem je slovenský Úrad na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk). V Česku je dozorovým úřadem Úřad pro ochranu osobních údajů, ÚOOÚ (uoou.gov.cz)."
     - key: "changes"
       title: "Změny těchto zásad"
       body: "Pokud změníme způsob, jakým zpracováváme osobní údaje, aktualizujeme tuto stránku i datum v jejím úvodu."
@@ -760,7 +760,7 @@ imprint:
     register_label: "Zápis v rejstříku"
     register_value: "[TODO: register entry, e.g. Business Register of the District Court ..., Section ..., Insert No. ...]"
     contact_label: "Kontakt"
-    contact_value: "michal@maxian.sk"
+    contact_value: "info@moonbloomlabs.com"
     hosting_label: "Hosting"
     hosting_value: "Websupport s.r.o., Slovensko"
   trade_name_note: "Moonbloom Labs je označení, pod kterým vystupuje [TODO: company legal name]."
@@ -804,7 +804,7 @@ jsonld:
     description: "Moonbloom Labs je AI studio, které z nápadu do rána udělá funkční prototyp. Klient večer popíše nápad, AI agenti ho přes noc postaví a otestují a ráno si klient prohlédne funkční prototyp, jeho testy a seznam otevřených rozhodnutí. Rozhoduje člověk, stavějí agenti."
     founder_name: "Michal Maxian"
     area_served: "[TODO: confirm area served, e.g. Slovakia, European Union]"
-    email: "michal@maxian.sk"
+    email: "info@moonbloomlabs.com"
     legal_name: "[TODO: company legal name]"
   services:
     rag_ai_search: "Prototyp RAG chatu nad soukromými dokumenty klienta s odpověďmi, které citují zdroje, postavený přes noc."

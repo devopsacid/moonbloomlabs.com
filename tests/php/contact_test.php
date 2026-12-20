@@ -99,6 +99,11 @@ check($r['status'] === 500 && json_decode($r['body'], true)['error'] === 'config
 check(mbl_load_config('/nonexistent/config.php') === null, 'mbl_load_config on missing file -> null');
 $r = mbl_handle_request(server(), post(), cfg(['to' => 'not-an-email']), deps());
 check(str_contains((string) header_value($r, 'Location'), 'error=config'), 'invalid "to" -> error=config');
+$r = mbl_handle_request(server(), post(), cfg(['to' => 'a@example.com, not-an-email']), deps());
+check(str_contains((string) header_value($r, 'Location'), 'error=config'), 'one invalid address in a "to" list -> error=config');
+reset_state();
+$r = mbl_handle_request(server(), post(), cfg(['to' => ' a@example.com ,b@example.com,']), deps());
+check($r['status'] === 303 && count($mails) === 1 && $mails[0]['to'] === 'a@example.com, b@example.com', 'comma-separated "to" -> one mail to both recipients');
 check(basename(dirname(__DIR__, 2) . '/public/api/contact.php') === 'contact.php'
     && dirname('/h/moonbloomlabs.com/web/api/contact.php', 3) === '/h/moonbloomlabs.com', 'config path logic: web/api/contact.php -> dirname 2 of __DIR__ is site root');
 

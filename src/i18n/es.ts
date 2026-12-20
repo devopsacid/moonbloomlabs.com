@@ -32,7 +32,7 @@ export const es: Dictionary = {
       legal_heading: 'Legal',
       privacy: 'Política de privacidad',
       imprint: 'Aviso legal',
-      contact_line: 'Escríbanos: michal@maxian.sk',
+      contact_line: 'Escríbanos: info@moonbloomlabs.com',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'Cada versión la aprueba una persona.',
     },
@@ -745,21 +745,21 @@ export const es: Dictionary = {
         'Gracias. Le responderemos por correo electrónico para acordar el alcance y una tarde para empezar.',
       failure_title: 'Su mensaje no se ha enviado.',
       failure_body:
-        'Algo ha fallado por nuestra parte. Inténtelo de nuevo o escríbanos a michal@maxian.sk.',
+        'Algo ha fallado por nuestra parte. Inténtelo de nuevo o escríbanos a info@moonbloomlabs.com.',
       rate_limited:
         'Ha enviado varios mensajes en poco tiempo. Espere unos minutos y vuelva a intentarlo.',
       error_invalid:
         'Algunos campos necesitan un segundo vistazo. Revíselos y vuelva a enviar el formulario.',
       error_captcha: 'No hemos podido confirmar la comprobación de seguridad. Inténtelo de nuevo.',
       error_delivery:
-        'Su mensaje no se ha entregado. Inténtelo de nuevo o escríbanos a michal@maxian.sk.',
+        'Su mensaje no se ha entregado. Inténtelo de nuevo o escríbanos a info@moonbloomlabs.com.',
       error_method: 'Algo ha fallado en el formulario. Recargue la página e inténtelo de nuevo.',
       error_noscript_generic:
-        'Su mensaje no se ha enviado. Revise los campos e inténtelo de nuevo, o escríbanos a michal@maxian.sk.',
+        'Su mensaje no se ha enviado. Revise los campos e inténtelo de nuevo, o escríbanos a info@moonbloomlabs.com.',
     },
     turnstile_note: 'Este formulario usa Cloudflare Turnstile para evitar el spam.',
     talk: {
-      line: '¿Prefiere hablar? [Reserve una llamada](mailto:michal@maxian.sk?subject=Moonbloom%20Labs%20%E2%80%93%20llamada) y díganos qué horario le viene bien.',
+      line: '¿Prefiere hablar? [Reserve una llamada](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20llamada) y díganos qué horario le viene bien.',
       mailto_subject: 'Moonbloom Labs – llamada',
       mailto_body: 'Hola, me gustaría hablar sobre una idea. Horarios que me vienen bien: ',
     },
@@ -813,7 +813,7 @@ export const es: Dictionary = {
       {
         key: 'controller',
         title: 'Responsable del tratamiento',
-        body: 'El responsable del tratamiento de sus datos personales es [TODO: company legal name], con número de identificación (IČO) [TODO: IČO] y domicilio social en [TODO: registered address], Eslovaquia. Para cualquier cuestión sobre privacidad puede escribirnos a michal@maxian.sk.',
+        body: 'El responsable del tratamiento de sus datos personales es [TODO: company legal name], con número de identificación (IČO) [TODO: IČO] y domicilio social en [TODO: registered address], Eslovaquia. Para cualquier cuestión sobre privacidad puede escribirnos a info@moonbloomlabs.com.',
       },
       {
         key: 'contact_form',
@@ -858,7 +858,7 @@ export const es: Dictionary = {
       {
         key: 'rights',
         title: 'Sus derechos',
-        body: 'Tiene derecho a acceder a sus datos, a rectificarlos o suprimirlos, a limitar su tratamiento u oponerse a él y a recibirlos en un formato portable. Escríbanos a michal@maxian.sk y le responderemos en el plazo de un mes. También tiene derecho a presentar una reclamación ante una autoridad de control de protección de datos, en particular la del Estado miembro de la UE en el que resida o trabaje. Nuestra autoridad de control principal es la Oficina de Protección de Datos Personales de la República Eslovaca (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk). En España, la autoridad competente es la Agencia Española de Protección de Datos (AEPD, aepd.es).',
+        body: 'Tiene derecho a acceder a sus datos, a rectificarlos o suprimirlos, a limitar su tratamiento u oponerse a él y a recibirlos en un formato portable. Escríbanos a info@moonbloomlabs.com y le responderemos en el plazo de un mes. También tiene derecho a presentar una reclamación ante una autoridad de control de protección de datos, en particular la del Estado miembro de la UE en el que resida o trabaje. Nuestra autoridad de control principal es la Oficina de Protección de Datos Personales de la República Eslovaca (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk). En España, la autoridad competente es la Agencia Española de Protección de Datos (AEPD, aepd.es).',
       },
       {
         key: 'changes',
@@ -894,7 +894,7 @@ export const es: Dictionary = {
       register_value:
         '[TODO: register entry, e.g. Business Register of the District Court ..., Section ..., Insert No. ...]',
       contact_label: 'Correo electrónico',
-      contact_value: 'michal@maxian.sk',
+      contact_value: 'info@moonbloomlabs.com',
       hosting_label: 'Alojamiento web',
       hosting_value: 'Websupport s.r.o., Eslovaquia',
       representative_label: '',
@@ -932,7 +932,7 @@ export const es: Dictionary = {
         'Moonbloom Labs es un estudio de IA que convierte una idea en un prototipo funcional para la mañana siguiente. El cliente describe la idea por la tarde, los agentes de IA la construyen y la prueban durante la noche y, por la mañana, el cliente revisa un prototipo funcional, sus pruebas y una lista de decisiones pendientes. Decide una persona; construyen los agentes.',
       founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
-      email: 'michal@maxian.sk',
+      email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',
     },
     services: {

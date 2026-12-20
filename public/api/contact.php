@@ -410,9 +410,15 @@ function mbl_handle_request(array $server, array $post, ?array $config, array $d
         ];
     }
 
-    $to = is_array($config) ? (string) ($config['to'] ?? '') : '';
+    // "to" may list several recipients separated by commas; every one must be a valid address.
+    $toList = array_values(array_filter(array_map('trim', explode(',', is_array($config) ? (string) ($config['to'] ?? '') : ''))));
+    $toOk = $toList !== [];
+    foreach ($toList as $addr) {
+        $toOk = $toOk && filter_var($addr, FILTER_VALIDATE_EMAIL) !== false;
+    }
+    $to = implode(', ', $toList);
     $from = is_array($config) ? (string) ($config['from'] ?? '') : '';
-    if ($config === null || filter_var($to, FILTER_VALIDATE_EMAIL) === false || filter_var($from, FILTER_VALIDATE_EMAIL) === false) {
+    if ($config === null || !$toOk || filter_var($from, FILTER_VALIDATE_EMAIL) === false) {
         mbl_log($deps, 'ERROR', 'config missing or invalid (need valid "to" and "from")');
         return mbl_failure($server, $lang, $paths, 500, 'config');
     }

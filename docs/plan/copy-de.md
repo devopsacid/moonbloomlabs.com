@@ -7,7 +7,7 @@ claims_checked_against:
   - docs/plan/copy.md (EN master, its claims review and section 8/9/11.1 adaptation notes)
   - src/i18n/routes.ts (DE page routes and service slugs)
   - scripts/import-copy.mjs (deck format: YAML blocks under "### DE" / "#### DE")
-  - owner instruction 2026-10-22: contact email michal@maxian.sk; idea field 10–5000 characters
+  - owner instruction 2026-10-22: contact email info@moonbloomlabs.com; idea field 10–5000 characters
 ---
 
 # Moonbloom Labs: Website-Texte und SEO-Metadaten (Deutsch)
@@ -15,7 +15,7 @@ claims_checked_against:
 ## 0. How to use this file
 
 - Adapted from the EN master in `docs/plan/copy.md`. Every YAML block below has the **same keys, list lengths and order** as the matching EN block. Only the blocks under `### DE` / `#### DE` headings are imported (`scripts/import-copy.mjs`); everything else is notes.
-- `[TODO: contact email]` is replaced with `michal@maxian.sk`. Every other `[TODO: …]` stays exactly as in EN.
+- `[TODO: contact email]` is replaced with `info@moonbloomlabs.com`. Every other `[TODO: …]` stays exactly as in EN.
 - Register: formal "Sie" throughout. "KI" instead of "AI" in all copy and metadata (German search usage). Technical terms German B2B buyers search in English stay English: RAG, DevOps, CI/CD, Kubernetes, Infrastructure as Code, Observability, Onboarding, Gamification.
 - Typography: German noun capitalisation, otherwise sentence case as in EN. Straight YAML quotes; German quotation marks „…“ only inside text if ever needed. Ellipsis is the single character "…", preceded by a space where it stands for omitted words ("Passt gut, wenn …", "Wird gesendet …"). Colons and full stops instead of dashes, no exclamation marks. Typographic apostrophe in "So funktioniert’s".
 - `seo.title` is the complete `<title>` (≤ 60 characters incl. brand), `seo.description` ≤ 155 characters. Checked by script.
@@ -74,7 +74,7 @@ common:
     legal_heading: "Rechtliches"
     privacy: "Datenschutz"
     imprint: "Impressum"
-    contact_line: "Schreiben Sie uns: michal@maxian.sk"
+    contact_line: "Schreiben Sie uns: info@moonbloomlabs.com"
     copyright: "© 2026 Moonbloom Labs"
     principle_line: "Jedes Release gibt ein Mensch frei."
   breadcrumbs:
@@ -654,16 +654,16 @@ contact:
     success_title: "Ihre Idee ist gepflanzt."
     success_body: "Vielen Dank. Wir melden uns per E-Mail, um den Umfang und einen Abend für den Start abzustimmen."
     failure_title: "Ihre Nachricht wurde nicht gesendet."
-    failure_body: "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an michal@maxian.sk."
+    failure_body: "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@moonbloomlabs.com."
     rate_limited: "Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Bitte warten Sie ein paar Minuten und versuchen Sie es dann erneut."
     error_invalid: "Einige Felder brauchen noch einen Blick. Bitte prüfen Sie sie und senden Sie erneut."
     error_captcha: "Die Sicherheitsprüfung konnte nicht bestätigt werden. Bitte versuchen Sie es erneut."
-    error_delivery: "Ihre Nachricht wurde nicht zugestellt. Bitte versuchen Sie es erneut oder schreiben Sie uns an michal@maxian.sk."
+    error_delivery: "Ihre Nachricht wurde nicht zugestellt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@moonbloomlabs.com."
     error_method: "Mit dem Formular ist etwas schiefgelaufen. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
-    error_noscript_generic: "Ihre Nachricht wurde nicht gesendet. Bitte prüfen Sie die Felder und versuchen Sie es erneut, oder schreiben Sie uns an michal@maxian.sk."
+    error_noscript_generic: "Ihre Nachricht wurde nicht gesendet. Bitte prüfen Sie die Felder und versuchen Sie es erneut, oder schreiben Sie uns an info@moonbloomlabs.com."
   turnstile_note: "Dieses Formular nutzt Cloudflare Turnstile, um Spam fernzuhalten."
   talk:
-    line: "Lieber sprechen? [Vereinbaren Sie ein Gespräch](mailto:michal@maxian.sk?subject=Moonbloom%20Labs%20%E2%80%93%20Gespr%C3%A4ch) und nennen Sie uns Zeiten, die Ihnen passen."
+    line: "Lieber sprechen? [Vereinbaren Sie ein Gespräch](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20Gespr%C3%A4ch) und nennen Sie uns Zeiten, die Ihnen passen."
     mailto_subject: "Moonbloom Labs – Gespräch"
     mailto_body: "Guten Tag, ich würde gern über eine Idee sprechen. Diese Zeiten passen mir: "
   keywords:
@@ -721,7 +721,7 @@ privacy:
   sections:
     - key: "controller"
       title: "Verantwortlicher"
-      body: "Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten im Sinne der DSGVO ist [TODO: company legal name], Identifikationsnummer (IČO): [TODO: IČO], Sitz: [TODO: registered address], Slowakei. Bei Fragen zum Datenschutz erreichen Sie uns unter michal@maxian.sk."
+      body: "Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten im Sinne der DSGVO ist [TODO: company legal name], Identifikationsnummer (IČO): [TODO: IČO], Sitz: [TODO: registered address], Slowakei. Bei Fragen zum Datenschutz erreichen Sie uns unter info@moonbloomlabs.com."
     - key: "contact_form"
       title: "Was wir über das Kontaktformular erheben"
       body: "Wenn Sie das Kontaktformular absenden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen (falls angegeben), Ihre Beschreibung der Idee und Ihre bevorzugte Sprache. Wir verwenden diese Angaben ausschließlich, um Ihnen zu antworten und die angefragte Arbeit mit Ihnen zu besprechen. Wir nutzen sie nicht für Newsletter oder Werbung und verkaufen sie nicht."
@@ -748,7 +748,7 @@ privacy:
       body: "Nur die oben genannten Dienstleister, die in unserem Auftrag handeln: unser Hosting-Anbieter, unser E-Mail-Anbieter und Cloudflare für Webanalyse und Spamschutz. Darüber hinaus geben wir Ihre Daten nur weiter, wenn das Gesetz es verlangt."
     - key: "rights"
       title: "Ihre Rechte"
-      body: "Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung und auf Datenübertragbarkeit. Schreiben Sie dazu an michal@maxian.sk; wir antworten innerhalb eines Monats. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem EU-Mitgliedstaat, in dem Sie leben oder arbeiten. In Deutschland ist das die Datenschutzaufsichtsbehörde Ihres Bundeslandes, in Österreich die Datenschutzbehörde (dsb.gv.at). Federführend für uns zuständig ist das Amt für den Schutz personenbezogener Daten der Slowakischen Republik (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk)."
+      body: "Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung und auf Datenübertragbarkeit. Schreiben Sie dazu an info@moonbloomlabs.com; wir antworten innerhalb eines Monats. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem EU-Mitgliedstaat, in dem Sie leben oder arbeiten. In Deutschland ist das die Datenschutzaufsichtsbehörde Ihres Bundeslandes, in Österreich die Datenschutzbehörde (dsb.gv.at). Federführend für uns zuständig ist das Amt für den Schutz personenbezogener Daten der Slowakischen Republik (Úrad na ochranu osobných údajov SR, ÚOOÚ SR, dataprotection.gov.sk)."
     - key: "changes"
       title: "Änderungen dieser Datenschutzerklärung"
       body: "Wenn sich ändert, wie wir personenbezogene Daten verarbeiten, aktualisieren wir diese Seite und das Datum oben."
@@ -792,7 +792,7 @@ imprint:
     register_label: "Registereintrag"
     register_value: "[TODO: register entry, e.g. Business Register of the District Court ..., Section ..., Insert No. ...]"
     contact_label: "Kontakt"
-    contact_value: "michal@maxian.sk"
+    contact_value: "info@moonbloomlabs.com"
     hosting_label: "Hosting"
     hosting_value: "Websupport s.r.o., Slowakei"
   trade_name_note: "Moonbloom Labs ist die Geschäftsbezeichnung von [TODO: company legal name]."
@@ -838,7 +838,7 @@ jsonld:
     description: "Moonbloom Labs ist ein KI-Studio, das aus einer Idee bis zum nächsten Morgen einen funktionierenden Prototyp macht. Am Abend beschreibt der Kunde die Idee, über Nacht bauen und testen KI-Agenten sie, und am Morgen prüft der Kunde einen funktionierenden Prototyp, seine Tests und eine Liste offener Entscheidungen. Ein Mensch entscheidet, Agenten bauen."
     founder_name: "Michal Maxian"
     area_served: "[TODO: confirm area served, e.g. Slovakia, European Union]"
-    email: "michal@maxian.sk"
+    email: "info@moonbloomlabs.com"
     legal_name: "[TODO: company legal name]"
   services:
     rag_ai_search: "Prototyp eines RAG-Chats (Retrieval-Augmented Generation) über die vertraulichen Dokumente eines Kunden, mit Antworten samt Quellenangabe, über Nacht gebaut."
@@ -870,7 +870,7 @@ Keyword note: the DE keywords start from copy.md §11.1 and are unvalidated esti
 claims_review:
   passed:
     - "Every product claim is carried over from the EN master, whose claims review passed; no new capability, client, metric or price added."
-    - "Placeholders: every EN [TODO: …] kept verbatim except [TODO: contact email] -> michal@maxian.sk (owner instruction)."
+    - "Placeholders: every EN [TODO: …] kept verbatim except [TODO: contact email] -> info@moonbloomlabs.com (owner instruction)."
     - "Complaint right: Art. 77 DSGVO; Slovak ÚOOÚ SR named as the authority for us, DE federal-state authorities and AT Datenschutzbehörde as local examples."
   fixed_during_adaptation:
     - "FAQ 'languages' reframed as 'In welchen Sprachen arbeiten Sie?' with answer 'Englisch und Slowakisch', so the German site does not imply German-language service."

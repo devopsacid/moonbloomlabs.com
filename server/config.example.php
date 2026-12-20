@@ -9,7 +9,7 @@
  */
 
 return [
-    // Recipient of contact form submissions.
+    // Recipient(s) of contact form submissions; separate several with commas.
     'to' => 'you@example.com',
 
     // Fixed sender on the domain (must be a mailbox/alias that exists on the hosting).

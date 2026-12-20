@@ -30,7 +30,7 @@ export const en = {
       legal_heading: 'Legal',
       privacy: 'Privacy policy',
       imprint: 'Imprint',
-      contact_line: 'Write to us: michal@maxian.sk',
+      contact_line: 'Write to us: info@moonbloomlabs.com',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'A human approves every release.',
     },
@@ -781,20 +781,20 @@ export const en = {
       success_body: "Thank you. We'll reply by email to agree the scope and an evening to start.",
       failure_title: "Your message wasn't sent.",
       failure_body:
-        'Something went wrong on our side. Please try again, or write to us at michal@maxian.sk.',
+        'Something went wrong on our side. Please try again, or write to us at info@moonbloomlabs.com.',
       rate_limited:
         "You've sent several messages in a short time. Please wait a few minutes and try again.",
       error_invalid: 'Some fields need another look. Please check them and send again.',
       error_captcha: "We couldn't confirm the security check. Please try again.",
       error_delivery:
-        "Your message wasn't delivered. Please try again, or write to us at michal@maxian.sk.",
+        "Your message wasn't delivered. Please try again, or write to us at info@moonbloomlabs.com.",
       error_method: 'Something went wrong with the form. Please reload the page and try again.',
       error_noscript_generic:
-        "Your message wasn't sent. Please check the fields and try again, or write to us at michal@maxian.sk.",
+        "Your message wasn't sent. Please check the fields and try again, or write to us at info@moonbloomlabs.com.",
     },
     turnstile_note: 'This form uses Cloudflare Turnstile to keep out spam.',
     talk: {
-      line: 'Prefer to talk? [Book a call](mailto:michal@maxian.sk?subject=Book%20a%20call%20%E2%80%93%20Moonbloom%20Labs) and tell us when suits you.',
+      line: 'Prefer to talk? [Book a call](mailto:info@moonbloomlabs.com?subject=Book%20a%20call%20%E2%80%93%20Moonbloom%20Labs) and tell us when suits you.',
       mailto_subject: 'Moonbloom Labs – call',
       mailto_body: "Hello, I'd like to talk about an idea. Times that suit me: ",
     },
@@ -847,7 +847,7 @@ export const en = {
       {
         key: 'controller',
         title: 'Who is responsible for your data',
-        body: 'The controller of your personal data is [TODO: company legal name], ID (IČO): [TODO: IČO], registered at [TODO: registered address], Slovakia. You can contact us about privacy at michal@maxian.sk.',
+        body: 'The controller of your personal data is [TODO: company legal name], ID (IČO): [TODO: IČO], registered at [TODO: registered address], Slovakia. You can contact us about privacy at info@moonbloomlabs.com.',
       },
       {
         key: 'contact_form',
@@ -892,7 +892,7 @@ export const en = {
       {
         key: 'rights',
         title: 'Your rights',
-        body: 'You have the right to access your data, have it corrected or deleted, restrict or object to its processing, and receive it in a portable format. Write to michal@maxian.sk and we will respond within one month. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU country where you live or work. Our lead authority is the Office for Personal Data Protection of the Slovak Republic (Úrad na ochranu osobných údajov SR, dataprotection.gov.sk).',
+        body: 'You have the right to access your data, have it corrected or deleted, restrict or object to its processing, and receive it in a portable format. Write to info@moonbloomlabs.com and we will respond within one month. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU country where you live or work. Our lead authority is the Office for Personal Data Protection of the Slovak Republic (Úrad na ochranu osobných údajov SR, dataprotection.gov.sk).',
       },
       {
         key: 'changes',
@@ -928,7 +928,7 @@ export const en = {
       register_value:
         '[TODO: register entry, e.g. Business Register of the District Court ..., Section ..., Insert No. ...]',
       contact_label: 'Contact',
-      contact_value: 'michal@maxian.sk',
+      contact_value: 'info@moonbloomlabs.com',
       hosting_label: 'Hosting',
       hosting_value: 'Websupport s.r.o., Slovakia',
       representative_label: '',
@@ -965,7 +965,7 @@ export const en = {
         'Moonbloom Labs is an AI studio that turns an idea into a working prototype by the next morning. The client describes the idea in the evening, AI agents build and test it overnight, and in the morning the client reviews a working prototype, its tests and a list of open decisions. A human decides; agents build.',
       founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
-      email: 'michal@maxian.sk',
+      email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',
     },
     services: {
