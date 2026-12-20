@@ -4,7 +4,7 @@ description: 'An AI assistant for thousands of students and staff rests on sourc
 date: 2026-12-21
 key: university-ai-assistant
 service: rag_ai_search
-draft: true
+draft: false
 reviewed: false
 ---
 

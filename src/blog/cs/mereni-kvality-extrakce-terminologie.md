@@ -4,7 +4,7 @@ description: 'Jazykový model umí z dokumentů vytáhnout termíny za pár minu
 date: 2026-12-21
 key: measuring-terminology-extraction
 service: knowledge_management
-draft: true
+draft: false
 reviewed: false
 ---
 

@@ -4,7 +4,7 @@ description: 'Výkazy hodin na projekty jsou nutnost, ale nemusí být trápení
 date: 2026-12-21
 key: time-tracking-research-teams
 service: ai_integration
-draft: true
+draft: false
 reviewed: false
 ---
 

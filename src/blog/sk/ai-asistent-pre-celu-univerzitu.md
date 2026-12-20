@@ -4,8 +4,8 @@ description: 'AI asistent pre tisíce študentov a zamestnancov nestojí na mode
 date: 2026-12-21
 key: university-ai-assistant
 service: rag_ai_search
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 ---
 
 AI asistent pre celú univerzitu potrebuje štyri veci: jasne určené zdroje, z ktorých smie odpovedať, odpovede s odkazom na tieto zdroje, spôsob, ako zdroje udržať aktuálne, a prihlásenie, ktoré vie, kto sa pýta. Samotný jazykový model je z tohto zoznamu tá najmenšia starosť. Nižšie je to rozpísané na príklade [STU AI Platform, ktorú stavia tím za Moonbloom Labs](/sk/projekty/#stubarag) a ktorú používa viac ako 15 000 študentov a zamestnancov.

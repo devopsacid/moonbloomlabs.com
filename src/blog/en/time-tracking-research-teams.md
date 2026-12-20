@@ -4,7 +4,7 @@ description: 'Reporting hours against projects is a must, but it need not be a c
 date: 2026-12-21
 key: time-tracking-research-teams
 service: ai_integration
-draft: true
+draft: false
 reviewed: false
 ---
 

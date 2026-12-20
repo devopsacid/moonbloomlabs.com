@@ -4,7 +4,7 @@ description: 'Copernicus data is free, but analysing it has been a job for GIS s
 date: 2026-12-21
 key: satellite-data-without-gis
 service: chatbots_ai_assistants
-draft: true
+draft: false
 reviewed: false
 ---
 

@@ -4,7 +4,7 @@ description: 'Data Copernicus jsou zdarma, ale jejich analýza bývá doménou G
 date: 2026-12-21
 key: satellite-data-without-gis
 service: chatbots_ai_assistants
-draft: true
+draft: false
 reviewed: false
 ---
 

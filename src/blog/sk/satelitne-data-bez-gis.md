@@ -4,8 +4,8 @@ description: 'Dáta Copernicus sú zadarmo, no ich analýza býva doménou GIS �
 date: 2026-12-21
 key: satellite-data-without-gis
 service: chatbots_ai_assistants
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 ---
 
 Zo satelitných dát dnes viete získať odpoveď aj bez GIS softvéru a tímu pre diaľkový prieskum Zeme: stačí otázku položiť bežnou rečou asistentovi, ktorý vyberie vhodné snímky, spustí analýzu a výsledok ukáže na mape. Dáta európskeho programu Copernicus sú verejné a zadarmo. Prekážkou nebol ich nedostatok, ale nástroje a znalosti potrebné na ich spracovanie. Práve to rieši [Sentinel Assistant, za ktorým stojí tím Moonbloom Labs](/sk/projekty/#sentinel).

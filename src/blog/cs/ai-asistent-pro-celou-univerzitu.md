@@ -4,7 +4,7 @@ description: 'AI asistent pro tisíce studentů a zaměstnanců nestojí na mode
 date: 2026-12-21
 key: university-ai-assistant
 service: rag_ai_search
-draft: true
+draft: false
 reviewed: false
 ---
 

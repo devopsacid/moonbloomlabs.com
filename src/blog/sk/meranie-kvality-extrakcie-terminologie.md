@@ -4,8 +4,8 @@ description: 'Jazykový model vie z dokumentov vytiahnuť termíny za pár minú
 date: 2026-12-21
 key: measuring-terminology-extraction
 service: knowledge_management
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 ---
 
 Kvalitu automatickej extrakcie terminológie meriate tak, že výsledok porovnáte so zlatým datasetom, teda so zoznamom termínov, ktorý pre rovnaké dokumenty schválili odborníci. Z porovnania vychádzajú dve základné čísla: presnosť (koľko z navrhnutých termínov je naozaj termínmi) a úplnosť (koľko skutočných termínov systém našiel). Bez zlatého datasetu sa dá kvalita len odhadovať. Na tomto princípe stojí [language-analytics, ktorý vznikol v Moonbloom Labs v spolupráci s EUBA](/sk/projekty/#language-analytics).

@@ -4,7 +4,7 @@ description: 'A language model can pull terms out of documents in minutes. How t
 date: 2026-12-21
 key: measuring-terminology-extraction
 service: knowledge_management
-draft: true
+draft: false
 reviewed: false
 ---
 

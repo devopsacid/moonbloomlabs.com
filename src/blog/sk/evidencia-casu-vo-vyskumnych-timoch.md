@@ -4,8 +4,8 @@ description: 'Výkazy hodín na projekty sú nutnosť, ale nemusia byť trápeni
 date: 2026-12-21
 key: time-tracking-research-teams
 service: ai_integration
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 ---
 
 Evidencia času vo výskumnom tíme prestane ťažiť, keď sa čas zapisuje priebežne ako rozsah od–do k úlohe, nič sa nezaokrúhľuje, mesiac sa odovzdá jedným krokom a výkaz pre projekt sa dá exportovať bez prepisovania. Ak k tomu pridáte AI asistenta, ktorý smie čas zapísať za vás, väčšina otravnej práce zmizne. Na týchto princípoch stojí [Chronos, za ktorým stojí tím Moonbloom Labs](/sk/projekty/#chronos).
