@@ -1,7 +1,6 @@
 import { SITE_URL, SITE_NAME, TEAM } from '../config/site';
 import type { Dictionary } from '../i18n/dictionary';
 import { LOCALE_META, type Locale } from '../i18n/routes';
-import { ACTIVE_LOCALES } from '../i18n/active';
 import { plain, hasTodo } from '../i18n';
 
 export const ORG_ID = `${SITE_URL}/#org`;
@@ -28,7 +27,8 @@ export function organization(d: Dictionary): Json {
     email: o.email,
     areaServed: o.area_served,
     founder: TEAM.map((m) => ({ '@type': 'Person', '@id': personId(m.key), name: m.name })),
-    knowsLanguage: ACTIVE_LOCALES.map((l) => LOCALE_META[l].formatLang),
+    // Languages we work in with clients, not the site's locales.
+    knowsLanguage: (['en', 'sk', 'cs'] as const).map((l) => LOCALE_META[l].formatLang),
   });
 }
 

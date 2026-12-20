@@ -226,8 +226,8 @@ export const en = {
         },
         {
           key: 'languages',
-          q: 'Do you work in English and Slovak?',
-          a: "Yes. The intake call, the brief, the prototype's interface and the documentation can be in English or Slovak.",
+          q: 'Which languages do you work in?',
+          a: "English, Slovak and Czech. The intake call, the brief, the prototype's interface and the documentation can be in any of the three.",
         },
         {
           key: 'after',
@@ -722,7 +722,7 @@ export const en = {
     seo: {
       title: 'Plant your idea | Contact Moonbloom Labs',
       description:
-        "Describe your idea and we'll reply to agree the scope and an evening to start. In English or Slovak.",
+        "Describe your idea and we'll reply to agree the scope and an evening to start. In English, Slovak or Czech.",
     },
     og: {
       title: 'Plant your idea with Moonbloom Labs',

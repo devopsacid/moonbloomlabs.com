@@ -229,8 +229,8 @@ export const es: Dictionary = {
         },
         {
           key: 'languages',
-          q: '¿Trabajan en inglés y en eslovaco?',
-          a: 'Sí. La llamada inicial, la descripción del proyecto, la interfaz del prototipo y la documentación pueden estar en inglés o en eslovaco.',
+          q: '¿En qué idiomas trabajan?',
+          a: 'En inglés, eslovaco y checo. La llamada inicial, la descripción del proyecto, la interfaz del prototipo y la documentación pueden estar en cualquiera de estos idiomas.',
         },
         {
           key: 'after',
@@ -685,7 +685,7 @@ export const es: Dictionary = {
     seo: {
       title: 'Siembre su idea | Contacto Moonbloom Labs',
       description:
-        'Describa su idea y le responderemos para acordar el alcance y una tarde para empezar. Trabajamos en inglés o en eslovaco.',
+        'Describa su idea y le responderemos para acordar el alcance y una tarde para empezar. Trabajamos en inglés, eslovaco o checo.',
     },
     og: {
       title: 'Siembre su idea con Moonbloom Labs',

@@ -229,7 +229,7 @@ export const de: Dictionary = {
         {
           key: 'languages',
           q: 'In welchen Sprachen arbeiten Sie?',
-          a: 'Auf Englisch und Slowakisch. Das Vorgespräch, das Briefing, die Oberfläche des Prototyps und die Dokumentation können auf Englisch oder Slowakisch sein.',
+          a: 'Auf Englisch, Slowakisch und Tschechisch. Das Vorgespräch, das Briefing, die Oberfläche des Prototyps und die Dokumentation können in jeder dieser Sprachen sein.',
         },
         {
           key: 'after',
@@ -720,7 +720,7 @@ export const de: Dictionary = {
     seo: {
       title: 'Idee pflanzen | Kontakt zu Moonbloom Labs',
       description:
-        'Beschreiben Sie Ihre Idee. Wir melden uns, um den Umfang und einen Abend für den Start abzustimmen. Auf Englisch oder Slowakisch.',
+        'Beschreiben Sie Ihre Idee. Wir melden uns, um den Umfang und einen Abend für den Start abzustimmen. Auf Englisch, Slowakisch oder Tschechisch.',
     },
     og: {
       title: 'Pflanzen Sie Ihre Idee bei Moonbloom Labs',

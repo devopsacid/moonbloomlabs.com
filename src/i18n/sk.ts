@@ -227,8 +227,8 @@ export const sk: Dictionary = {
         },
         {
           key: 'languages',
-          q: 'Pracujete po anglicky aj po slovensky?',
-          a: 'Áno. Úvodný hovor, zadanie, rozhranie prototypu aj dokumentácia môžu byť v angličtine alebo slovenčine.',
+          q: 'V akých jazykoch pracujete?',
+          a: 'Po slovensky, česky a anglicky. Úvodný hovor, zadanie, rozhranie prototypu aj dokumentácia môžu byť v ktoromkoľvek z týchto jazykov.',
         },
         {
           key: 'after',
@@ -714,7 +714,7 @@ export const sk: Dictionary = {
     seo: {
       title: 'Zasaďte svoj nápad | Kontakt Moonbloom Labs',
       description:
-        'Opíšte nám svoj nápad. Ozveme sa, dohodneme rozsah a večer, kedy začneme. Po slovensky alebo po anglicky.',
+        'Opíšte nám svoj nápad. Ozveme sa, dohodneme rozsah a večer, kedy začneme. Po slovensky, česky alebo po anglicky.',
     },
     og: {
       title: 'Zasaďte svoj nápad v Moonbloom Labs',

@@ -227,7 +227,7 @@ export const cs: Dictionary = {
         {
           key: 'languages',
           q: 'V jakém jazyce spolu budeme komunikovat?',
-          a: 'Úvodní hovor, zadání, rozhraní prototypu i dokumentace můžou být v angličtině nebo ve slovenštině. [TODO: confirm whether Czech is offered for the intake, prototype UI and documentation]',
+          a: 'Česky, slovensky nebo anglicky. Úvodní hovor, zadání, rozhraní prototypu i dokumentace můžou být v kterémkoli z těchto jazyků.',
         },
         {
           key: 'after',
@@ -713,7 +713,7 @@ export const cs: Dictionary = {
     seo: {
       title: 'Zasaďte svůj nápad | Kontakt Moonbloom Labs',
       description:
-        'Popište nám svůj nápad. Ozveme se a domluvíme rozsah i večer, kdy začneme. Slovensky nebo anglicky.',
+        'Popište nám svůj nápad. Ozveme se a domluvíme rozsah i večer, kdy začneme. Česky, slovensky nebo anglicky.',
     },
     og: {
       title: 'Zasaďte svůj nápad v Moonbloom Labs',
