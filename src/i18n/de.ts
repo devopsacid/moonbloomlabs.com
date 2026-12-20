@@ -885,7 +885,7 @@ export const de: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'Mit Ihrer Einwilligung setzt Google Analytics die Cookies _ga und _ga_<ID>, um Besuche zu unterscheiden; sie bleiben höchstens zwei Jahre gespeichert. Ihre Wahl im Cookie-Hinweis speichern wir im lokalen Speicher Ihres Browsers (mb-consent), damit wir nicht erneut fragen; sie enthält keine personenbezogenen Daten. Ohne Ihre Einwilligung setzt diese Website keine Cookies für Analyse oder Werbung.',
+        body: 'Mit Ihrer Einwilligung setzt Google Analytics die Cookies _ga und _ga_<ID>, um Besuche zu unterscheiden; sie bleiben höchstens zwei Jahre gespeichert. Ihre Wahl im Cookie-Hinweis speichern wir im lokalen Speicher Ihres Browsers (mb-consent), damit wir nicht erneut fragen; sie enthält keine personenbezogenen Daten. Wenn Sie im Sprachmenü eine Sprache wählen, speichern wir diese Wahl ebenfalls im lokalen Speicher (mb-lang), damit die Startseite Sie nicht auf die Sprache Ihres Browsers umleitet. Ohne Ihre Einwilligung setzt diese Website keine Cookies für Analyse oder Werbung.',
       },
       {
         key: 'recipients',

@@ -65,3 +65,16 @@ const items = ACTIVE_LOCALES.map((l) => ({
     </ul>
   </nav>
 )}
+
+<script>
+  // Remember an explicit language choice, so the English home never redirects this visitor again.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('.lang-list a[hreflang]');
+    if (!a) return;
+    try {
+      localStorage.setItem('mb-lang', a.hreflang);
+    } catch {
+      /* storage blocked: the choice simply is not remembered */
+    }
+  });
+</script>

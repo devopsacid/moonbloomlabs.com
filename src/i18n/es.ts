@@ -848,7 +848,7 @@ export const es: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'Con su consentimiento, Google Analytics instala las cookies _ga y _ga_<ID> para distinguir las visitas; duran como máximo dos años. Guardamos su elección del aviso de cookies en el almacenamiento local de su navegador (mb-consent) para no volver a preguntar; no contiene datos personales. Sin su consentimiento, este sitio no instala cookies de analítica ni de publicidad.',
+        body: 'Con su consentimiento, Google Analytics instala las cookies _ga y _ga_<ID> para distinguir las visitas; duran como máximo dos años. Guardamos su elección del aviso de cookies en el almacenamiento local de su navegador (mb-consent) para no volver a preguntar; no contiene datos personales. Si elige un idioma en el menú de idiomas, guardamos también esa elección en el almacenamiento local (mb-lang) para que la página de inicio no le redirija al idioma de su navegador. Sin su consentimiento, este sitio no instala cookies de analítica ni de publicidad.',
       },
       {
         key: 'recipients',

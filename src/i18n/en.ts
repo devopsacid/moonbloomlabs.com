@@ -882,7 +882,7 @@ export const en = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: "With your consent, Google Analytics sets the cookies _ga and _ga_<ID> to tell visits apart; they last up to two years. Your choice in the cookie banner is kept in your browser's local storage (mb-consent) so that we do not ask again; it contains no personal data. Without your consent, this website sets no cookies for analytics or advertising.",
+        body: "With your consent, Google Analytics sets the cookies _ga and _ga_<ID> to tell visits apart; they last up to two years. Your choice in the cookie banner is kept in your browser's local storage (mb-consent) so that we do not ask again; it contains no personal data. If you pick a language in the language menu, we keep that choice in local storage too (mb-lang), so that the home page does not switch you to your browser's language. Without your consent, this website sets no cookies for analytics or advertising.",
       },
       {
         key: 'recipients',

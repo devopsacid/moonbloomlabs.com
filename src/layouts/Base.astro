@@ -7,7 +7,9 @@ import { getDictionary } from '../i18n';
 import { organization } from '../lib/schema-org';
 import { CF_ANALYTICS_TOKEN, GTM_ID } from '../config/site';
 import { CONSENT_UI } from '../i18n/consent-ui';
-import { pagePath } from '../i18n/routes';
+import { DEFAULT_LOCALE, pagePath } from '../i18n/routes';
+import { ACTIVE_LOCALES } from '../i18n/active';
+import langRedirect from '../scripts/lang-redirect.js?url';
 import type { Locale, PageRef } from '../i18n/routes';
 
 interface Props {
@@ -36,11 +38,17 @@ const {
 } = Astro.props;
 const d = getDictionary(locale);
 const c = CONSENT_UI[locale];
+const isDefaultHome =
+  locale === DEFAULT_LOCALE && pageRef.kind === 'page' && pageRef.key === 'home';
+const homes = Object.fromEntries(
+  ACTIVE_LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((l) => [l, pagePath(l, 'home')]),
+);
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
+    {isDefaultHome && <script is:inline src={langRedirect} data-homes={JSON.stringify(homes)} />}
     <Head
       locale={locale}
       pageRef={pageRef}

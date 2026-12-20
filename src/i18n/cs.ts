@@ -872,7 +872,7 @@ export const cs: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'S vaším souhlasem nastaví Google Analytics cookies _ga a _ga_<ID>, které rozlišují návštěvy; platí nejvýše dva roky. Vaši volbu z lišty cookies si pamatujeme v místním úložišti prohlížeče (mb-consent), abychom se neptali znovu; neobsahuje žádné osobní údaje. Bez vašeho souhlasu tento web nenastavuje cookies pro analytiku ani reklamu.',
+        body: 'S vaším souhlasem nastaví Google Analytics cookies _ga a _ga_<ID>, které rozlišují návštěvy; platí nejvýše dva roky. Vaši volbu z lišty cookies si pamatujeme v místním úložišti prohlížeče (mb-consent), abychom se neptali znovu; neobsahuje žádné osobní údaje. Pokud v nabídce jazyků zvolíte jazyk, uložíme tuto volbu také do místního úložiště (mb-lang), aby vás úvodní stránka nepřepínala na jazyk prohlížeče. Bez vašeho souhlasu tento web nenastavuje cookies pro analytiku ani reklamu.',
       },
       {
         key: 'recipients',
