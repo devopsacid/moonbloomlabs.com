@@ -1,13 +1,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { SERVICE_KEYS, PAGE_KEYS, allPages, type Locale } from './src/i18n/routes';
+import { SERVICE_KEYS, PAGE_KEYS, allPages, workPages, type Locale } from './src/i18n/routes';
 import { ACTIVE_LOCALES } from './src/i18n/active';
 import { blogPages } from './src/lib/blog';
 
 const SITE = 'https://moonbloomlabs.com';
 // Drafts are never in the sitemap (they render noindex in review builds only).
-const pages = [...allPages(ACTIVE_LOCALES), ...blogPages(ACTIVE_LOCALES, false)];
+const pages = [
+  ...allPages(ACTIVE_LOCALES),
+  ...workPages(ACTIVE_LOCALES),
+  ...blogPages(ACTIVE_LOCALES, false),
+];
 // path -> every translation of the same page, for hreflang alternates in the sitemap.
 const byPath = new Map(pages.map((p) => [p.path, p]));
 const sibling = (ref: (typeof pages)[number]['ref']) =>

@@ -9,18 +9,21 @@ import Thanks from '../views/Thanks.astro';
 import Legal from '../views/Legal.astro';
 import BlogIndex from '../views/BlogIndex.astro';
 import BlogPost from '../views/BlogPost.astro';
+import Work from '../views/Work.astro';
 import { blogPages } from '../lib/blog';
 import { SHOW_DRAFTS } from '../config/site';
-import { allPages, type Locale, type PageRef } from '../i18n/routes';
+import { allPages, workPages, type Locale, type PageRef } from '../i18n/routes';
 import { ACTIVE_LOCALES } from '../i18n/active';
 
 export const getStaticPaths = (() =>
-  [...allPages(ACTIVE_LOCALES), ...blogPages(ACTIVE_LOCALES, SHOW_DRAFTS)].map(
-    ({ locale, ref, path }) => ({
-      params: { path: path === '/' ? undefined : path.replace(/^\/|\/$/g, '') },
-      props: { locale, ref, path },
-    }),
-  )) satisfies GetStaticPaths;
+  [
+    ...allPages(ACTIVE_LOCALES),
+    ...workPages(ACTIVE_LOCALES),
+    ...blogPages(ACTIVE_LOCALES, SHOW_DRAFTS),
+  ].map(({ locale, ref, path }) => ({
+    params: { path: path === '/' ? undefined : path.replace(/^\/|\/$/g, '') },
+    props: { locale, ref, path },
+  }))) satisfies GetStaticPaths;
 
 interface Props {
   locale: Locale;
@@ -40,3 +43,4 @@ const { locale, ref, path } = Astro.props;
 {ref.kind === 'service' && <ServiceDetail locale={locale} serviceKey={ref.key} />}
 {ref.kind === 'blog' && <BlogIndex locale={locale} pageRef={ref} />}
 {ref.kind === 'post' && <BlogPost locale={locale} pageRef={ref} path={path} />}
+{ref.kind === 'work' && <Work locale={locale} />}

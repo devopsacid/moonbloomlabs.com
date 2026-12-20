@@ -91,7 +91,7 @@ export function breadcrumbs(items: { name: string; url: string }[]): Json {
 }
 
 export function webPage(
-  type: 'ContactPage' | 'AboutPage' | 'WebPage',
+  type: 'ContactPage' | 'AboutPage' | 'WebPage' | 'CollectionPage',
   name: string,
   url: string,
   locale: Locale,

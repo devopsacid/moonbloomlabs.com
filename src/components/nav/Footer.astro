@@ -4,7 +4,8 @@ import { SERVICE_KEYS, pagePath, servicePath, type Locale, type PageRef } from '
 import Mark from '../art/Mark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { BLOG_UI } from '../../i18n/blog-ui';
-import { BLOG_PATHS } from '../../i18n/routes';
+import { BLOG_PATHS, WORK_PATHS } from '../../i18n/routes';
+import { WORK_UI, isWorkLocale } from '../../i18n/work';
 import { posts } from '../../lib/blog';
 import { SHOW_DRAFTS, GTM_ID } from '../../config/site';
 import { CONSENT_UI } from '../../i18n/consent-ui';
@@ -57,6 +58,11 @@ const hasBlog = posts([locale], SHOW_DRAFTS).length > 0;
           <li>
             <a href={`${pagePath(locale, 'home')}#how-it-works`}>{d.common.nav.how_it_works}</a>
           </li>
+          {isWorkLocale(locale) && (
+            <li>
+              <a href={WORK_PATHS[locale]}>{WORK_UI[locale].nav}</a>
+            </li>
+          )}
           <li>
             <a href={pagePath(locale, 'about')}>{d.common.nav.about}</a>
           </li>

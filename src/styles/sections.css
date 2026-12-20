@@ -418,21 +418,44 @@
 .legal h2 + p {
   margin-top: var(--space-3);
 }
-.legal dl {
+.legal dl,
+.facts {
   display: grid;
   gap: var(--space-4) var(--space-6);
   grid-template-columns: 1fr;
 }
 @media (min-width: 40rem) {
-  .legal dl {
+  .legal dl,
+  .facts {
     grid-template-columns: 14rem 1fr;
   }
 }
-.legal dt {
+.legal dt,
+.facts dt {
   font-weight: 600;
 }
-.legal dd {
+.legal dd,
+.facts dd {
   margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Projects */
+.project {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-8);
+  scroll-margin-top: var(--space-8);
+}
+.project + .project {
+  margin-top: var(--space-10);
+}
+.project__shot {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  height: auto;
+}
+.project__role {
+  color: var(--fg-muted);
 }
 .toc {
   border: 1px solid var(--border);

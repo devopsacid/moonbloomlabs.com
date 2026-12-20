@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import { WORK_IDS, WORK_PROJECTS, WORK_UI, type WorkLocale } from '../i18n/work';
+import { posts } from '../lib/blog';
+import { webPage, ORG_ID } from '../lib/schema-org';
+import { SITE_URL, SHOW_DRAFTS } from '../config/site';
+import { WORK_PATHS, type Locale } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = WORK_UI[locale as WorkLocale];
+const url = `${SITE_URL}${WORK_PATHS[locale]}`;
+const localPosts = posts([locale], SHOW_DRAFTS);
+const projects = WORK_IDS.map((id) => ({
+  id,
+  ...WORK_PROJECTS[id],
+  copy: ui.projects[id],
+  post: localPosts.find((p) => p.key === WORK_PROJECTS[id].blogKey),
+}));
+---
+
+<Base
+  locale={locale}
+  pageRef={{ kind: 'work' }}
+  title={ui.title}
+  description={ui.description}
+  ridge="dawn-50"
+  jsonld={[
+    webPage('CollectionPage', ui.h1, url, locale),
+    ...projects.map((p) => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: p.copy.name,
+      description: p.copy.tagline,
+      url: p.url,
+      applicationCategory: 'WebApplication',
+      creator: { '@id': ORG_ID },
+    })),
+  ]}
+>
+  <section class="intro surface-night" style="padding-bottom: var(--space-8)">
+    <div class="container reading">
+      <h1>{ui.h1}</h1>
+      <p class="lead">{ui.intro}</p>
+    </div>
+  </section>
+  <section class="section surface-dawn" style="padding-top: var(--space-8)">
+    <div class="container">
+      {projects.map((p) => (
+        <article id={p.id} class="project" aria-labelledby={`${p.id}-title`}>
+          <div class={p.image ? 'split' : 'reading'} style="align-items: start">
+            <div class="stack">
+              <h2 id={`${p.id}-title`}>{p.copy.name}</h2>
+              <p class="lead">{p.copy.tagline}</p>
+              <p class="project__role">{p.inhouse ? ui.role_inhouse : ui.role_team}</p>
+              <h3>{ui.labels.problem}</h3>
+              <p>{p.copy.problem}</p>
+              <h3>{ui.labels.built}</h3>
+              <p>{p.copy.built}</p>
+              <h3>{ui.labels.outcome}</h3>
+              <p>{p.copy.outcome}</p>
+            </div>
+            {p.image && (
+              <img
+                class="project__shot"
+                src={p.image.src}
+                width={p.image.width}
+                height={p.image.height}
+                alt={p.copy.alt ?? ''}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+          <dl class="facts" style="margin-top: var(--space-6)">
+            <dt>{ui.labels.role}</dt>
+            <dd>{p.inhouse ? ui.role_inhouse : ui.role_team}</dd>
+            {p.copy.partner && (
+              <>
+                <dt>{ui.labels.partner}</dt>
+                <dd>{p.copy.partner}</dd>
+              </>
+            )}
+            <dt>{ui.labels.stack}</dt>
+            <dd>{p.stack.join(', ')}</dd>
+            <dt>{ui.labels.link}</dt>
+            <dd>
+              <a href={p.url} rel="noopener">
+                {p.url.replace(/^https:\/\//, '').replace(/\/$/, '')}
+              </a>
+            </dd>
+            {p.repo && (
+              <>
+                <dt>{ui.labels.repo}</dt>
+                <dd>
+                  <a href={p.repo} rel="noopener">
+                    {p.repo.replace(/^https:\/\//, '')}
+                  </a>
+                </dd>
+              </>
+            )}
+          </dl>
+          {p.post && (
+            <p style="margin-top: var(--space-5)">
+              {ui.labels.read_more}: <a href={p.post.path}>{p.post.title}</a>
+            </p>
+          )}
+        </article>
+      ))}
+      <section id="research" class="project reading" aria-labelledby="research-title">
+        <h2 id="research-title">{ui.research.title}</h2>
+        <p>{ui.research.intro}</p>
+        <p>
+          <cite>{ui.research.paper}</cite>
+        </p>
+        <p>{ui.research.authors}</p>
+        <p class="project__role">{ui.research.status}</p>
+      </section>
+    </div>
+  </section>
+</Base>

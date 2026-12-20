@@ -143,11 +143,20 @@ export const BLOG_PATHS: Record<Locale, string> = {
   es: '/es/blog/',
 };
 
+/** Projects page; only the locales whose copy exists in src/i18n/work.ts. */
+export const WORK_PATHS: Partial<Record<Locale, string>> = {
+  en: '/work/',
+  cs: '/cs/projekty/',
+  sk: '/sk/projekty/',
+};
+
 /** What a page is, independent of language. Used for alternates and the language switcher. */
 export type PageRef =
   | { kind: 'page'; key: PageKey }
   | { kind: 'service'; key: ServiceKey }
   | { kind: 'notFound' }
+  /** Projects page, in the locales of WORK_PATHS. */
+  | { kind: 'work' }
   /** Blog index; `locales` = those with at least one post. */
   | { kind: 'blog'; locales: readonly Locale[] }
   /** One post; `paths` holds only the translations that exist. */
@@ -157,6 +166,7 @@ export type PageRef =
 export function refLocales(ref: PageRef, active: readonly Locale[]): Locale[] {
   if (ref.kind === 'blog') return active.filter((l) => ref.locales.includes(l));
   if (ref.kind === 'post') return active.filter((l) => l in ref.paths);
+  if (ref.kind === 'work') return active.filter((l) => l in WORK_PATHS);
   return [...active];
 }
 
@@ -167,6 +177,7 @@ export function refPath(locale: Locale, ref: PageRef): string {
   if (ref.kind === 'blog')
     return ref.locales.includes(locale) ? BLOG_PATHS[locale] : pagePath(locale, 'home');
   if (ref.kind === 'post') return ref.paths[locale] ?? pagePath(locale, 'home');
+  if (ref.kind === 'work') return WORK_PATHS[locale] ?? pagePath(locale, 'home');
   return '/404.html';
 }
 
@@ -184,6 +195,16 @@ export function allPages(
     }
   }
   return out;
+}
+
+/** The Projects page in every given locale that has one. */
+export function workPages(
+  locales: readonly Locale[],
+): { locale: Locale; ref: PageRef; path: string }[] {
+  return locales.flatMap((locale) => {
+    const path = WORK_PATHS[locale];
+    return path ? [{ locale, ref: { kind: 'work' } as PageRef, path }] : [];
+  });
 }
 
 export const NOINDEX_PAGES: readonly PageKey[] = ['thanks'];

@@ -1,7 +1,8 @@
 ---
 import { getDictionary } from '../../i18n';
-import { BLOG_PATHS, pagePath, type Locale, type PageRef } from '../../i18n/routes';
+import { BLOG_PATHS, WORK_PATHS, pagePath, type Locale, type PageRef } from '../../i18n/routes';
 import { BLOG_UI } from '../../i18n/blog-ui';
+import { WORK_UI, isWorkLocale } from '../../i18n/work';
 import { posts } from '../../lib/blog';
 import { SHOW_DRAFTS } from '../../config/site';
 import Mark from '../art/Mark.astro';
@@ -21,11 +22,16 @@ const current: string | null =
       ? 'services'
       : pageRef.kind === 'blog' || pageRef.kind === 'post'
         ? 'blog'
-        : null;
+        : pageRef.kind === 'work'
+          ? 'work'
+          : null;
 const hasBlog = posts([locale], SHOW_DRAFTS).length > 0;
 const links = [
   { key: 'how', label: c.nav.how_it_works, href: `${pagePath(locale, 'home')}#how-it-works` },
   { key: 'services', label: c.nav.services, href: pagePath(locale, 'services') },
+  ...(isWorkLocale(locale)
+    ? [{ key: 'work', label: WORK_UI[locale].nav, href: WORK_PATHS[locale]! }]
+    : []),
   { key: 'about', label: c.nav.about, href: pagePath(locale, 'about') },
   ...(hasBlog ? [{ key: 'blog', label: BLOG_UI[locale].nav, href: BLOG_PATHS[locale] }] : []),
   { key: 'contact', label: c.nav.contact, href: pagePath(locale, 'contact') },
