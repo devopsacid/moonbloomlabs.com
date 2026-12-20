@@ -41,7 +41,7 @@ export const WORK_PROJECTS: Record<
     url: 'https://devopsacid.github.io/language-analytics/',
     repo: 'https://github.com/devopsacid/language-analytics',
     image: { src: '/work/language-analytics.webp', width: 1200, height: 750 },
-    stack: ['OCR', 'LLM', 'Semantic search', 'Gold datasets'],
+    stack: ['OCR', 'LLM'],
     blogKey: 'measuring-terminology-extraction',
     inhouse: true,
   },
