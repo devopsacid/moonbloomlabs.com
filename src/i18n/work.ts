@@ -92,7 +92,7 @@ export interface WorkUi {
   };
   research: { title: string; intro: string; authors: string; paper: string; status: string };
   projects: Record<WorkId, ProjectCopy>;
-  home: { intro: string; all_link: string; card_link: string };
+  home: { all_link: string };
 }
 
 const PAPER =
@@ -176,9 +176,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       },
     },
     home: {
-      intro: 'Projekty, za ktorými stojí náš tím. Každý je živý a dá sa overiť.',
       all_link: 'Všetky projekty a výskum',
-      card_link: 'Viac o projekte',
     },
   },
   en: {
@@ -258,9 +256,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       },
     },
     home: {
-      intro: 'Projects our team stands behind. Each one is live and can be checked.',
       all_link: 'All projects and research',
-      card_link: 'More about the project',
     },
   },
   cs: {
@@ -339,9 +335,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       },
     },
     home: {
-      intro: 'Projekty, za kterými stojí náš tým. Každý je živý a dá se ověřit.',
       all_link: 'Všechny projekty a výzkum',
-      card_link: 'Víc o projektu',
     },
   },
 };

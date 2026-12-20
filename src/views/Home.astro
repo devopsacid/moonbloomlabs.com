@@ -7,7 +7,8 @@ import Icon from '../components/art/Icon.astro';
 import { getDictionary, rich, hasTodo } from '../i18n';
 import { SHOW_TODOS } from '../config/site';
 import { faqPage, website } from '../lib/schema-org';
-import { pagePath, servicePath, type Locale, type ServiceKey } from '../i18n/routes';
+import { pagePath, servicePath, WORK_PATHS, type Locale, type ServiceKey } from '../i18n/routes';
+import { WORK_IDS, WORK_PROJECTS, WORK_UI, isWorkLocale } from '../i18n/work';
 
 interface Props {
   locale: Locale;
@@ -30,7 +31,9 @@ const glyph: Record<string, 'seed' | 'closed' | 'half' | 'open'> = {
 };
 const stepsA = h.how.steps.slice(0, 2);
 const stepsB = h.how.steps.slice(2);
-const proofReady = !h.proof.body.includes('[TODO');
+// Proof cards exist only in the locales with Projects copy (src/i18n/work.ts).
+const work = isWorkLocale(locale) ? WORK_UI[locale] : undefined;
+const workPath = WORK_PATHS[locale];
 ---
 
 <Base
@@ -174,13 +177,31 @@ const proofReady = !h.proof.body.includes('[TODO');
     </div>
   </section>
 
-  {proofReady && (
+  {work && workPath && (
     <section class="section surface-dawn-alt" aria-labelledby="proof-title">
       <div class="container">
-        <div class="reading">
+        <div class="section-head">
           <h2 id="proof-title">{h.proof.title}</h2>
-          <p set:html={rich(h.proof.body, locale)} />
+          <p class="lead">{h.proof.body}</p>
         </div>
+        <ul class="card-grid" role="list">
+          {WORK_IDS.map((id) => (
+            <li>
+              <article class="service-card" data-testid={`work-card-${id}`}>
+                <h3>
+                  <a href={`${workPath}#${id}`}>{work.projects[id].name}</a>
+                </h3>
+                <p>{work.projects[id].tagline}</p>
+                <p class="small">
+                  {WORK_PROJECTS[id].inhouse ? work.role_inhouse : work.role_team}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top: var(--space-6)">
+          <a href={workPath}>{work.home.all_link}</a>
+        </p>
       </div>
     </section>
   )}

@@ -189,7 +189,7 @@ export const cs: Dictionary = {
     },
     proof: {
       title: 'Nápady, které už rozkvetly',
-      body: '[TODO: case study]',
+      body: 'Projekty, za kterými stojí náš tým. Každý je živý a dá se ověřit.',
     },
     faq: {
       title: 'Než zasadíte: časté otázky',
