@@ -4,11 +4,9 @@ description: 'Before an AI prototype reads your internal documents: data minimis
 date: 2026-12-19
 key: gdpr-ai-internal-documents
 service: knowledge_management
-draft: true
+draft: false
 reviewed: true
 ---
-
-[TODO: legal review]
 
 You can build an AI prototype over internal documents in a GDPR-compliant way, but a few questions are much easier to settle before the first file is shared than after. The short list: use only the data the prototype needs, prefer anonymised or sample data, know which processors will see the text and where, have a data processing agreement in place, and agree how long everything is kept. This article is a practical checklist, not legal advice; your data protection officer or lawyer has the final word.
 

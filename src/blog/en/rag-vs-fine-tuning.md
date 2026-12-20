@@ -4,7 +4,7 @@ description: 'Fine-tuning changes how a model behaves; RAG changes what it can r
 date: 2026-12-19
 key: rag-vs-fine-tuning
 service: rag_ai_search
-draft: true
+draft: false
 reviewed: true
 ---
 

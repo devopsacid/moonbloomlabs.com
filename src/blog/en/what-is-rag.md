@@ -4,7 +4,7 @@ description: 'RAG lets a language model answer from your own documents and cite 
 date: 2026-12-19
 key: what-is-rag
 service: rag_ai_search
-draft: true
+draft: false
 reviewed: true
 ---
 

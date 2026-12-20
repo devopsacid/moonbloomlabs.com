@@ -4,15 +4,11 @@ description: 'Skôr než AI prototyp prečíta vaše interné dokumenty: minimal
 date: 2026-12-19
 key: gdpr-ai-internal-documents
 service: knowledge_management
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 ---
 
-> [TODO: native-speaker review]
-
-[TODO: legal review]
-
-AI prototyp nad internými dokumentmi sa dá postaviť v súlade s GDPR, no niektoré otázky je oveľa jednoduchšie vyriešiť pred odovzdaním prvého súboru než potom. Stručne: použite len údaje, ktoré prototyp naozaj potrebuje, uprednostnite anonymizované alebo vzorové dáta, vedzte, ktorí sprostredkovatelia text uvidia a kde, majte uzavretú zmluvu o spracúvaní osobných údajov a dohodnite sa, ako dlho sa čo uchováva. Tento článok je praktický kontrolný zoznam, nie právne poradenstvo; posledné slovo má vaša zodpovedná osoba alebo právnik.
+AI prototyp nad internými dokumentmi sa dá postaviť v súlade s GDPR, no niektoré otázky je oveľa jednoduchšie vyriešiť pred odovzdaním prvého súboru než potom. Stručne: použite len údaje, ktoré prototyp naozaj potrebuje, uprednostnite anonymizované alebo vzorové dáta, zistite, ktorí sprostredkovatelia text uvidia a kde, majte uzavretú zmluvu o spracúvaní osobných údajov a dohodnite sa, ako dlho sa čo uchováva. Tento článok je praktický kontrolný zoznam, nie právne poradenstvo; posledné slovo má vaša zodpovedná osoba alebo právnik.
 
 ## Prečo si interné dokumenty vôbec vyžadujú pozornosť?
 
@@ -82,7 +78,7 @@ Národné dozorné orgány zverejňujú zoznamy spracovateľských operácií, p
 
 ## A čo prístupové práva vo vnútri firmy?
 
-GDPR očakáva aj primeranú bezpečnosť (článok 32) a špecificky navrhnutú ochranu údajov (článok 25). Pri AI nad dokumentmi je najčastejšou medzerou práve oprávnenie: chat, ktorý vie odpovedať zo všetkých dokumentov, ochotne každému prezradí, čo je v personálnom priečinku.
+GDPR očakáva aj primeranú bezpečnosť (článok 32) a špecificky navrhnutú a štandardnú ochranu údajov (článok 25). Pri AI nad dokumentmi je najčastejšou medzerou práve oprávnenie: chat, ktorý vie odpovedať zo všetkých dokumentov, ochotne každému prezradí, čo je v personálnom priečinku.
 
 Pri prototype je jednoduché riešenie zahrnúť len dokumenty, ktoré už teraz smie vidieť každý v testovacej skupine. V produkcii sa oprávnenia musia uplatňovať pri vyhľadaní pasáží, aby sa odpoveď skladala len z dokumentov, ktoré smie čítať ten, kto sa pýta.
 
@@ -94,7 +90,7 @@ Pri prototype je jednoduché riešenie zahrnúť len dokumenty, ktoré už teraz
 - Trénovanie na vašich údajoch je v podmienkach používanej služby vylúčené.
 - Uchovávanie a vymazanie je dohodnuté pre dokumenty, index, vektory aj logy.
 - Vaša zodpovedná osoba plán videla a rozhodla, či je potrebné posúdenie vplyvu.
-- Pri citlivom obsahu je podpísaná NDA.
+- Pri citlivom obsahu je podpísaná zmluva o mlčanlivosti (NDA).
 
 ## Ako to môže prototyp za jednu noc bezpečne otestovať?
 

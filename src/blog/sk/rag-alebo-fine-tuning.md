@@ -4,18 +4,16 @@ description: 'Fine-tuning mení, ako sa model správa, RAG mení, čo môže č�
 date: 2026-12-19
 key: rag-vs-fine-tuning
 service: rag_ai_search
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 ---
-
-> [TODO: native-speaker review]
 
 Na odpovede z firemných znalostí je zvyčajne správnym začiatkom RAG: fakty zostávajú vo vašich dokumentoch, model ich vie citovať, rešpektuje prístupové práva a zmenu dokumentu zachytí hneď po jeho aktualizácii. Fine-tuning (doladenie modelu na vlastných dátach) je lepší na zmenu toho, ako sa model správa, teda jeho formátu, tónu či zručnosti v úzkej úlohe, než na to, aby ho naučil fakty, ktoré potrebujete spoľahlivo dohľadať. Mnohé vyspelé systémy používajú oboje, no len málokto by mal začínať fine-tuningom.
 
 ## Aký je medzi nimi rozdiel, jednou vetou?
 
 - **RAG (retrieval-augmented generation)** model nemení a v momente otázky mu dodá relevantné pasáže z vašich dokumentov.
-- **Fine-tuning** pokračuje v trénovaní existujúceho modelu na vašich vlastných príkladoch, takže zmeny sa uložia priamo do váh modelu.
+- **Fine-tuning** znamená ďalšie trénovanie existujúceho modelu na vašich vlastných príkladoch, takže zmeny sa uložia priamo do váh modelu.
 
 Zjednodušene: RAG mení, čo model môže _čítať_. Fine-tuning mení, ako sa model _správa_.
 
@@ -25,22 +23,22 @@ Láka predstava, že keď model natrénujete na svojich dokumentoch, bude ich �
 
 1. **Fakty sa menia, váhy nie.** Keď sa zmení smernica, RAG index sa dá obnoviť za pár minút. Doladený model si drží starú verziu, kým ho znova nenatrénujete.
 2. **Chýbajú spoľahlivé citácie.** Doladený model nevie ukázať pasáž, z ktorej odpoveď pochádza, pretože znalosť je rozptýlená v miliónoch parametrov. Pri všetkom, podľa čoho sa bude konať, je to skutočný problém.
-3. **Vybavovanie si faktov je nevyrovnané.** Model, ktorý fakt videl pri trénovaní niekoľkokrát, ho môže zopakovať, mierne nesprávne parafrázovať alebo zmiešať s niečím podobným. Vo všetkých troch prípadoch pritom znie rovnako sebaisto.
-4. **Riadenie prístupu nepasuje.** Každý, kto sa môže modelu pýtať, z neho v princípe dokáže vytiahnuť čokoľvek, na čom bol natrénovaný. Pri RAG sa oprávnenia uplatňujú pri vyhľadaní, takže človek dostane odpoveď len z dokumentov, ktoré smie vidieť.
+3. **Model si fakty nevybavuje spoľahlivo.** Model, ktorý fakt videl pri trénovaní niekoľkokrát, ho môže zopakovať, mierne nesprávne parafrázovať alebo zmiešať s niečím podobným. Vo všetkých troch prípadoch pritom znie rovnako sebaisto.
+4. **Riadenie prístupu sa nedá zabezpečiť.** Každý, kto sa môže modelu pýtať, z neho v princípe dokáže vytiahnuť čokoľvek, na čom bol natrénovaný. Pri RAG sa oprávnenia uplatňujú pri vyhľadaní, takže človek dostane odpoveď len z dokumentov, ktoré smie vidieť.
 5. **Odstrániť dáta je ťažké.** Ak treba dokument odstrániť, napríklad preto, že obsahoval osobné údaje, z indexu ho jednoducho zmažete. Z váh modelu ho v praxi odstránite len opätovným trénovaním.
 
-Nič z toho neznamená, že fine-tuning je zlý. Iba že na túto konkrétnu úlohu je to nesprávny nástroj.
+Nič z toho neznamená, že fine-tuning je zlý. Iba to, že na túto konkrétnu úlohu je to nesprávny nástroj.
 
 ## Na čo je teda fine-tuning dobrý?
 
 Fine-tuning vyniká, keď problémom je správanie, nie znalosti:
 
-- **Jednotný formát výstupu.** Vyťahovanie údajov z faktúr do pevnej JSON schémy alebo písanie reportov v štruktúre, ktorú používate.
+- **Jednotný formát výstupu.** Extrakcia údajov z faktúr do pevnej JSON schémy alebo písanie reportov v štruktúre, ktorú používate.
 - **Úzka, opakovaná úloha.** Triedenie tiketov podpory do vašich kategórií alebo smerovanie požiadaviek na správny tím.
 - **Tón a terminológia.** Písanie v určitom štýle alebo dôsledné používanie vašej internej slovnej zásoby.
 - **Menšie a lacnejšie modely.** Malý model doladený na jednu úlohu sa v nej niekedy vyrovná oveľa väčšiemu univerzálnemu modelu, čo môže znížiť náklady a odozvu, prípadne umožniť jeho prevádzku na vlastnom hardvéri.
 
-Parametricky úsporné metódy, napríklad LoRA, výrazne zlacnili fine-tuning oproti minulosti. Stále však potrebuje kvalitnú sadu trénovacích príkladov, testovaciu sadu, ktorá preukáže, že pomohol, a plán pretrénovania, keď sa zmení základný model alebo úloha.
+Úsporné metódy, napríklad LoRA, ktoré upravujú len malú časť parametrov, fine-tuning oproti minulosti výrazne zlacnili. Stále však potrebuje kvalitnú sadu trénovacích príkladov, testovaciu sadu, ktorá preukáže, že pomohol, a plán pretrénovania, keď sa zmení základný model alebo úloha.
 
 ## Ako sa obe možnosti porovnávajú pri firemných znalostiach?
 
