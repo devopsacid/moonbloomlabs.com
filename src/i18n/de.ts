@@ -875,7 +875,7 @@ export const de: Dictionary = {
       {
         key: 'analytics',
         title: 'Webanalyse, nur mit Ihrer Einwilligung',
-        body: 'Wenn Sie im Cookie-Hinweis die Webanalyse erlauben, nutzen wir Google Analytics 4, geladen über den Google Tag Manager, um zu sehen, wie die Website genutzt wird: welche Seiten gelesen werden, wie sich Besucher zwischen ihnen bewegen, welche Schaltflächen und Links sie nutzen und ob das Kontaktformular gesendet wurde. Google Ireland Limited verarbeitet diese Daten in unserem Auftrag. Daten können an Google LLC in den USA übermittelt werden, die nach dem EU-US Data Privacy Framework zertifiziert ist. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Solange Sie nicht entschieden haben, und wenn Sie ablehnen, speichert Google Analytics nichts auf Ihrem Gerät und erhält nur cookielose Signale ohne Kennungen (Google Consent Mode). Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ unten auf jeder Seite ändern. [TODO: accept the data processing terms in the GA4 property and confirm its data retention period]',
+        body: 'Wenn Sie im Cookie-Hinweis die Webanalyse erlauben, nutzen wir Google Analytics 4, geladen über den Google Tag Manager, um zu sehen, wie die Website genutzt wird: welche Seiten gelesen werden, wie sich Besucher zwischen ihnen bewegen, welche Schaltflächen und Links sie nutzen und ob das Kontaktformular gesendet wurde. Google Ireland Limited verarbeitet diese Daten in unserem Auftrag. Daten können an Google LLC in den USA übermittelt werden, die nach dem EU-US Data Privacy Framework zertifiziert ist. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Solange Sie nicht entschieden haben, und wenn Sie ablehnen, speichert Google Analytics nichts auf Ihrem Gerät und erhält nur cookielose Signale ohne Kennungen (Google Consent Mode). Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ unten auf jeder Seite ändern. Google Analytics speichert die Daten 14 Monate lang.',
       },
       {
         key: 'spam_protection',
@@ -885,7 +885,7 @@ export const de: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'Mit Ihrer Einwilligung setzt Google Analytics die Cookies _ga und _ga_<ID>, um Besuche zu unterscheiden; sie bleiben höchstens zwei Jahre gespeichert. Ihre Wahl im Cookie-Hinweis speichern wir im lokalen Speicher Ihres Browsers (mb-consent), damit wir nicht erneut fragen; sie enthält keine personenbezogenen Daten. Ohne Ihre Einwilligung setzt diese Website keine Cookies für Analyse oder Werbung. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
+        body: 'Mit Ihrer Einwilligung setzt Google Analytics die Cookies _ga und _ga_<ID>, um Besuche zu unterscheiden; sie bleiben höchstens zwei Jahre gespeichert. Ihre Wahl im Cookie-Hinweis speichern wir im lokalen Speicher Ihres Browsers (mb-consent), damit wir nicht erneut fragen; sie enthält keine personenbezogenen Daten. Ohne Ihre Einwilligung setzt diese Website keine Cookies für Analyse oder Werbung.',
       },
       {
         key: 'recipients',

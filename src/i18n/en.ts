@@ -872,7 +872,7 @@ export const en = {
       {
         key: 'analytics',
         title: 'Analytics, only with your consent',
-        body: 'If you allow analytics in the cookie banner, we use Google Analytics 4, loaded through Google Tag Manager, to see how the site is used: which pages are read, how visitors move between them, which buttons and links they use and whether the contact form was sent. Google Ireland Limited processes this data on our behalf. Data may be transferred to Google LLC in the USA, which is certified under the EU-US Data Privacy Framework. The legal basis is your consent (Article 6(1)(a) GDPR). Until you choose, and if you decline, Google Analytics stores nothing on your device and receives only cookieless signals without identifiers (Google Consent Mode). You can change your choice at any time under “Cookie settings” at the bottom of every page. [TODO: accept the data processing terms in the GA4 property and confirm its data retention period]',
+        body: 'If you allow analytics in the cookie banner, we use Google Analytics 4, loaded through Google Tag Manager, to see how the site is used: which pages are read, how visitors move between them, which buttons and links they use and whether the contact form was sent. Google Ireland Limited processes this data on our behalf. Data may be transferred to Google LLC in the USA, which is certified under the EU-US Data Privacy Framework. The legal basis is your consent (Article 6(1)(a) GDPR). Until you choose, and if you decline, Google Analytics stores nothing on your device and receives only cookieless signals without identifiers (Google Consent Mode). You can change your choice at any time under “Cookie settings” at the bottom of every page. Google Analytics keeps the data for 14 months.',
       },
       {
         key: 'spam_protection',
@@ -882,7 +882,7 @@ export const en = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: "With your consent, Google Analytics sets the cookies _ga and _ga_<ID> to tell visits apart; they last up to two years. Your choice in the cookie banner is kept in your browser's local storage (mb-consent) so that we do not ask again; it contains no personal data. Without your consent, this website sets no cookies for analytics or advertising. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]",
+        body: "With your consent, Google Analytics sets the cookies _ga and _ga_<ID> to tell visits apart; they last up to two years. Your choice in the cookie banner is kept in your browser's local storage (mb-consent) so that we do not ask again; it contains no personal data. Without your consent, this website sets no cookies for analytics or advertising.",
       },
       {
         key: 'recipients',

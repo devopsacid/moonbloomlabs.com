@@ -863,7 +863,7 @@ export const sk: Dictionary = {
       {
         key: 'analytics',
         title: 'Analytika, iba s vaším súhlasom',
-        body: 'Ak v lište cookies povolíte analytiku, používame Google Analytics 4, načítané cez Google Tag Manager, aby sme videli, ako sa web používa: ktoré stránky sa čítajú, ako sa návštevníci medzi nimi pohybujú, ktoré tlačidlá a odkazy používajú a či bol odoslaný kontaktný formulár. Tieto údaje pre nás spracúva Google Ireland Limited. Údaje sa môžu prenášať do spoločnosti Google LLC v USA, ktorá je certifikovaná v rámci EU-US Data Privacy Framework. Právnym základom je váš súhlas (článok 6 ods. 1 písm. a) GDPR). Kým sa nerozhodnete, a ak súhlas odmietnete, Google Analytics vo vašom zariadení nič neukladá a dostáva iba signály bez cookies a bez identifikátorov (Google Consent Mode). Svoju voľbu môžete kedykoľvek zmeniť cez „Nastavenia cookies“ v pätičke každej stránky. [TODO: accept the data processing terms in the GA4 property and confirm its data retention period]',
+        body: 'Ak v lište cookies povolíte analytiku, používame Google Analytics 4, načítané cez Google Tag Manager, aby sme videli, ako sa web používa: ktoré stránky sa čítajú, ako sa návštevníci medzi nimi pohybujú, ktoré tlačidlá a odkazy používajú a či bol odoslaný kontaktný formulár. Tieto údaje pre nás spracúva Google Ireland Limited. Údaje sa môžu prenášať do spoločnosti Google LLC v USA, ktorá je certifikovaná v rámci EU-US Data Privacy Framework. Právnym základom je váš súhlas (článok 6 ods. 1 písm. a) GDPR). Kým sa nerozhodnete, a ak súhlas odmietnete, Google Analytics vo vašom zariadení nič neukladá a dostáva iba signály bez cookies a bez identifikátorov (Google Consent Mode). Svoju voľbu môžete kedykoľvek zmeniť cez „Nastavenia cookies“ v pätičke každej stránky. Google Analytics uchováva údaje 14 mesiacov.',
       },
       {
         key: 'spam_protection',
@@ -873,7 +873,7 @@ export const sk: Dictionary = {
       {
         key: 'cookies',
         title: 'Cookies',
-        body: 'S vaším súhlasom nastaví Google Analytics cookies _ga a _ga_<ID>, ktoré rozlišujú návštevy; platia najviac dva roky. Vašu voľbu z lišty cookies si pamätáme v lokálnom úložisku prehliadača (mb-consent), aby sme sa nepýtali znova; neobsahuje žiadne osobné údaje. Bez vášho súhlasu tento web nenastavuje cookies na analytiku ani reklamu. [TODO: confirm no other cookies are set, e.g. by the form or the language switcher]',
+        body: 'S vaším súhlasom nastaví Google Analytics cookies _ga a _ga_<ID>, ktoré rozlišujú návštevy; platia najviac dva roky. Vašu voľbu z lišty cookies si pamätáme v lokálnom úložisku prehliadača (mb-consent), aby sme sa nepýtali znova; neobsahuje žiadne osobné údaje. Bez vášho súhlasu tento web nenastavuje cookies na analytiku ani reklamu.',
       },
       {
         key: 'recipients',
