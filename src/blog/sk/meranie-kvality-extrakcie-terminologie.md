@@ -48,7 +48,7 @@ language-analytics číta slovenské odborné dokumenty vo formátoch PDF, DOCX,
 
 ## Čo hovorí výskum?
 
-Porovnaniu dvoch prístupov, extrakcie s pomocou promptov a hybridného terminologického postupu, sa venuje náš vedecký článok *Measuring the Quality of Monolingual Automatic Terminology Extraction. A comparative case study of prompt assistance and a hybrid terminology workflow* (Jozef Štefčík, Filip Kalaš, Michal Maxian, Boris Hnila). Článok je v recenznom konaní. Po publikovaní ho doplníme do sekcie [Výskum](/sk/projekty/#research).
+Porovnaniu dvoch prístupov, extrakcie s pomocou promptov a hybridného terminologického postupu, sa venuje náš vedecký článok _Measuring the Quality of Monolingual Automatic Terminology Extraction. A comparative case study of prompt assistance and a hybrid terminology workflow_ (Jozef Štefčík, Filip Kalaš, Michal Maxian, Boris Hnila). Článok je v recenznom konaní. Po publikovaní ho doplníme do sekcie [Výskum](/sk/projekty/#research).
 
 ## Kedy sa vám to oplatí?
 

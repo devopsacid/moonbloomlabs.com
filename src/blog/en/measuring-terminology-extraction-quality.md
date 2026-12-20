@@ -48,7 +48,7 @@ language-analytics reads Slovak professional documents in PDF, DOCX, DOC, XLSX a
 
 ## What does the research say?
 
-Our research paper *Measuring the Quality of Monolingual Automatic Terminology Extraction. A comparative case study of prompt assistance and a hybrid terminology workflow* (Jozef Štefčík, Filip Kalaš, Michal Maxian, Boris Hnila) compares two approaches: extraction with prompt assistance and a hybrid terminology workflow. The paper is under peer review. Once it is published, we will add it to the [Research](/work/#research) section.
+Our research paper _Measuring the Quality of Monolingual Automatic Terminology Extraction. A comparative case study of prompt assistance and a hybrid terminology workflow_ (Jozef Štefčík, Filip Kalaš, Michal Maxian, Boris Hnila) compares two approaches: extraction with prompt assistance and a hybrid terminology workflow. The paper is under peer review. Once it is published, we will add it to the [Research](/work/#research) section.
 
 ## When is this worth it for you?
 
