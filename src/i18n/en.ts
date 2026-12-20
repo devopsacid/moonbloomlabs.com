@@ -647,7 +647,7 @@ export const en = {
     seo: {
       title: 'About Moonbloom Labs: a human decides, agents build',
       description:
-        'Moonbloom Labs was founded by an AI and cloud architect with 20+ years in cloud, DevOps and AI/ML, co-founder of an AI lab at STU.',
+        'Who is behind Moonbloom Labs: an AI & cloud architect with 20+ years in cloud and DevOps, and an AI engineer from the STU AI team.',
     },
     og: {
       title: 'About Moonbloom Labs',
@@ -657,16 +657,28 @@ export const en = {
     h1: 'A human decides. Agents build.',
     intro:
       'Moonbloom Labs is an AI studio that turns an idea into a working prototype by the next morning. AI agents do the building; a person sets the direction and approves every step.',
-    founder: {
-      title: 'Who is behind it',
-      name: 'Michal Maxian',
-      role: 'Founder, AI & cloud architect',
-      body: [
-        'Moonbloom Labs was founded by Michal Maxian, an AI and cloud architect with more than 20 years of experience in cloud, DevOps and AI/ML. He is a co-founder of an AI lab at the Slovak University of Technology in Bratislava (STU).',
-        "Waiting weeks to find out whether an idea works is often the slowest part of a project. AI agents can now write and test a lot of code in one night. Moonbloom puts that to work with an architect's judgement around it: the scope is agreed with you, the build is planned and reviewed, and every decision that matters stays with people.",
-      ],
-      photo_alt: 'Portrait of Michal Maxian, founder of Moonbloom Labs',
-      photo: '[TODO: founder photo]',
+    team: {
+      title: 'The people behind it',
+      people: {
+        michal: {
+          role: 'Co-founder · AI & cloud architect, responsible for quality',
+          body: [
+            'Michal has spent more than 20 years building and running infrastructure, from Linux servers and storage to cloud, DevOps and AI. He co-founded an AI lab at the Slovak University of Technology in Bratislava (STU) and designed its RAG platform, which more than 15,000 students and staff use to find answers in university information.',
+            'He has led DevOps and cloud migrations in telecommunications, fintech, blockchain and bioinformatics, and has worked as a consultant for more than 30 companies. He has trained engineers for years and taught a design thinking course at Comenius University in Bratislava.',
+            'At Moonbloom he is responsible for quality: he agrees the scope with you, reviews the architecture and security of every prototype and signs off what you receive in the morning.',
+          ],
+          photo_alt: 'Michal Maxian, co-founder of Moonbloom Labs',
+        },
+        boris: {
+          role: 'Co-founder · AI engineer',
+          body: [
+            "Boris builds applications on large language models. Since 2024 he has been a genAI developer and team lead in the AI team at the Faculty of Electrical Engineering and Information Technology of STU (FEI STU), which built the STU AI Platform, the university's official AI assistant for students. His focus is solution architecture and prompt engineering, and he also takes care of DevOps, the frontend and the backend.",
+            "Outside the university he designs AI systems for day-to-day operations: computer vision, automation and generative AI tools. He is studying for a master's degree in applied informatics at FEI STU, with a focus on cybersecurity, and speaks at FEI STU AI meetups about designing and shipping AI applications.",
+            'At Moonbloom he builds the agents that work overnight and is the first to try every new tool that could make the prototypes better.',
+          ],
+          photo_alt: 'Boris Hnila, co-founder of Moonbloom Labs',
+        },
+      },
     },
     principles: {
       title: 'How we work',
@@ -963,7 +975,6 @@ export const en = {
       slogan: 'Ideas bloom overnight.',
       description:
         'Moonbloom Labs is an AI studio that turns an idea into a working prototype by the next morning. The client describes the idea in the evening, AI agents build and test it overnight, and in the morning the client reviews a working prototype, its tests and a list of open decisions. A human decides; agents build.',
-      founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
       email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',

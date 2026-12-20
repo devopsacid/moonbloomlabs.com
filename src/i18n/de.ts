@@ -649,7 +649,7 @@ export const de: Dictionary = {
     seo: {
       title: 'Über Moonbloom Labs: Ein Mensch entscheidet, Agenten bauen',
       description:
-        'Gegründet von einem KI- und Cloud-Architekten mit über 20 Jahren in Cloud, DevOps und KI/ML, Mitgründer eines KI-Labors an der STU.',
+        'Wer hinter Moonbloom Labs steht: ein KI- und Cloud-Architekt mit über 20 Jahren in Cloud und DevOps und ein KI-Ingenieur aus dem KI-Team der STU.',
     },
     og: {
       title: 'Über Moonbloom Labs',
@@ -659,16 +659,28 @@ export const de: Dictionary = {
     h1: 'Ein Mensch entscheidet. Agenten bauen.',
     intro:
       'Moonbloom Labs ist ein KI-Studio, das aus einer Idee bis zum nächsten Morgen einen funktionierenden Prototyp macht. KI-Agenten übernehmen das Bauen; ein Mensch gibt die Richtung vor und jeden Schritt frei.',
-    founder: {
+    team: {
       title: 'Wer dahintersteht',
-      name: 'Michal Maxian',
-      role: 'Gründer, KI- und Cloud-Architekt',
-      body: [
-        'Gegründet wurde Moonbloom Labs von Michal Maxian, einem KI- und Cloud-Architekten mit mehr als 20 Jahren Erfahrung in Cloud, DevOps und KI/ML. Er ist Mitgründer eines KI-Labors an der Slowakischen Technischen Universität in Bratislava (STU).',
-        'Wochenlang darauf zu warten, ob eine Idee funktioniert, ist oft der langsamste Teil eines Projekts. KI-Agenten können heute in einer Nacht viel Code schreiben und testen. Moonbloom nutzt das und stellt das Urteil eines Architekten daneben: Der Umfang wird mit Ihnen abgestimmt, der Build geplant und geprüft, und jede wichtige Entscheidung bleibt bei Menschen.',
-      ],
-      photo_alt: 'Porträt von Michal Maxian, Gründer von Moonbloom Labs',
-      photo: '[TODO: founder photo]',
+      people: {
+        michal: {
+          role: 'Mitgründer · KI- und Cloud-Architekt, verantwortlich für Qualität',
+          body: [
+            'Michal baut und betreibt seit mehr als 20 Jahren Infrastruktur, von Linux-Servern und Storage bis zu Cloud, DevOps und KI. Er hat ein KI-Labor an der Slowakischen Technischen Universität in Bratislava (STU) mitgegründet und dessen RAG-Plattform entworfen, mit der mehr als 15.000 Studierende und Mitarbeitende Antworten in Informationen der Universität finden.',
+            'Er hat DevOps-Teams und Cloud-Migrationen in Telekommunikation, Fintech, Blockchain und Bioinformatik geleitet und als Berater für mehr als 30 Unternehmen gearbeitet. Seit Jahren schult er Ingenieure und hat an der Comenius-Universität Bratislava einen Kurs zu Design Thinking unterrichtet.',
+            'Bei Moonbloom verantwortet er die Qualität: Er stimmt den Umfang mit Ihnen ab, prüft Architektur und Sicherheit jedes Prototyps und gibt frei, was Sie am Morgen erhalten.',
+          ],
+          photo_alt: 'Michal Maxian, Mitgründer von Moonbloom Labs',
+        },
+        boris: {
+          role: 'Mitgründer · KI-Ingenieur',
+          body: [
+            'Boris entwickelt Anwendungen auf Basis großer Sprachmodelle. Seit 2024 ist er genAI-Entwickler und Teamleiter im KI-Team der Fakultät für Elektrotechnik und Informatik der STU (FEI STU), das die STU AI Platform gebaut hat, den offiziellen KI-Assistenten für Studierende der STU. Sein Schwerpunkt sind Lösungsarchitektur und Prompt Engineering; daneben kümmert er sich auch um DevOps, Frontend und Backend.',
+            'Außerhalb der Universität entwirft er KI-Systeme für den betrieblichen Alltag: Computer Vision, Automatisierung und Werkzeuge für generative KI. Er studiert im Master angewandte Informatik an der FEI STU mit Schwerpunkt Cybersicherheit und spricht bei FEI STU AI Meetups darüber, wie man KI-Anwendungen entwirft und ausliefert.',
+            'Bei Moonbloom baut er die Agenten, die über Nacht arbeiten, und probiert als Erster jedes neue Werkzeug aus, das die Prototypen besser machen kann.',
+          ],
+          photo_alt: 'Boris Hnila, Mitgründer von Moonbloom Labs',
+        },
+      },
     },
     principles: {
       title: 'So arbeiten wir',
@@ -967,7 +979,6 @@ export const de: Dictionary = {
       slogan: 'Ideen blühen über Nacht auf.',
       description:
         'Moonbloom Labs ist ein KI-Studio, das aus einer Idee bis zum nächsten Morgen einen funktionierenden Prototyp macht. Am Abend beschreibt der Kunde die Idee, über Nacht bauen und testen KI-Agenten sie, und am Morgen prüft der Kunde einen funktionierenden Prototyp, seine Tests und eine Liste offener Entscheidungen. Ein Mensch entscheidet, Agenten bauen.',
-      founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
       email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',

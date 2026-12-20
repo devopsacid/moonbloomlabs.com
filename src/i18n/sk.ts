@@ -643,7 +643,7 @@ export const sk: Dictionary = {
     seo: {
       title: 'O nás: rozhoduje človek, stavajú agenti | Moonbloom Labs',
       description:
-        'Moonbloom Labs založil AI a cloudový architekt s 20+ rokmi praxe v cloude, DevOps a AI/ML, spoluzakladateľ AI laboratória na STU.',
+        'Kto stojí za Moonbloom Labs: AI a cloudový architekt s viac ako 20 rokmi v cloude a DevOps a AI inžinier z AI tímu STU.',
     },
     og: {
       title: 'O Moonbloom Labs',
@@ -653,16 +653,28 @@ export const sk: Dictionary = {
     h1: 'Rozhoduje človek. Stavajú agenti.',
     intro:
       'Moonbloom Labs je AI štúdio, ktoré z nápadu do rána urobí funkčný prototyp. Stavbu robia AI agenti, smer určuje a každý krok schvaľuje človek.',
-    founder: {
+    team: {
       title: 'Kto za tým stojí',
-      name: 'Michal Maxian',
-      role: 'Zakladateľ, AI a cloudový architekt',
-      body: [
-        'Moonbloom Labs založil Michal Maxian, AI a cloudový architekt s viac ako 20 rokmi skúseností v oblasti cloudu, DevOps a AI/ML. Je spoluzakladateľom AI laboratória na Slovenskej technickej univerzite v Bratislave (STU).',
-        'Čakať týždne na to, či nápad funguje, býva často najpomalšou časťou projektu. AI agenti dnes dokážu za jednu noc napísať a otestovať veľa kódu. Moonbloom to využíva a dopĺňa úsudkom architekta: rozsah dohodneme s vami, stavba je naplánovaná a skontrolovaná a každé dôležité rozhodnutie zostáva na ľuďoch.',
-      ],
-      photo_alt: 'Portrét Michala Maxiana, zakladateľa Moonbloom Labs',
-      photo: '[TODO: founder photo]',
+      people: {
+        michal: {
+          role: 'Spoluzakladateľ · AI a cloudový architekt, zodpovedá za kvalitu',
+          body: [
+            'Michal sa viac ako 20 rokov venuje návrhu a prevádzke infraštruktúry, od linuxových serverov a úložísk až po cloud, DevOps a AI. Spoluzaložil AI laboratórium na Slovenskej technickej univerzite v Bratislave (STU) a navrhol jeho RAG platformu, cez ktorú viac ako 15 000 študentov a zamestnancov hľadá odpovede v univerzitných informáciách.',
+            'Viedol DevOps a migrácie do cloudu v telekomunikáciách, fintechu, blockchaine a bioinformatike a ako konzultant pracoval pre viac ako 30 firiem. Roky školí inžinierov a na Univerzite Komenského v Bratislave učil kurz dizajnového myslenia.',
+            'V Moonbloom zodpovedá za kvalitu: dohodne s vami rozsah, skontroluje architektúru a bezpečnosť každého prototypu a schváli to, čo ráno dostanete.',
+          ],
+          photo_alt: 'Michal Maxian, spoluzakladateľ Moonbloom Labs',
+        },
+        boris: {
+          role: 'Spoluzakladateľ · AI inžinier',
+          body: [
+            'Boris stavia aplikácie na veľkých jazykových modeloch. Od roku 2024 je genAI vývojár a vedúci tímu v AI tíme Fakulty elektrotechniky a informatiky STU (FEI STU), ktorý vytvoril STU AI Platform, oficiálneho AI asistenta pre študentov STU. Sústreďuje sa na návrh riešení a prompt engineering, popritom má na starosti aj DevOps, frontend a backend.',
+            'Mimo univerzity navrhuje AI systémy pre každodennú prevádzku: počítačové videnie, automatizáciu a nástroje generatívnej AI. Na FEI STU študuje inžiniersky program aplikovanej informatiky so zameraním na kybernetickú bezpečnosť a na stretnutiach FEI STU AI prednáša o tom, ako navrhovať a nasadzovať AI aplikácie.',
+            'V Moonbloom stavia agentov, ktorí pracujú cez noc, a ako prvý skúša každý nový nástroj, ktorý môže prototypy posunúť ďalej.',
+          ],
+          photo_alt: 'Boris Hnila, spoluzakladateľ Moonbloom Labs',
+        },
+      },
     },
     principles: {
       title: 'Ako pracujeme',
@@ -955,7 +967,6 @@ export const sk: Dictionary = {
       slogan: 'Nápady rozkvitnú cez noc.',
       description:
         'Moonbloom Labs je AI štúdio, ktoré z nápadu do rána urobí funkčný prototyp. Klient večer opíše nápad, AI agenti ho cez noc postavia a otestujú a ráno si klient pozrie funkčný prototyp, jeho testy a zoznam otvorených rozhodnutí. Rozhoduje človek, stavajú agenti.',
-      founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
       email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',

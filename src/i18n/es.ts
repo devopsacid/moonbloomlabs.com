@@ -614,7 +614,7 @@ export const es: Dictionary = {
     seo: {
       title: 'Sobre nosotros: decide una persona | Moonbloom Labs',
       description:
-        'Moonbloom Labs lo fundó un arquitecto de IA y cloud con más de 20 años en cloud, DevOps e IA/ML, cofundador de un laboratorio de IA en la STU.',
+        'Quién está detrás de Moonbloom Labs: un arquitecto de IA y cloud con más de 20 años en cloud y DevOps y un ingeniero de IA del equipo de IA de la STU.',
     },
     og: {
       title: 'Sobre Moonbloom Labs',
@@ -624,16 +624,28 @@ export const es: Dictionary = {
     h1: 'Decide una persona. Construyen los agentes.',
     intro:
       'Moonbloom Labs es un estudio de IA que convierte una idea en un prototipo funcional para la mañana siguiente. Los agentes de IA construyen; una persona marca la dirección y aprueba cada paso.',
-    founder: {
+    team: {
       title: 'Quién está detrás',
-      name: 'Michal Maxian',
-      role: 'Fundador, arquitecto de IA y cloud',
-      body: [
-        'Moonbloom Labs lo fundó Michal Maxian, arquitecto de IA y cloud con más de 20 años de experiencia en cloud, DevOps e IA/ML. Es cofundador de un laboratorio de IA en la Universidad Tecnológica Eslovaca de Bratislava (STU).',
-        'Esperar semanas para saber si una idea funciona suele ser la parte más lenta de un proyecto. Hoy, los agentes de IA pueden escribir y probar mucho código en una sola noche. Moonbloom lo aprovecha y lo acompaña del criterio de un arquitecto: el alcance se acuerda con usted, el trabajo se planifica y se revisa, y cada decisión importante queda en manos de personas.',
-      ],
-      photo_alt: 'Retrato de Michal Maxian, fundador de Moonbloom Labs',
-      photo: '[TODO: founder photo]',
+      people: {
+        michal: {
+          role: 'Cofundador · Arquitecto de IA y cloud, responsable de la calidad',
+          body: [
+            'Michal lleva más de 20 años diseñando y operando infraestructura, desde servidores Linux y almacenamiento hasta cloud, DevOps e IA. Cofundó un laboratorio de IA en la Universidad Tecnológica Eslovaca de Bratislava (STU) y diseñó su plataforma RAG, con la que más de 15.000 estudiantes y empleados encuentran respuestas en la información de la universidad.',
+            'Ha dirigido DevOps y migraciones a la nube en telecomunicaciones, fintech, blockchain y bioinformática, y ha trabajado como consultor para más de 30 empresas. Lleva años formando a ingenieros e impartió un curso de design thinking en la Universidad Comenius de Bratislava.',
+            'En Moonbloom es responsable de la calidad: acuerda el alcance con usted, revisa la arquitectura y la seguridad de cada prototipo y aprueba lo que recibe por la mañana.',
+          ],
+          photo_alt: 'Michal Maxian, cofundador de Moonbloom Labs',
+        },
+        boris: {
+          role: 'Cofundador · Ingeniero de IA',
+          body: [
+            'Boris crea aplicaciones basadas en grandes modelos de lenguaje. Desde 2024 es desarrollador de IA generativa y jefe de equipo en el equipo de IA de la Facultad de Ingeniería Eléctrica e Informática de la STU (FEI STU), que creó STU AI Platform, el asistente de IA oficial para los estudiantes de la STU. Se centra en la arquitectura de soluciones y el prompt engineering, y también se ocupa de DevOps, el frontend y el backend.',
+            'Fuera de la universidad diseña sistemas de IA para la operación diaria: visión por computador, automatización y herramientas de IA generativa. Cursa un máster en informática aplicada en la FEI STU, con especialización en ciberseguridad, y da charlas en los encuentros FEI STU AI sobre cómo diseñar y lanzar aplicaciones de IA.',
+            'En Moonbloom construye los agentes que trabajan durante la noche y es el primero en probar cada herramienta nueva que pueda mejorar los prototipos.',
+          ],
+          photo_alt: 'Boris Hnila, cofundador de Moonbloom Labs',
+        },
+      },
     },
     principles: {
       title: 'Cómo trabajamos',
@@ -930,7 +942,6 @@ export const es: Dictionary = {
       slogan: 'Las ideas florecen de la noche a la mañana.',
       description:
         'Moonbloom Labs es un estudio de IA que convierte una idea en un prototipo funcional para la mañana siguiente. El cliente describe la idea por la tarde, los agentes de IA la construyen y la prueban durante la noche y, por la mañana, el cliente revisa un prototipo funcional, sus pruebas y una lista de decisiones pendientes. Decide una persona; construyen los agentes.',
-      founder_name: 'Michal Maxian',
       area_served: '[TODO: confirm area served, e.g. Slovakia, European Union]',
       email: 'info@moonbloomlabs.com',
       legal_name: '[TODO: company legal name]',

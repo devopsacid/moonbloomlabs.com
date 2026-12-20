@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import { getDictionary } from '../i18n';
 import { BLOG_UI } from '../i18n/blog-ui';
 import { posts } from '../lib/blog';
-import { breadcrumbs, FOUNDER_ID, ORG_ID } from '../lib/schema-org';
-import { SITE_URL, SHOW_DRAFTS } from '../config/site';
+import { breadcrumbs, personId, ORG_ID } from '../lib/schema-org';
+import { SITE_URL, SHOW_DRAFTS, TEAM } from '../config/site';
 import {
   BLOG_PATHS,
   LOCALE_META,
@@ -55,7 +55,7 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
       datePublished: post.date,
       inLanguage: LOCALE_META[locale].formatLang,
       mainEntityOfPage: url,
-      author: { '@id': FOUNDER_ID },
+      author: { '@type': 'Person', '@id': personId(TEAM[0].key), name: TEAM[0].name },
       publisher: { '@id': ORG_ID },
     },
     breadcrumbs([

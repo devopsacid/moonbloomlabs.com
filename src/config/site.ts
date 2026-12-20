@@ -15,3 +15,43 @@ export const SHOW_DRAFTS = import.meta.env.PUBLIC_SHOW_DRAFTS === '1';
 export const GTM_ID = import.meta.env.PROD
   ? (import.meta.env.PUBLIC_GTM_ID ?? 'GTM-KVR9LDXZ').trim()
   : '';
+
+/** Founders on the About page; translated role/bio live in about.team.people[key]. */
+export const TEAM = [
+  {
+    key: 'michal',
+    name: 'Michal Maxian',
+    email: 'michal@moonbloomlabs.com',
+    photo: '/team/michal-maxian.webp',
+    width: 480,
+    height: 600,
+    linkedin: 'https://www.linkedin.com/in/mmaxian',
+    sameAs: ['https://www.linkedin.com/in/mmaxian', 'https://www.maxian.sk/'],
+    knowsAbout: [
+      'Cloud architecture',
+      'DevOps',
+      'Retrieval-augmented generation',
+      'AWS',
+      'Azure',
+      'Kubernetes',
+      'Infrastructure as code',
+    ],
+  },
+  {
+    key: 'boris',
+    name: 'Boris Hnila',
+    email: 'boris@moonbloomlabs.com',
+    photo: '/team/boris-hnila.webp',
+    width: 640,
+    height: 800,
+    linkedin: 'https://www.linkedin.com/in/boris-hnila-21a734267',
+    sameAs: ['https://www.linkedin.com/in/boris-hnila-21a734267'],
+    knowsAbout: [
+      'Large language models',
+      'Prompt engineering',
+      'Retrieval-augmented generation',
+      'Computer vision',
+      'Model Context Protocol',
+    ],
+  },
+] as const;

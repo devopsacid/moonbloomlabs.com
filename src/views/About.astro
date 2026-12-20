@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Horizon from '../components/art/Horizon.astro';
 import AboutArt from '../components/art/AboutArt.astro';
-import { getDictionary, rich, hasTodo } from '../i18n';
-import { person, webPage } from '../lib/schema-org';
-import { SITE_URL, SHOW_TODOS } from '../config/site';
+import { getDictionary } from '../i18n';
+import { people, webPage } from '../lib/schema-org';
+import { SITE_URL, TEAM } from '../config/site';
 import { pagePath, type Locale } from '../i18n/routes';
 
 interface Props {
@@ -23,7 +23,7 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
   description={a.seo.description}
   ogTitle={a.og.title}
   ogDescription={a.og.description}
-  jsonld={[webPage('AboutPage', a.h1, url, locale), person(d, url)]}
+  jsonld={[webPage('AboutPage', a.h1, url, locale), ...people(d, url)]}
 >
   <section class="intro surface-night">
     <div class="container intro__grid intro__grid--art">
@@ -35,30 +35,51 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
         <div class="portrait__frame">
           <AboutArt />
         </div>
-        <figcaption>
-          <strong>{a.founder.name}</strong>, {a.founder.role}.
-          {(SHOW_TODOS || !hasTodo(a.founder.photo)) && (
-            <span set:html={rich(a.founder.photo, locale)} />
-          )}
-        </figcaption>
       </figure>
     </div>
   </section>
   <Horizon from="950" thin />
   <section
     class="section surface-dawn"
-    aria-labelledby="founder-title"
+    aria-labelledby="team-title"
     style="padding-top: var(--space-7)"
   >
     <div class="container">
-      <div class="reading">
-        <h2 id="founder-title">{a.founder.title}</h2>
-        <div class="stack" style="margin-top: var(--space-5)">
-          {a.founder.body.map((p) => (
-            <p>{p}</p>
-          ))}
-        </div>
+      <div class="section-head">
+        <h2 id="team-title">{a.team.title}</h2>
       </div>
+      <ul class="team" role="list">
+        {TEAM.map((m) => {
+          const p = a.team.people[m.key];
+          return (
+            <li class="team__member">
+              <div class="portrait__frame">
+                <img
+                  src={m.photo}
+                  width={m.width}
+                  height={m.height}
+                  alt={p.photo_alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>{m.name}</h3>
+              <p class="team__role">{p.role}</p>
+              <div class="stack">
+                {p.body.map((t) => (
+                  <p>{t}</p>
+                ))}
+              </div>
+              <p class="team__links">
+                <a href={`mailto:${m.email}`}>{m.email}</a> ·{' '}
+                <a href={m.linkedin} rel="me noopener">
+                  LinkedIn
+                </a>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   </section>
   <section class="section surface-dawn-alt" aria-labelledby="principles-title">

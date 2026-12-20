@@ -68,7 +68,7 @@ Read the relevant plan doc before changing a page, a token or copy.
 - `PUBLIC_TURNSTILE_SITEKEY`: optional, enables the Turnstile widget.
 - `PUBLIC_CF_ANALYTICS_TOKEN`: optional, Cloudflare Web Analytics beacon. Not enabled; the privacy policy no longer mentions it, so update it before enabling.
 - `PUBLIC_GTM_ID`: GTM container, default `GTM-KVR9LDXZ`, empty turns analytics off. Production builds only. See `docs/analytics-gtm.md`.
-- `PUBLIC_SHOW_TODOS=1`: review build that shows `[TODO]` items production hides (FAQ answers, founder photo).
+- `PUBLIC_SHOW_TODOS=1`: review build that shows `[TODO]` items production hides (FAQ answers).
 - `PUBLIC_SHOW_DRAFTS=1`: review build that renders blog drafts (always `noindex`).
 
 ## Commands
