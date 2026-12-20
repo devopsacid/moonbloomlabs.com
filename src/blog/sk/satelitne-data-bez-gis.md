@@ -1,7 +1,7 @@
 ---
 title: 'Ako získať odpovede zo satelitných dát bez GIS?'
 description: 'Dáta Copernicus sú zadarmo, no ich analýza býva doménou GIS špecialistov. Čo z nich vyčíta farma, poisťovňa či mesto a kde sú ich hranice.'
-date: 2026-12-21
+date: 2026-12-20
 key: satellite-data-without-gis
 service: chatbots_ai_assistants
 draft: false

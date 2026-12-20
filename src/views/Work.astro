@@ -36,7 +36,7 @@ const projects = WORK_IDS.map((id) => ({
       description: p.copy.tagline,
       url: p.url,
       applicationCategory: 'WebApplication',
-      creator: { '@id': ORG_ID },
+      ...(p.inhouse ? { creator: { '@id': ORG_ID } } : {}),
     })),
   ]}
 >

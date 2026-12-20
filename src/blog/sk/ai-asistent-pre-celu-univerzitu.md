@@ -1,7 +1,7 @@
 ---
 title: 'Čo treba na AI asistenta pre celú univerzitu?'
 description: 'AI asistent pre tisíce študentov a zamestnancov nestojí na modeli, ale na zdrojoch, citáciách a aktuálnosti. Čo sme sa naučili pri STU AI Platform.'
-date: 2026-12-21
+date: 2026-12-20
 key: university-ai-assistant
 service: rag_ai_search
 draft: false

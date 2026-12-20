@@ -1,7 +1,7 @@
 ---
 title: 'How do you measure the quality of automatic terminology extraction?'
 description: 'A language model can pull terms out of documents in minutes. How to tell whether they are right, and why you still need a person and a gold dataset.'
-date: 2026-12-21
+date: 2026-12-20
 key: measuring-terminology-extraction
 service: knowledge_management
 draft: false
@@ -44,7 +44,7 @@ This is faster than building a glossary by hand and more reliable than fully aut
 
 ## How does language-analytics do it?
 
-language-analytics reads Slovak professional documents in PDF, DOCX, DOC, XLSX and HTML, and handles scans through OCR. It adds definitions, English equivalents and subdomains to the suggested terms. Every generated field links to the source excerpt, so a reviewer can always check it. Quality is measured continuously against frozen gold datasets. The application has been tested on 193 source files in six domains.
+language-analytics reads Slovak professional documents in PDF, DOCX, DOC, XLSX and HTML, and handles scans through OCR. It adds definitions, English equivalents and subdomains to the suggested terms. Every generated field links to the source excerpt, so a reviewer can always check it. Quality is measured continuously against frozen gold datasets. The project's repository includes 193 source files in six domains.
 
 ## What does the research say?
 

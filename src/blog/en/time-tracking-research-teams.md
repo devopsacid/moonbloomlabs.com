@@ -1,7 +1,7 @@
 ---
 title: 'How can research teams track time without it being a burden?'
 description: 'Reporting hours against projects is a must, but it need not be a chore. Ranges instead of rounding, a monthly submit and an AI assistant that logs time for you.'
-date: 2026-12-21
+date: 2026-12-20
 key: time-tracking-research-teams
 service: ai_integration
 draft: false

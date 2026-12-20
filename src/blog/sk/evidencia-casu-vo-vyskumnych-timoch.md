@@ -1,7 +1,7 @@
 ---
 title: 'Ako evidovať čas vo výskumných tímoch, aby to nikoho neťažilo?'
 description: 'Výkazy hodín na projekty sú nutnosť, ale nemusia byť trápenie. Rozsahy namiesto zaokrúhľovania, odovzdanie mesiaca a AI asistent, ktorý zapíše čas za vás.'
-date: 2026-12-21
+date: 2026-12-20
 key: time-tracking-research-teams
 service: ai_integration
 draft: false

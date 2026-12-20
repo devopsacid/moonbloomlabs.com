@@ -1,7 +1,7 @@
 ---
 title: 'What does an AI assistant for a whole university need?'
 description: 'An AI assistant for thousands of students and staff rests on sources, citations and freshness, not on the model. What we learned building the STU AI Platform.'
-date: 2026-12-21
+date: 2026-12-20
 key: university-ai-assistant
 service: rag_ai_search
 draft: false

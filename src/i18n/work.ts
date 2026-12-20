@@ -48,7 +48,7 @@ export const WORK_PROJECTS: Record<
   sentinel: {
     url: 'https://sentinelassistant.com/',
     image: { src: '/work/sentinel.webp', width: 1200, height: 590 },
-    stack: ['Copernicus Sentinel-1/2/3/5P', 'ERA5', 'LLM'],
+    stack: ['Copernicus Sentinel-1/2/3/5P', 'ERA5'],
     blogKey: 'satellite-data-without-gis',
     inhouse: false,
   },
@@ -107,7 +107,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       'AI asistent pre STU, analýza terminológie s EUBA, satelitné dáta bez GIS a evidencia času. Projekty, za ktorými stojí tím Moonbloom Labs.',
     h1: 'Nápady, ktoré už rozkvitli',
     intro:
-      'Štyri projekty, na ktorých si môžete overiť, ako pracujeme. Každý je živý, má verejný odkaz a pri každom píšeme, akú úlohu v ňom mal náš tím.',
+      'Štyri projekty, na ktorých si môžete overiť, ako pracujeme. Každý má verejnú stránku a pri každom píšeme, akú úlohu v ňom mal náš tím.',
     role_team: 'Za projektom stojí tím Moonbloom Labs',
     role_inhouse: 'Vznikol v Moonbloom Labs v spolupráci s EUBA',
     labels: {
@@ -149,7 +149,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         built:
           'Aplikáciu, ktorá číta slovenské odborné dokumenty (PDF, DOCX, DOC, XLSX, HTML aj skeny cez OCR), nachádza v nich terminológiu a buduje schválený glosár s definíciami, anglickými ekvivalentmi a poddoménami. Každý termín odkazuje na dokument, stranu a presný rozsah znakov. Recenzent termíny schvaľuje, upravuje alebo zlučuje a kvalitu meriame voči zmrazeným zlatým datasetom.',
         outcome:
-          'Overená na 193 zdrojových súboroch v šiestich doménach. Projekt je verejný vrátane zdrojového kódu.',
+          'Repozitár obsahuje 193 zdrojových súborov v šiestich doménach. Projekt je verejný vrátane zdrojového kódu.',
         partner: 'EUBA (Ekonomická univerzita v Bratislave)',
         alt: 'Úvodná stránka language-analytics: úryvok zákona so zvýrazneným termínom a schválený záznam glosára s odkazom na stranu a rozsah znakov',
       },
@@ -186,7 +186,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       'An AI assistant for STU, terminology analysis with EUBA, satellite data without GIS and time tracking. Projects built by the Moonbloom Labs team.',
     h1: 'Ideas that have bloomed',
     intro:
-      'Four projects you can check for yourself. Each one is live, has a public link, and says plainly what our team did.',
+      'Four projects you can check for yourself. Each one has a public page, and we say plainly what our team did.',
     role_team: 'Built by the Moonbloom Labs team',
     role_inhouse: 'Developed in-house at Moonbloom Labs in collaboration with EUBA',
     labels: {
@@ -229,7 +229,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         built:
           'An application that reads Slovak professional documents (PDF, DOCX, DOC, XLSX, HTML and scans through OCR), finds their terminology and builds an approved glossary with definitions, English equivalents and subdomains. Every term links to its document, page and exact character range. A reviewer approves, edits or merges terms, and quality is measured against frozen gold datasets.',
         outcome:
-          'Tested on 193 source files in six domains. The project is public, source code included.',
+          'Its repository includes 193 source files in six domains. The project is public, source code included.',
         partner: 'EUBA (Bratislava University of Economics and Business)',
         alt: 'language-analytics home page: a passage of Slovak law with a highlighted term and an approved glossary entry citing the page and character range',
       },
@@ -266,7 +266,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       'AI asistent pro STU, analýza terminologie s EUBA, satelitní data bez GIS a evidence času. Projekty, za kterými stojí tým Moonbloom Labs.',
     h1: 'Nápady, které už rozkvetly',
     intro:
-      'Čtyři projekty, na kterých si můžete ověřit, jak pracujeme. Každý je živý, má veřejný odkaz a u každého píšeme, jakou roli v něm měl náš tým.',
+      'Čtyři projekty, na kterých si můžete ověřit, jak pracujeme. Každý má veřejnou stránku a u každého píšeme, jakou roli v něm měl náš tým.',
     role_team: 'Za projektem stojí tým Moonbloom Labs',
     role_inhouse: 'Vznikl v Moonbloom Labs ve spolupráci s EUBA',
     labels: {
@@ -308,7 +308,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         built:
           'Aplikaci, která čte slovenské odborné dokumenty (PDF, DOCX, DOC, XLSX, HTML i skeny přes OCR), nachází v nich terminologii a buduje schválený glosář s definicemi, anglickými ekvivalenty a subdoménami. Každý termín odkazuje na dokument, stranu a přesný rozsah znaků. Recenzent termíny schvaluje, upravuje nebo slučuje a kvalitu měříme vůči zmrazeným zlatým datasetům.',
         outcome:
-          'Ověřená na 193 zdrojových souborech v šesti doménách. Projekt je veřejný včetně zdrojového kódu.',
+          'Repozitář obsahuje 193 zdrojových souborů v šesti doménách. Projekt je veřejný včetně zdrojového kódu.',
         partner: 'EUBA (Ekonomická univerzita v Bratislavě)',
         alt: 'Úvodní stránka language-analytics: úryvek zákona se zvýrazněným termínem a schválený záznam glosáře s odkazem na stranu a rozsah znaků',
       },

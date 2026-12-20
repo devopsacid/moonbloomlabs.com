@@ -1,7 +1,7 @@
 ---
 title: 'How do you get answers from satellite data without GIS?'
 description: 'Copernicus data is free, but analysing it has been a job for GIS specialists. What a farm, an insurer or a city can learn from it, and where its limits are.'
-date: 2026-12-21
+date: 2026-12-20
 key: satellite-data-without-gis
 service: chatbots_ai_assistants
 draft: false

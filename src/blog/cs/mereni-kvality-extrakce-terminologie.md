@@ -1,7 +1,7 @@
 ---
 title: 'Jak měřit kvalitu automatické extrakce terminologie?'
 description: 'Jazykový model umí z dokumentů vytáhnout termíny za pár minut. Jak zjistit, zda jsou správné, a proč k tomu stále potřebujete člověka a zlatý dataset.'
-date: 2026-12-21
+date: 2026-12-20
 key: measuring-terminology-extraction
 service: knowledge_management
 draft: false
@@ -44,7 +44,7 @@ Takový postup je rychlejší než ruční sestavování a spolehlivější než
 
 ## Jak to dělá language-analytics?
 
-language-analytics čte slovenské odborné dokumenty ve formátech PDF, DOCX, DOC, XLSX a HTML a skeny zpracuje přes OCR. Navržené termíny doplňuje o definice, anglické ekvivalenty a subdomény. Každé vygenerované pole odkazuje na zdrojový úryvek, takže si ho recenzent vždy může ověřit. Kvalitu průběžně měří vůči zmrazeným zlatým datasetům. Aplikace byla ověřena na 193 zdrojových souborech v šesti doménách.
+language-analytics čte slovenské odborné dokumenty ve formátech PDF, DOCX, DOC, XLSX a HTML a skeny zpracuje přes OCR. Navržené termíny doplňuje o definice, anglické ekvivalenty a subdomény. Každé vygenerované pole odkazuje na zdrojový úryvek, takže si ho recenzent vždy může ověřit. Kvalitu průběžně měří vůči zmrazeným zlatým datasetům. Repozitář projektu obsahuje 193 zdrojových souborů v šesti doménách.
 
 ## Co říká výzkum?
 

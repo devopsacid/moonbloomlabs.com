@@ -189,7 +189,7 @@ export const en = {
     },
     proof: {
       title: 'Ideas that have bloomed',
-      body: 'Projects our team stands behind. Each one is live and can be checked.',
+      body: 'Projects our team stands behind. Each one has a public page you can look at.',
     },
     faq: {
       title: 'Questions before you plant',
