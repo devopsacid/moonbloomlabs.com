@@ -32,7 +32,7 @@ export const cs: Dictionary = {
       legal_heading: 'Právní informace',
       privacy: 'Ochrana osobních údajů',
       imprint: 'Údaje o provozovateli',
-      contact_line: 'Napište nám: info@moonbloomlabs.com',
+      contact_line: 'Napište nám: [info@moonbloomlabs.com](mailto:info@moonbloomlabs.com)',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'Každé vydání schvaluje člověk.',
     },
@@ -796,7 +796,7 @@ export const cs: Dictionary = {
     },
     turnstile_note: 'Formulář používá Cloudflare Turnstile na ochranu před spamem.',
     talk: {
-      line: 'Raději si promluvíte? [Domluvte si hovor](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20hovor) a napište nám, kdy se vám to hodí.',
+      line: 'Raději si promluvíte? [Domluvte si hovor](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20hovor) a napište nám, kdy se vám to hodí. Nebo nám napište přímo na [info@moonbloomlabs.com](mailto:info@moonbloomlabs.com).',
       mailto_subject: 'Moonbloom Labs – hovor',
       mailto_body: 'Dobrý den, chci s vámi probrat nápad. Hodí se mi: ',
     },

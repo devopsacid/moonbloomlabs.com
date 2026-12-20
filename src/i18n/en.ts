@@ -30,7 +30,7 @@ export const en = {
       legal_heading: 'Legal',
       privacy: 'Privacy policy',
       imprint: 'Imprint',
-      contact_line: 'Write to us: info@moonbloomlabs.com',
+      contact_line: 'Write to us: [info@moonbloomlabs.com](mailto:info@moonbloomlabs.com)',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'A human approves every release.',
     },
@@ -806,7 +806,7 @@ export const en = {
     },
     turnstile_note: 'This form uses Cloudflare Turnstile to keep out spam.',
     talk: {
-      line: 'Prefer to talk? [Book a call](mailto:info@moonbloomlabs.com?subject=Book%20a%20call%20%E2%80%93%20Moonbloom%20Labs) and tell us when suits you.',
+      line: 'Prefer to talk? [Book a call](mailto:info@moonbloomlabs.com?subject=Book%20a%20call%20%E2%80%93%20Moonbloom%20Labs) and tell us when suits you. You can also write to us at [info@moonbloomlabs.com](mailto:info@moonbloomlabs.com).',
       mailto_subject: 'Moonbloom Labs – call',
       mailto_body: "Hello, I'd like to talk about an idea. Times that suit me: ",
     },

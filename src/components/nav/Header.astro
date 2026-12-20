@@ -1,6 +1,9 @@
 ---
 import { getDictionary } from '../../i18n';
-import { pagePath, type Locale, type PageKey, type PageRef } from '../../i18n/routes';
+import { BLOG_PATHS, pagePath, type Locale, type PageRef } from '../../i18n/routes';
+import { BLOG_UI } from '../../i18n/blog-ui';
+import { posts } from '../../lib/blog';
+import { SHOW_DRAFTS } from '../../config/site';
 import Mark from '../art/Mark.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -11,12 +14,20 @@ interface Props {
 }
 const { locale, pageRef, showCta = true } = Astro.props;
 const c = getDictionary(locale).common;
-const current: PageKey | null =
-  pageRef.kind === 'page' ? pageRef.key : pageRef.kind === 'service' ? 'services' : null;
+const current: string | null =
+  pageRef.kind === 'page'
+    ? pageRef.key
+    : pageRef.kind === 'service'
+      ? 'services'
+      : pageRef.kind === 'blog' || pageRef.kind === 'post'
+        ? 'blog'
+        : null;
+const hasBlog = posts([locale], SHOW_DRAFTS).length > 0;
 const links = [
   { key: 'how', label: c.nav.how_it_works, href: `${pagePath(locale, 'home')}#how-it-works` },
   { key: 'services', label: c.nav.services, href: pagePath(locale, 'services') },
   { key: 'about', label: c.nav.about, href: pagePath(locale, 'about') },
+  ...(hasBlog ? [{ key: 'blog', label: BLOG_UI[locale].nav, href: BLOG_PATHS[locale] }] : []),
   { key: 'contact', label: c.nav.contact, href: pagePath(locale, 'contact') },
 ];
 const contactHref = pagePath(locale, 'contact');

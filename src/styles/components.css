@@ -169,6 +169,15 @@
     flex-direction: row;
     gap: var(--space-5);
   }
+  .site-header__nav a {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .site-header__nav,
+  .site-header__nav .nav-list {
+    gap: var(--space-4);
+  }
 }
 
 /* Language switcher */

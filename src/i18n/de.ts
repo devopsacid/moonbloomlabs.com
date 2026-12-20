@@ -32,7 +32,7 @@ export const de: Dictionary = {
       legal_heading: 'Rechtliches',
       privacy: 'Datenschutz',
       imprint: 'Impressum',
-      contact_line: 'Schreiben Sie uns: info@moonbloomlabs.com',
+      contact_line: 'Schreiben Sie uns: [info@moonbloomlabs.com](mailto:info@moonbloomlabs.com)',
       copyright: '© 2026 Moonbloom Labs',
       principle_line: 'Jedes Release gibt ein Mensch frei.',
     },
@@ -808,7 +808,7 @@ export const de: Dictionary = {
     },
     turnstile_note: 'Dieses Formular nutzt Cloudflare Turnstile, um Spam fernzuhalten.',
     talk: {
-      line: 'Lieber sprechen? [Vereinbaren Sie ein Gespräch](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20Gespr%C3%A4ch) und nennen Sie uns Zeiten, die Ihnen passen.',
+      line: 'Lieber sprechen? [Vereinbaren Sie ein Gespräch](mailto:info@moonbloomlabs.com?subject=Moonbloom%20Labs%20%E2%80%93%20Gespr%C3%A4ch) und nennen Sie uns Zeiten, die Ihnen passen. Oder schreiben Sie uns direkt an [info@moonbloomlabs.com](mailto:info@moonbloomlabs.com).',
       mailto_subject: 'Moonbloom Labs – Gespräch',
       mailto_body: 'Guten Tag, ich würde gern über eine Idee sprechen. Diese Zeiten passen mir: ',
     },
