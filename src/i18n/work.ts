@@ -5,7 +5,7 @@
 export type WorkLocale = 'en' | 'sk' | 'cs';
 
 /** Display order; also the HTML anchor ids on the Projects page. */
-export const WORK_IDS = ['stubarag', 'language-analytics', 'sentinel', 'chronos'] as const;
+export const WORK_IDS = ['language-analytics', 'sentinel', 'stubarag', 'chronos'] as const;
 export type WorkId = (typeof WORK_IDS)[number];
 
 export const WORK_PROJECTS: Record<
@@ -63,6 +63,8 @@ export const WORK_PROJECTS: Record<
 
 interface ProjectCopy {
   name: string;
+  /** Overrides role_team / role_inhouse for this project. */
+  role?: string;
   tagline: string;
   problem: string;
   built: string;
@@ -132,6 +134,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     projects: {
       stubarag: {
         name: 'STU AI Platform (STUBARAG)',
+        role: 'Mentoring a vedenie tímu na univerzite',
         tagline: 'AI asistent, ktorý odpovedá z univerzitných informácií.',
         problem:
           'Študenti aj zamestnanci hľadajú odpovede v desiatkach dokumentov, smerníc a webov fakulty. Bežné vyhľadávanie vráti zoznam súborov, nie odpoveď.',
@@ -211,6 +214,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     projects: {
       stubarag: {
         name: 'STU AI Platform (STUBARAG)',
+        role: 'Mentoring and leading the university team',
         tagline: 'An AI assistant that answers from university information.',
         problem:
           'Students and staff look for answers across dozens of faculty documents, regulations and web pages. Ordinary search returns a list of files, not an answer.',
@@ -291,6 +295,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     projects: {
       stubarag: {
         name: 'STU AI Platform (STUBARAG)',
+        role: 'Mentoring a vedení týmu na univerzitě',
         tagline: 'AI asistent, který odpovídá z univerzitních informací.',
         problem:
           'Studenti i zaměstnanci hledají odpovědi v desítkách dokumentů, směrnic a webů fakulty. Běžné vyhledávání vrátí seznam souborů, ne odpověď.',
@@ -341,3 +346,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
 };
 
 export const isWorkLocale = (l: string): l is WorkLocale => l in WORK_UI;
+
+/** Role line for a project: its own wording, else in-house vs. team wording. */
+export const roleOf = (ui: WorkUi, id: WorkId): string =>
+  ui.projects[id].role ?? (WORK_PROJECTS[id].inhouse ? ui.role_inhouse : ui.role_team);

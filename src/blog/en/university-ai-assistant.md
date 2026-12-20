@@ -8,7 +8,7 @@ draft: false
 reviewed: false
 ---
 
-An AI assistant for a whole university needs four things: a clear list of the sources it may answer from, answers that link back to those sources, a way to keep the sources current, and sign-in that knows who is asking. The language model itself is the smallest worry on that list. Below, each point is worked through on the example of [the STU AI Platform, built by the team behind Moonbloom Labs](/work/#stubarag), which more than 15,000 students and staff use.
+An AI assistant for a whole university needs four things: a clear list of the sources it may answer from, answers that link back to those sources, a way to keep the sources current, and sign-in that knows who is asking. The language model itself is the smallest worry on that list. Below, each point is worked through on the example of [the STU AI Platform, where we mentored and led the university team](/work/#stubarag), which more than 15,000 students and staff use.
 
 ## Why not just give students an ordinary chatbot?
 

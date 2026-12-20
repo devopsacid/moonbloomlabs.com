@@ -8,7 +8,7 @@ draft: false
 reviewed: false
 ---
 
-AI asistent pro celou univerzitu potřebuje čtyři věci: jasně určené zdroje, ze kterých smí odpovídat, odpovědi s odkazem na tyto zdroje, způsob, jak zdroje udržet aktuální, a přihlášení, které ví, kdo se ptá. Samotný jazykový model je z tohoto seznamu ta nejmenší starost. Níže je to rozepsáno na příkladu [STU AI Platform, kterou staví tým za Moonbloom Labs](/cs/projekty/#stubarag) a kterou používá více než 15 000 studentů a zaměstnanců.
+AI asistent pro celou univerzitu potřebuje čtyři věci: jasně určené zdroje, ze kterých smí odpovídat, odpovědi s odkazem na tyto zdroje, způsob, jak zdroje udržet aktuální, a přihlášení, které ví, kdo se ptá. Samotný jazykový model je z tohoto seznamu ta nejmenší starost. Níže je to rozepsáno na příkladu [STU AI Platform, u které jsme mentorovali a vedli univerzitní tým](/cs/projekty/#stubarag) a kterou používá více než 15 000 studentů a zaměstnanců.
 
 ## Proč nestačí dát studentům běžný chatbot?
 
