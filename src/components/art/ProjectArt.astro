@@ -1,0 +1,100 @@
+---
+// Illustration for a project that has no public screenshot. Same language as ServiceArt: night
+// sky, ridge, line art, one apricot accent. Drawn for a night tile (.project__art).
+// stubarag: a chat answer whose two marked passages point to their source documents.
+interface Props {
+  /** Text alternative; without it the art is decorative. */
+  alt?: string | undefined;
+  class?: string;
+}
+const { alt, class: className } = Astro.props;
+const stars = [
+  [36, 34, 1.6],
+  [96, 62, 1.2],
+  [312, 26, 1.8],
+  [452, 112, 1.2],
+  [318, 66, 1.2],
+  [22, 232, 1.2],
+];
+---
+
+<svg
+  class={className}
+  viewBox="0 0 480 300"
+  width="480"
+  height="300"
+  role={alt ? 'img' : undefined}
+  aria-label={alt}
+  aria-hidden={alt ? undefined : 'true'}
+  focusable="false"
+  fill="none"
+  stroke="var(--color-moon-100)"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {stars.map(([x, y, r]) => (
+    <circle cx={x} cy={y} r={r} fill="var(--color-mist-300)" stroke="none" opacity="0.7" />
+  ))}
+  <path
+    d="M415 28a22 22 0 1 0 22 36 18 18 0 0 1-22-36Z"
+    fill="var(--color-moon-100)"
+    stroke="none"
+    opacity="0.9"
+  ></path>
+  <path
+    d="M0 262C80 246 150 272 240 258S400 244 480 260V300H0Z"
+    fill="var(--color-night-900)"
+    stroke="none"
+  ></path>
+  <path
+    d="M0 262C80 246 150 272 240 258S400 244 480 260"
+    stroke="var(--color-night-500)"
+    opacity="0.6"
+  ></path>
+
+  <!-- the question -->
+  <path
+    d="M150 34h118a12 12 0 0 1 12 12v12a6 6 0 0 1-6 6H150a15 15 0 0 1 0-30z"
+    stroke="var(--color-mist-300)"
+    opacity="0.8"
+  ></path>
+  <path d="M156 49h92" stroke="var(--color-mist-300)" opacity="0.8"></path>
+
+  <!-- source documents -->
+  <path d="M336 84h62l20 20v62h-82z" fill="var(--color-night-950)"></path>
+  <path d="M398 84v20h20"></path>
+  <path d="M350 112h36M350 144h54" opacity="0.7"></path>
+  <path d="M350 128h54" stroke="var(--color-apricot-300)" stroke-width="3"></path>
+  <path d="M362 180h62l20 20v50h-82z" fill="var(--color-night-950)"></path>
+  <path d="M424 180v20h20"></path>
+  <path d="M376 206h36M376 236h40" opacity="0.7"></path>
+  <path d="M376 221h54" stroke="var(--color-apricot-300)" stroke-width="3"></path>
+
+  <!-- the answer, with two marked passages -->
+  <path
+    d="M58 86h204a18 18 0 0 1 18 18v88a18 18 0 0 1-18 18H46a6 6 0 0 1-6-6V104a18 18 0 0 1 18-18z"
+    fill="var(--color-night-900)"
+  ></path>
+  <path d="M62 114h180M62 162h196" opacity="0.7"></path>
+  <path d="M62 138h112M62 186h76" stroke="var(--color-apricot-300)" stroke-width="3"></path>
+  <circle cx="190" cy="138" r="6" stroke="var(--color-apricot-300)"></circle>
+  <circle cx="154" cy="186" r="6" stroke="var(--color-apricot-300)"></circle>
+  <path
+    d="M197 138C250 138 292 128 342 128M161 186C230 186 300 221 368 221"
+    stroke="var(--color-apricot-300)"
+    stroke-dasharray="1 7"
+    opacity="0.9"
+  ></path>
+
+  <path
+    d="M306 258c0-16 9-27 23-31 0 15-7 27-23 31Z"
+    fill="var(--color-leaf-500)"
+    stroke="none"
+  ></path>
+  <path
+    d="M300 258c-2-11-9-18-19-20 0 10 6 18 19 20Z"
+    fill="var(--color-leaf-500)"
+    stroke="none"
+  ></path>
+</svg>

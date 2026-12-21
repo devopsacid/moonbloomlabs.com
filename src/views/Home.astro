@@ -8,7 +8,7 @@ import { getDictionary, rich, hasTodo } from '../i18n';
 import { SHOW_TODOS } from '../config/site';
 import { faqPage, website } from '../lib/schema-org';
 import { pagePath, servicePath, WORK_PATHS, type Locale, type ServiceKey } from '../i18n/routes';
-import { WORK_IDS, WORK_UI, isWorkLocale, roleOf } from '../i18n/work';
+import { WORK_IDS, WORK_PROJECTS, WORK_UI, isWorkLocale, roleOf } from '../i18n/work';
 
 interface Props {
   locale: Locale;
@@ -184,15 +184,18 @@ const workPath = WORK_PATHS[locale];
           <h2 id="proof-title">{h.proof.title}</h2>
           <p class="lead">{h.proof.body}</p>
         </div>
-        <ul class="card-grid" role="list">
+        <ul class="card-grid card-grid--proof" role="list" data-count={WORK_IDS.length}>
           {WORK_IDS.map((id) => (
             <li>
               <article class="service-card" data-testid={`work-card-${id}`}>
+                <span class="icon-disc">
+                  <Icon name={WORK_PROJECTS[id].icon} size={36} />
+                </span>
                 <h3>
                   <a href={`${workPath}#${id}`}>{work.projects[id].name}</a>
                 </h3>
                 <p>{work.projects[id].tagline}</p>
-                <p class="small">{roleOf(work, id)}</p>
+                <p class="badge">{roleOf(work, id)}</p>
               </article>
             </li>
           ))}

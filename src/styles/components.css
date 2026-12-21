@@ -364,6 +364,23 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* Proof cards on Home: five projects sit as 2 + 3 on desktop; an odd last card spans the row on tablet. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .card-grid--proof > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .card-grid--proof[data-count='5'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .card-grid--proof[data-count='5'] > li {
+    grid-column: span 2;
+  }
+  .card-grid--proof[data-count='5'] > li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
 .service-card {
   position: relative;
   display: flex;

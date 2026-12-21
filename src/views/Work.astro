@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Bloom from '../components/art/Bloom.astro';
+import Icon from '../components/art/Icon.astro';
+import ProjectArt from '../components/art/ProjectArt.astro';
 import { WORK_IDS, WORK_PROJECTS, WORK_UI, roleOf, type WorkLocale } from '../i18n/work';
 import { posts } from '../lib/blog';
 import { webPage, ORG_ID } from '../lib/schema-org';
@@ -13,12 +16,16 @@ const { locale } = Astro.props;
 const ui = WORK_UI[locale as WorkLocale];
 const url = `${SITE_URL}${WORK_PATHS[locale]}`;
 const localPosts = posts([locale], SHOW_DRAFTS);
-const projects = WORK_IDS.map((id) => ({
-  id,
-  ...WORK_PROJECTS[id],
-  copy: ui.projects[id],
-  post: localPosts.find((p) => p.key === WORK_PROJECTS[id].blogKey),
-}));
+const host = (u: string) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
+const projects = WORK_IDS.map((id) => {
+  const data = WORK_PROJECTS[id];
+  return {
+    id,
+    ...data,
+    copy: ui.projects[id],
+    post: data.blogKey ? localPosts.find((p) => p.key === data.blogKey) : undefined,
+  };
+});
 ---
 
 <Base
@@ -40,83 +47,148 @@ const projects = WORK_IDS.map((id) => ({
     })),
   ]}
 >
-  <section class="intro surface-night" style="padding-bottom: var(--space-8)">
+  <section class="intro intro--work surface-night">
     <div class="container">
       <h1>{ui.h1}</h1>
       <p class="lead">{ui.intro}</p>
+      <nav class="project-index" aria-label={ui.labels.index}>
+        <ul role="list">
+          {projects.map((p) => (
+            <li>
+              <a href={`#${p.id}`}>
+                <Icon name={p.icon} size={20} />
+                {p.copy.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="#research">{ui.research.title}</a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </section>
-  <section class="section surface-dawn" style="padding-top: var(--space-8)">
+  <section class="section work-list surface-dawn">
     <div class="container">
       {projects.map((p) => (
         <article id={p.id} class="project" aria-labelledby={`${p.id}-title`}>
-          <div class={p.image ? 'split' : 'reading'} style="align-items: start">
-            <div class="stack">
+          <div class="project__head">
+            <div class="project__summary">
+              <span class="icon-disc">
+                <Icon name={p.icon} size={36} />
+              </span>
               <h2 id={`${p.id}-title`}>{p.copy.name}</h2>
               <p class="lead">{p.copy.tagline}</p>
-              <p class="project__role">{roleOf(ui, p.id)}</p>
-              <h3>{ui.labels.problem}</h3>
-              <p>{p.copy.problem}</p>
-              <h3>{ui.labels.built}</h3>
-              <p>{p.copy.built}</p>
-              <h3>{ui.labels.outcome}</h3>
-              <p>{p.copy.outcome}</p>
+              <p class="badge" data-testid={`role-${p.id}`}>
+                {roleOf(ui, p.id)}
+              </p>
+              <div class="btn-row">
+                <a class="btn" href={p.url} rel="noopener">
+                  {ui.labels.link}
+                  <span class="sr-only">: {p.copy.name}</span>
+                </a>
+                {p.repo && (
+                  <a class="btn btn--secondary" href={p.repo} rel="noopener">
+                    {ui.labels.repo}
+                    <span class="sr-only">: {p.copy.name}</span>
+                  </a>
+                )}
+              </div>
             </div>
-            {p.image && (
-              <img
-                class="project__shot"
-                src={p.image.src}
-                width={p.image.width}
-                height={p.image.height}
-                alt={p.copy.alt ?? ''}
-                loading="lazy"
-                decoding="async"
-              />
+            {p.image ? (
+              <div class="shot">
+                <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true" />
+                  <span class="shot__url">{host(p.url)}</span>
+                </div>
+                <img
+                  src={p.image.src}
+                  width={p.image.width}
+                  height={p.image.height}
+                  alt={p.copy.alt ?? ''}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <ProjectArt class="project__art" alt={p.copy.alt} />
             )}
           </div>
-          <dl class="facts" style="margin-top: var(--space-6)">
-            <dt>{ui.labels.role}</dt>
-            <dd>{roleOf(ui, p.id)}</dd>
+          <div class:list={['project__boxes', p.copy.builtPoints && 'project__boxes--points']}>
+            <div class="box">
+              <h3 class="box__title">
+                <Bloom state="seed" class="box__glyph" />
+                {ui.labels.problem}
+              </h3>
+              <p>{p.copy.problem}</p>
+            </div>
+            <div class="box box--built">
+              <h3 class="box__title">
+                <Bloom state="half" stem={false} stroke={5} class="box__glyph" />
+                {ui.labels.built}
+              </h3>
+              <p>{p.copy.built}</p>
+              {p.copy.builtPoints && (
+                <ul class="leaf-list">
+                  {p.copy.builtPoints.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="box">
+              <h3 class="box__title">
+                <Bloom state="open" stem={false} stroke={5} class="box__glyph" />
+                {ui.labels.outcome}
+              </h3>
+              <p>{p.copy.outcome}</p>
+            </div>
+          </div>
+          <dl class="project__meta">
+            <div class="fact fact--wide">
+              <dt>{ui.labels.stack}</dt>
+              <dd>
+                <ul class="chips" role="list">
+                  {p.stack.map((tech) => (
+                    <li class="chip">{tech}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
             {p.copy.partner && (
-              <>
+              <div class="fact">
                 <dt>{ui.labels.partner}</dt>
                 <dd>{p.copy.partner}</dd>
-              </>
+              </div>
             )}
-            <dt>{ui.labels.stack}</dt>
-            <dd>{p.stack.join(', ')}</dd>
-            <dt>{ui.labels.link}</dt>
-            <dd>
-              <a href={p.url} rel="noopener">
-                {p.url.replace(/^https:\/\//, '').replace(/\/$/, '')}
-              </a>
-            </dd>
-            {p.repo && (
-              <>
-                <dt>{ui.labels.repo}</dt>
+            {p.post && (
+              <div class="fact">
+                <dt>{ui.labels.read_more}</dt>
                 <dd>
-                  <a href={p.repo} rel="noopener">
-                    {p.repo.replace(/^https:\/\//, '')}
-                  </a>
+                  <a href={p.post.path}>{p.post.title}</a>
                 </dd>
-              </>
+              </div>
             )}
           </dl>
-          {p.post && (
-            <p style="margin-top: var(--space-5)">
-              {ui.labels.read_more}: <a href={p.post.path}>{p.post.title}</a>
-            </p>
-          )}
         </article>
       ))}
-      <section id="research" class="project reading" aria-labelledby="research-title">
-        <h2 id="research-title">{ui.research.title}</h2>
-        <p>{ui.research.intro}</p>
-        <p>
-          <cite>{ui.research.paper}</cite>
-        </p>
-        <p>{ui.research.authors}</p>
-        <p class="project__role">{ui.research.status}</p>
+      <section id="research" class="project" aria-labelledby="research-title">
+        <div class="project__head project__head--research">
+          <div class="project__summary">
+            <span class="icon-disc">
+              <Icon name="rag_ai_search" size={36} />
+            </span>
+            <h2 id="research-title">{ui.research.title}</h2>
+            <p class="lead">{ui.research.intro}</p>
+          </div>
+          <div class="box paper">
+            <p class="paper__title">
+              <cite>{ui.research.paper}</cite>
+            </p>
+            <p>{ui.research.authors}</p>
+            <p class="badge">{ui.research.status}</p>
+          </div>
+        </div>
       </section>
     </div>
   </section>

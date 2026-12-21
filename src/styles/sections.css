@@ -440,22 +440,270 @@
   overflow-wrap: anywhere;
 }
 
-/* Projects */
+/* Projects: every project is a set of boxes (summary + visual, three story boxes, fact boxes). */
+.intro--work {
+  padding-bottom: var(--space-8);
+}
+.work-list {
+  padding-top: var(--space-8);
+}
+.project-index {
+  margin-top: var(--space-6);
+}
+.project-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.project-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.project-index a:hover {
+  border-color: var(--link);
+  text-decoration: underline;
+}
+.project-index svg {
+  flex: none;
+  color: var(--link);
+}
 .project {
   border-top: 1px solid var(--border);
   padding-top: var(--space-8);
-  scroll-margin-top: var(--space-8);
+  scroll-margin-top: var(--space-5);
 }
 .project + .project {
   margin-top: var(--space-10);
 }
-.project__shot {
+.project__head {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+.project__summary {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.project__summary .lead {
+  max-width: 34rem;
+}
+.project__summary .btn-row {
+  margin-top: var(--space-2);
+  width: 100%;
+}
+@media (min-width: 64rem) {
+  .project__head {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-9);
+  }
+}
+
+/* Role and status pill. Text, not a control. */
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-tile);
+  background: var(--color-dawn-100);
+  color: var(--color-night-950);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  font-weight: 600;
+}
+.service-card .badge {
+  margin-top: auto;
+  align-self: start;
+  color: var(--color-night-950);
+}
+
+/* Screenshot in a plain window frame. No shadow: depth comes from the surface (design.md 6). */
+.shot {
   border: 1px solid var(--border);
   border-radius: var(--radius-tile);
+  background: var(--color-white);
+  overflow: hidden;
+}
+.shot__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-dawn-100);
+  border-bottom: 1px solid var(--border);
+}
+.shot__dots {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-line-500);
+  box-shadow:
+    1rem 0 0 var(--color-line-500),
+    2rem 0 0 var(--color-line-500);
+  margin-inline-end: 2rem;
+}
+.shot__url {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-dusk-600);
+  font-size: var(--text-small);
+  line-height: 1.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shot img {
+  width: 100%;
   height: auto;
 }
-.project__role {
-  color: var(--fg-muted);
+.project__art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 300;
+  border-radius: var(--radius-tile);
+  background: var(--color-night-950);
+}
+
+.project__boxes {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+@media (min-width: 64rem) {
+  .project__boxes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* With a list of points, "What we built" takes the wide right column; the reading order stays
+     problem, built, today (a Z). */
+  .project__boxes--points {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .project__boxes--points .box--built {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .project__boxes--points .box--built .leaf-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+.box {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  background: var(--color-white);
+}
+@media (min-width: 40rem) {
+  .box {
+    padding: var(--space-6);
+  }
+}
+.box > * {
+  margin-top: 0;
+}
+.box__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.box .box__glyph {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+.box p,
+.box li {
+  color: var(--color-dusk-600);
+}
+.box .leaf-list {
+  margin-top: var(--space-2);
+}
+.box .leaf-list li {
+  padding-inline-start: 1.75rem;
+}
+
+.project__meta {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-5) 0 0;
+}
+@media (min-width: 48rem) {
+  .project__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact:only-child,
+  .fact:last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .project__meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fact:last-child:nth-child(3) {
+    grid-column: auto;
+  }
+  .fact:first-child:nth-last-child(2) {
+    grid-column: span 2;
+  }
+}
+.fact {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-tile);
+  background: var(--color-dawn-100);
+}
+.fact dt {
+  font-weight: 600;
+}
+.fact dd {
+  margin: 0;
+  color: var(--color-dusk-600);
+  overflow-wrap: anywhere;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-night-950);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+
+/* Research: the paper as a box. */
+.paper {
+  gap: var(--space-4);
+  justify-items: start;
+}
+.paper__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+}
+.box .paper__title {
+  color: var(--color-night-950);
 }
 .toc {
   border: 1px solid var(--border);

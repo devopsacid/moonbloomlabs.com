@@ -259,6 +259,11 @@ All new (greenfield). Variants and states the frontend must build:
 | `ErrorSummary` | — | hidden, shown | Appears on submit with links to fields; receives focus. |
 | `Placeholder` | inline, block | — | Visible dashed `line-500` box with `[TODO: …]` text in `dusk-600`. Build must fail if any `[TODO` reaches production **→ architect**. |
 | `SiteFooter` | — | — | `night-950`. |
+| `ProjectIndex` | — | default, hover, focus-visible | Projects page intro: anchor pills (44 px) to each project and to Research. |
+| `Box` | story (Problem / What we built / Where it is today), paper | — | Projects page. `white` fill, 1px `line-500` border, `radius-tile`, heading with a bloom stage glyph (seed, half, open). With a list of points the "built" box takes the wide column. |
+| `Fact` | technology (chips), partner, read more | — | `dawn-100` fill, no border. Technology is a list of `Chip`s (`white` pill, 1px `line-500`, small text). |
+| `Badge` | role, status | — | `dawn-100` fill, `night-950` small bold text (14.87:1). Text, not a control. Also on the Home proof cards. |
+| `Shot` | — | — | Project screenshot in a plain window frame (bar on `dawn-100`, address in `dusk-600` on `white`). No shadow. Projects without a screenshot get `ProjectArt` on a `night-950` tile. |
 
 ---
 
@@ -619,6 +624,8 @@ Line icons, 24×24 grid, 1.5 px stroke, round caps and joins, `currentColor`, no
 | Gamification | One stem with three leaves at rising heights, the top one a bud | Growth in stages, progress you can see |
 | AI integration | A graft: a new shoot joined to an existing branch with a small binding | Adding to what you already have, not replacing it |
 | DevOps & cloud | A vine climbing a simple trellis | The structure that lets a prototype grow into production |
+
+Project emblems (Projects page and Home proof cards), same stroke rules: open book with marked lines (language-analytics), planet with an orbit and a small star (Sentinel Assistant), the chatbot leaves (STU AI Platform), clock face (Chronos), key (onetime).
 
 Step stage glyphs: seed, bud, half-open, open (see §9.2). Utility icons (menu, close, chevron, warning, success check, external link): same stroke rules; warning = triangle, success = circle with check, so status is never colour alone.
 

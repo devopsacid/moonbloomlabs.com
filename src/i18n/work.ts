@@ -1,11 +1,18 @@
 // Projects page copy and data. Same pattern as blog-ui.ts: typed per locale, only the locales in
 // WORK_PATHS (src/i18n/routes.ts). Facts only from the projects' own public pages and READMEs.
 // cs: [needs native-speaker review]
+// onetime entry, builtPoints, labels.index and the stubarag alt (2026-12-21): sk and cs [need native-speaker review]
 
 export type WorkLocale = 'en' | 'sk' | 'cs';
 
 /** Display order; also the HTML anchor ids on the Projects page. */
-export const WORK_IDS = ['language-analytics', 'sentinel', 'stubarag', 'chronos'] as const;
+export const WORK_IDS = [
+  'language-analytics',
+  'sentinel',
+  'stubarag',
+  'chronos',
+  'onetime',
+] as const;
 export type WorkId = (typeof WORK_IDS)[number];
 
 export const WORK_PROJECTS: Record<
@@ -15,8 +22,10 @@ export const WORK_PROJECTS: Record<
     repo?: string;
     image?: { src: string; width: number; height: number };
     stack: string[];
-    /** Blog post `key` that explains the problem behind the project. */
-    blogKey: string;
+    /** Emblem: a name from src/components/art/Icon.astro. */
+    icon: 'glossary' | 'orbit' | 'chatbots_ai_assistants' | 'hours' | 'key';
+    /** Blog post `key` that explains the problem behind the project, when there is one. */
+    blogKey?: string;
     /** Built in-house at Moonbloom Labs (vs. built by the team behind Moonbloom Labs). */
     inhouse: boolean;
   }
@@ -34,6 +43,7 @@ export const WORK_PROJECTS: Record<
       'Keycloak',
       'Kubernetes',
     ],
+    icon: 'chatbots_ai_assistants',
     blogKey: 'university-ai-assistant',
     inhouse: false,
   },
@@ -42,6 +52,7 @@ export const WORK_PROJECTS: Record<
     repo: 'https://github.com/devopsacid/language-analytics',
     image: { src: '/work/language-analytics.webp', width: 1200, height: 750 },
     stack: ['OCR', 'LLM'],
+    icon: 'glossary',
     blogKey: 'measuring-terminology-extraction',
     inhouse: true,
   },
@@ -49,6 +60,7 @@ export const WORK_PROJECTS: Record<
     url: 'https://sentinelassistant.com/',
     image: { src: '/work/sentinel.webp', width: 1200, height: 590 },
     stack: ['Copernicus Sentinel-1/2/3/5P', 'ERA5'],
+    icon: 'orbit',
     blogKey: 'satellite-data-without-gis',
     inhouse: false,
   },
@@ -56,7 +68,23 @@ export const WORK_PROJECTS: Record<
     url: 'https://devopsacid.github.io/chronos/',
     image: { src: '/work/chronos.webp', width: 1200, height: 750 },
     stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Keycloak (OIDC)', 'Vue 3 PWA', 'MCP'],
+    icon: 'hours',
     blogKey: 'time-tracking-research-teams',
+    inhouse: false,
+  },
+  // Facts from the project's README (github.com/devopsacid/onetime) and its live page only.
+  onetime: {
+    url: 'https://onetimepass.pages.dev/',
+    repo: 'https://github.com/devopsacid/onetime',
+    image: { src: '/work/onetime.webp', width: 1200, height: 750 },
+    stack: [
+      'TypeScript',
+      'Web Crypto (AES-256-GCM)',
+      'Cloudflare Pages Functions',
+      'Cloudflare D1',
+      'Node.js CLI',
+    ],
+    icon: 'key',
     inhouse: false,
   },
 };
@@ -67,7 +95,10 @@ interface ProjectCopy {
   role?: string;
   tagline: string;
   problem: string;
+  /** Lead sentence of the "What we built" box. */
   built: string;
+  /** Short points shown as a list under `built`. */
+  builtPoints?: string[];
   outcome: string;
   partner?: string;
   alt?: string;
@@ -88,6 +119,8 @@ export interface WorkUi {
     link: string;
     repo: string;
     read_more: string;
+    /** Accessible name of the project index under the intro. */
+    index: string;
     problem: string;
     built: string;
     outcome: string;
@@ -106,10 +139,10 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     nav: 'Projekty',
     title: 'Projekty a výskum | Moonbloom Labs',
     description:
-      'AI asistent pre STU, analýza terminológie s EUBA, satelitné dáta bez GIS a evidencia času. Projekty, za ktorými stojí tím Moonbloom Labs.',
+      'AI asistent pre STU, analýza terminológie s EUBA, satelitné dáta bez GIS, evidencia času a jednorazové odkazy na heslá. Projekty, za ktorými stojí tím Moonbloom Labs.',
     h1: 'Nápady, ktoré už rozkvitli',
     intro:
-      'Štyri projekty, na ktorých si môžete overiť, ako pracujeme. Každý má verejnú stránku a pri každom píšeme, akú úlohu v ňom mal náš tím.',
+      'Päť projektov, na ktorých si môžete overiť, ako pracujeme. Každý má verejnú stránku a pri každom píšeme, akú úlohu v ňom mal náš tím.',
     role_team: 'Za projektom stojí tím Moonbloom Labs',
     role_inhouse: 'Vznikol v Moonbloom Labs v spolupráci s EUBA',
     labels: {
@@ -119,6 +152,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       link: 'Pozrieť projekt',
       repo: 'Zdrojový kód',
       read_more: 'Prečítajte si viac o probléme, ktorý rieši',
+      index: 'Projekty na tejto stránke',
       problem: 'Problém',
       built: 'Čo sme postavili',
       outcome: 'Kde je dnes',
@@ -143,6 +177,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         outcome:
           'Je v prevádzke na chatbot.fei.stuba.sk a používa ju viac ako 15 000 študentov a zamestnancov.',
         partner: 'FEI STU (Fakulta elektrotechniky a informatiky STU v Bratislave)',
+        alt: 'Ilustrácia: odpoveď v chate, ktorá odkazuje na pasáže v dvoch zdrojových dokumentoch',
       },
       'language-analytics': {
         name: 'language-analytics',
@@ -150,7 +185,14 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         problem:
           'Glosár odborných termínov sa zvyčajne skladá ručne a pri každom termíne je ťažké overiť, odkiaľ pochádza a či je správny.',
         built:
-          'Aplikáciu, ktorá číta slovenské odborné dokumenty (PDF, DOCX, DOC, XLSX, HTML aj skeny cez OCR), nachádza v nich terminológiu a buduje schválený glosár s definíciami, anglickými ekvivalentmi a poddoménami. Každý termín odkazuje na dokument, stranu a presný rozsah znakov. Recenzent termíny schvaľuje, upravuje alebo zlučuje a kvalitu meriame voči zmrazeným zlatým datasetom.',
+          'Aplikáciu, ktorá číta slovenské odborné dokumenty, nachádza v nich terminológiu a buduje schválený glosár.',
+        builtPoints: [
+          'Číta PDF, DOCX, DOC, XLSX, HTML aj skeny cez OCR.',
+          'Záznamy glosára majú definície, anglické ekvivalenty a poddomény.',
+          'Každý termín odkazuje na dokument, stranu a presný rozsah znakov.',
+          'Recenzent termíny schvaľuje, upravuje alebo zlučuje.',
+          'Kvalitu meriame voči zmrazeným zlatým datasetom.',
+        ],
         outcome:
           'Repozitár obsahuje 193 zdrojových súborov v šiestich doménach. Projekt je verejný vrátane zdrojového kódu.',
         partner: 'EUBA (Ekonomická univerzita v Bratislave)',
@@ -172,10 +214,34 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         tagline: 'Jednoduchá evidencia odpracovaného času pre tímy na fakulte.',
         problem:
           'Výskumné tímy musia vykazovať hodiny na projekty, no tabuľky sa zaokrúhľujú, dopĺňajú spätne a na konci mesiaca sa ťažko kontrolujú.',
-        built:
-          'Webovú aplikáciu, v ktorej sa čas zapisuje ako rozsah od–do k úlohe, mesiac sa odovzdáva jedným krokom a hodiny sa dajú exportovať do CSV alebo XLSX. Má pripomienky, kalendárové kanály, auditný záznam a bezpečný prístup pre AI asistenta cez MCP s osobnými tokenmi.',
+        built: 'Webovú aplikáciu, v ktorej sa čas zapisuje ako rozsah od–do k úlohe.',
+        builtPoints: [
+          'Mesiac sa odovzdáva jedným krokom.',
+          'Hodiny sa dajú exportovať do CSV alebo XLSX.',
+          'Má pripomienky, kalendárové kanály a auditný záznam.',
+          'Bezpečný prístup pre AI asistenta cez MCP s osobnými tokenmi.',
+        ],
         outcome: 'Je dostupný v slovenčine, angličtine a ukrajinčine.',
         alt: 'Úvodná stránka Chronos: nadpis „Know where your working hours go“ a časová os so záznamami práce',
+      },
+      onetime: {
+        name: 'onetime',
+        tagline: 'Heslo alebo malý súbor pošlete odkazom, ktorý funguje iba raz.',
+        problem:
+          'Heslá a tokeny sa posielajú cez chat alebo e-mail a zostávajú tam čitateľné v histórii dlho po tom, čo ich niekto potreboval.',
+        built:
+          'Stránku, ktorá tajomstvo zašifruje v prehliadači a vráti odkaz, ktorý sa dá otvoriť iba raz. Bez účtov.',
+        builtPoints: [
+          'Šifrovanie AES-256-GCM. Kľúč je v časti odkazu za znakom #, ktorú prehliadače na server neposielajú.',
+          'Voliteľná prístupová fráza s jedným pokusom.',
+          'Server vydá zašifrované dáta a zmaže ich v jednom atomickom kroku.',
+          'Neotvorený text vyprší po 1 hodine, 1 dni alebo 7 dňoch, súbor po 1 hodine.',
+          'Krátke odkazy s kódom, ktorý sa dá prečítať nahlas, a generátor hesiel, tokenov a UUID.',
+          'Klient pre príkazový riadok v jednom súbore pre Node, kompatibilný s webovou stránkou.',
+        ],
+        outcome:
+          'Beží na onetimepass.pages.dev a dá sa prevádzkovať aj na vlastnom serveri. Aplikácia nenastavuje cookies, neukladá IP adresy a nenačítava nič z iných stránok. Zdrojový kód je verejný.',
+        alt: 'Úvodná stránka onetime: nadpis „Share a secret with a link that works once“ a formulár na vloženie tajomstva',
       },
     },
     home: {
@@ -186,10 +252,10 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     nav: 'Projects',
     title: 'Projects and research | Moonbloom Labs',
     description:
-      'An AI assistant for STU, terminology analysis with EUBA, satellite data without GIS and time tracking. Projects built by the Moonbloom Labs team.',
+      'An AI assistant for STU, terminology analysis with EUBA, satellite data without GIS, time tracking and one-time links for secrets. Projects built by the Moonbloom Labs team.',
     h1: 'Ideas that have bloomed',
     intro:
-      'Four projects you can check for yourself. Each one has a public page, and we say plainly what our team did.',
+      'Five projects you can check for yourself. Each one has a public page, and we say plainly what our team did.',
     role_team: 'Built by the Moonbloom Labs team',
     role_inhouse: 'Developed in-house at Moonbloom Labs in collaboration with EUBA',
     labels: {
@@ -199,6 +265,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       link: 'See the project',
       repo: 'Source code',
       read_more: 'Read more about the problem it solves',
+      index: 'Projects on this page',
       problem: 'The problem',
       built: 'What we built',
       outcome: 'Where it is today',
@@ -224,6 +291,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
           'It runs at chatbot.fei.stuba.sk and is used by more than 15,000 students and staff.',
         partner:
           'FEI STU (Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava)',
+        alt: 'Illustration: a chat answer that points to passages in two source documents',
       },
       'language-analytics': {
         name: 'language-analytics',
@@ -231,7 +299,14 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         problem:
           'A glossary of technical terms is usually put together by hand, and for each term it is hard to check where it came from and whether it is right.',
         built:
-          'An application that reads Slovak professional documents (PDF, DOCX, DOC, XLSX, HTML and scans through OCR), finds their terminology and builds an approved glossary with definitions, English equivalents and subdomains. Every term links to its document, page and exact character range. A reviewer approves, edits or merges terms, and quality is measured against frozen gold datasets.',
+          'An application that reads Slovak professional documents, finds their terminology and builds an approved glossary.',
+        builtPoints: [
+          'Reads PDF, DOCX, DOC, XLSX, HTML and scans through OCR.',
+          'Glossary entries carry definitions, English equivalents and subdomains.',
+          'Every term links to its document, page and exact character range.',
+          'A reviewer approves, edits or merges terms.',
+          'Quality is measured against frozen gold datasets.',
+        ],
         outcome:
           'Its repository includes 193 source files in six domains. The project is public, source code included.',
         partner: 'EUBA (Bratislava University of Economics and Business)',
@@ -253,10 +328,34 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         tagline: 'Plain time tracking for faculty teams.',
         problem:
           'Research teams have to report hours against projects, but spreadsheets get rounded, filled in after the fact and are hard to check at the end of the month.',
-        built:
-          'A web application where time is logged as a from–to range against a task, the month is submitted in one step and hours export to CSV or XLSX. It has reminders, calendar feeds, an audit log and safe access for an AI assistant through MCP with personal tokens.',
+        built: 'A web application where time is logged as a from–to range against a task.',
+        builtPoints: [
+          'The month is submitted in one step.',
+          'Hours export to CSV or XLSX.',
+          'It has reminders, calendar feeds and an audit log.',
+          'Safe access for an AI assistant through MCP with personal tokens.',
+        ],
         outcome: 'It is available in Slovak, English and Ukrainian.',
         alt: 'Chronos home page: the heading "Know where your working hours go" and a timeline of work entries',
+      },
+      onetime: {
+        name: 'onetime',
+        tagline: 'Share a password or a small file with a link that works once.',
+        problem:
+          'Passwords and tokens get sent through chat or email, where they stay readable in the history long after anyone needed them.',
+        built:
+          'A page that encrypts the secret in the browser and returns a link that opens only once. No accounts.',
+        builtPoints: [
+          'AES-256-GCM encryption. The key sits in the part of the link after the #, which browsers never send to the server.',
+          'An optional passphrase, with one try.',
+          'The server hands over the encrypted data and deletes it in one atomic step.',
+          'An unopened text expires after 1 hour, 1 day or 7 days, a file after 1 hour.',
+          'Short links with a code you can read aloud, and a generator for passwords, tokens and UUIDs.',
+          'A command-line client in a single Node file, compatible with the web page.',
+        ],
+        outcome:
+          'It runs at onetimepass.pages.dev and can also be self-hosted. The app sets no cookies, stores no IP addresses and loads nothing from other sites. The source code is public.',
+        alt: 'onetime home page: the heading "Share a secret with a link that works once" and a form for pasting the secret',
       },
     },
     home: {
@@ -267,10 +366,10 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     nav: 'Projekty',
     title: 'Projekty a výzkum | Moonbloom Labs',
     description:
-      'AI asistent pro STU, analýza terminologie s EUBA, satelitní data bez GIS a evidence času. Projekty, za kterými stojí tým Moonbloom Labs.',
+      'AI asistent pro STU, analýza terminologie s EUBA, satelitní data bez GIS, evidence času a jednorázové odkazy na hesla. Projekty, za kterými stojí tým Moonbloom Labs.',
     h1: 'Nápady, které už rozkvetly',
     intro:
-      'Čtyři projekty, na kterých si můžete ověřit, jak pracujeme. Každý má veřejnou stránku a u každého píšeme, jakou roli v něm měl náš tým.',
+      'Pět projektů, na kterých si můžete ověřit, jak pracujeme. Každý má veřejnou stránku a u každého píšeme, jakou roli v něm měl náš tým.',
     role_team: 'Za projektem stojí tým Moonbloom Labs',
     role_inhouse: 'Vznikl v Moonbloom Labs ve spolupráci s EUBA',
     labels: {
@@ -280,6 +379,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       link: 'Podívat se na projekt',
       repo: 'Zdrojový kód',
       read_more: 'Přečtěte si víc o problému, který řeší',
+      index: 'Projekty na této stránce',
       problem: 'Problém',
       built: 'Co jsme postavili',
       outcome: 'Kde je dnes',
@@ -304,6 +404,7 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         outcome:
           'Je v provozu na chatbot.fei.stuba.sk a používá ji více než 15 000 studentů a zaměstnanců.',
         partner: 'FEI STU (Fakulta elektrotechniky a informatiky STU v Bratislavě)',
+        alt: 'Ilustrace: odpověď v chatu, která odkazuje na pasáže ve dvou zdrojových dokumentech',
       },
       'language-analytics': {
         name: 'language-analytics',
@@ -311,7 +412,14 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         problem:
           'Glosář odborných termínů se obvykle skládá ručně a u každého termínu je těžké ověřit, odkud pochází a zda je správný.',
         built:
-          'Aplikaci, která čte slovenské odborné dokumenty (PDF, DOCX, DOC, XLSX, HTML i skeny přes OCR), nachází v nich terminologii a buduje schválený glosář s definicemi, anglickými ekvivalenty a subdoménami. Každý termín odkazuje na dokument, stranu a přesný rozsah znaků. Recenzent termíny schvaluje, upravuje nebo slučuje a kvalitu měříme vůči zmrazeným zlatým datasetům.',
+          'Aplikaci, která čte slovenské odborné dokumenty, nachází v nich terminologii a buduje schválený glosář.',
+        builtPoints: [
+          'Čte PDF, DOCX, DOC, XLSX, HTML i skeny přes OCR.',
+          'Záznamy glosáře mají definice, anglické ekvivalenty a subdomény.',
+          'Každý termín odkazuje na dokument, stranu a přesný rozsah znaků.',
+          'Recenzent termíny schvaluje, upravuje nebo slučuje.',
+          'Kvalitu měříme vůči zmrazeným zlatým datasetům.',
+        ],
         outcome:
           'Repozitář obsahuje 193 zdrojových souborů v šesti doménách. Projekt je veřejný včetně zdrojového kódu.',
         partner: 'EUBA (Ekonomická univerzita v Bratislavě)',
@@ -333,10 +441,34 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
         tagline: 'Jednoduchá evidence odpracovaného času pro týmy na fakultě.',
         problem:
           'Výzkumné týmy musí vykazovat hodiny na projekty, ale tabulky se zaokrouhlují, doplňují zpětně a na konci měsíce se těžko kontrolují.',
-        built:
-          'Webovou aplikaci, ve které se čas zapisuje jako rozsah od–do k úkolu, měsíc se odevzdává jedním krokem a hodiny lze exportovat do CSV nebo XLSX. Má připomínky, kalendářové kanály, auditní záznam a bezpečný přístup pro AI asistenta přes MCP s osobními tokeny.',
+        built: 'Webovou aplikaci, ve které se čas zapisuje jako rozsah od–do k úkolu.',
+        builtPoints: [
+          'Měsíc se odevzdává jedním krokem.',
+          'Hodiny lze exportovat do CSV nebo XLSX.',
+          'Má připomínky, kalendářové kanály a auditní záznam.',
+          'Bezpečný přístup pro AI asistenta přes MCP s osobními tokeny.',
+        ],
         outcome: 'Je dostupný ve slovenštině, angličtině a ukrajinštině.',
         alt: 'Úvodní stránka Chronos: nadpis „Know where your working hours go“ a časová osa se záznamy práce',
+      },
+      onetime: {
+        name: 'onetime',
+        tagline: 'Heslo nebo malý soubor pošlete odkazem, který funguje jen jednou.',
+        problem:
+          'Hesla a tokeny se posílají přes chat nebo e-mail a zůstávají tam čitelné v historii dlouho poté, co je někdo potřeboval.',
+        built:
+          'Stránku, která tajemství zašifruje v prohlížeči a vrátí odkaz, který lze otevřít jen jednou. Bez účtů.',
+        builtPoints: [
+          'Šifrování AES-256-GCM. Klíč je v části odkazu za znakem #, kterou prohlížeče na server neposílají.',
+          'Volitelná přístupová fráze s jedním pokusem.',
+          'Server vydá zašifrovaná data a smaže je v jednom atomickém kroku.',
+          'Neotevřený text vyprší po 1 hodině, 1 dni nebo 7 dnech, soubor po 1 hodině.',
+          'Krátké odkazy s kódem, který lze přečíst nahlas, a generátor hesel, tokenů a UUID.',
+          'Klient pro příkazový řádek v jednom souboru pro Node, kompatibilní s webovou stránkou.',
+        ],
+        outcome:
+          'Běží na onetimepass.pages.dev a lze ho provozovat i na vlastním serveru. Aplikace nenastavuje cookies, neukládá IP adresy a nenačítá nic z jiných stránek. Zdrojový kód je veřejný.',
+        alt: 'Úvodní stránka onetime: nadpis „Share a secret with a link that works once“ a formulář pro vložení tajemství',
       },
     },
     home: {
