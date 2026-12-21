@@ -472,6 +472,15 @@
     padding: 0 var(--space-3);
   }
 }
+/* Smallest phones (320 px): the SK/CS menu label and the wordmark must share one row. */
+@media (max-width: 22.4rem) {
+  .logo {
+    font-size: 1rem;
+  }
+  .menu > summary {
+    font-size: 0.9375rem;
+  }
+}
 
 /* Analytics consent banner: not modal, both choices equally prominent. */
 .consent {
