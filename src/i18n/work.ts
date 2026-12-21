@@ -7,10 +7,10 @@ export type WorkLocale = 'en' | 'sk' | 'cs';
 
 /** Display order; also the HTML anchor ids on the Projects page. */
 export const WORK_IDS = [
-  'language-analytics',
   'sentinel',
   'stubarag',
   'chronos',
+  'language-analytics',
   'onetime',
 ] as const;
 export type WorkId = (typeof WORK_IDS)[number];
@@ -211,14 +211,15 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       },
       chronos: {
         name: 'Chronos',
-        tagline: 'Jednoduchá evidencia odpracovaného času pre tímy na fakulte.',
+        tagline: 'Inteligentná evidencia práce a času pre projektové tímy.',
         problem:
-          'Výskumné tímy musia vykazovať hodiny na projekty, no tabuľky sa zaokrúhľujú, dopĺňajú spätne a na konci mesiaca sa ťažko kontrolujú.',
+          'Projektové tímy musia vykazovať hodiny na projekty, no tabuľky sa zaokrúhľujú, dopĺňajú spätne a na konci mesiaca sa ťažko kontrolujú.',
         built: 'Webovú aplikáciu, v ktorej sa čas zapisuje ako rozsah od–do k úlohe.',
         builtPoints: [
           'Mesiac sa odovzdáva jedným krokom.',
           'Hodiny sa dajú exportovať do CSV alebo XLSX.',
-          'Má pripomienky, kalendárové kanály a auditný záznam.',
+          'Prepojenie s GitHubom, kalendárom a e-mailom, notifikácie cez Discord.',
+          'Pripomienky a auditný záznam.',
           'Bezpečný prístup pre AI asistenta cez MCP s osobnými tokenmi.',
         ],
         outcome: 'Je dostupný v slovenčine, angličtine a ukrajinčine.',
@@ -325,14 +326,15 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       },
       chronos: {
         name: 'Chronos',
-        tagline: 'Plain time tracking for faculty teams.',
+        tagline: 'Smart work and time tracking for project teams.',
         problem:
-          'Research teams have to report hours against projects, but spreadsheets get rounded, filled in after the fact and are hard to check at the end of the month.',
+          'Project teams have to report hours against projects, but spreadsheets get rounded, filled in after the fact and are hard to check at the end of the month.',
         built: 'A web application where time is logged as a from–to range against a task.',
         builtPoints: [
           'The month is submitted in one step.',
           'Hours export to CSV or XLSX.',
-          'It has reminders, calendar feeds and an audit log.',
+          'Integrated with GitHub, calendar and email, with notifications in Discord.',
+          'Reminders and an audit log.',
           'Safe access for an AI assistant through MCP with personal tokens.',
         ],
         outcome: 'It is available in Slovak, English and Ukrainian.',
@@ -438,14 +440,15 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
       },
       chronos: {
         name: 'Chronos',
-        tagline: 'Jednoduchá evidence odpracovaného času pro týmy na fakultě.',
+        tagline: 'Chytrá evidence práce a času pro projektové týmy.',
         problem:
-          'Výzkumné týmy musí vykazovat hodiny na projekty, ale tabulky se zaokrouhlují, doplňují zpětně a na konci měsíce se těžko kontrolují.',
+          'Projektové týmy musí vykazovat hodiny na projekty, ale tabulky se zaokrouhlují, doplňují zpětně a na konci měsíce se těžko kontrolují.',
         built: 'Webovou aplikaci, ve které se čas zapisuje jako rozsah od–do k úkolu.',
         builtPoints: [
           'Měsíc se odevzdává jedním krokem.',
           'Hodiny lze exportovat do CSV nebo XLSX.',
-          'Má připomínky, kalendářové kanály a auditní záznam.',
+          'Propojení s GitHubem, kalendářem a e-mailem, notifikace přes Discord.',
+          'Připomínky a auditní záznam.',
           'Bezpečný přístup pro AI asistenta přes MCP s osobními tokeny.',
         ],
         outcome: 'Je dostupný ve slovenštině, angličtině a ukrajinštině.',
