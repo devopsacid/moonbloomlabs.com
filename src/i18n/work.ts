@@ -1,7 +1,8 @@
 // Projects page copy and data. Same pattern as blog-ui.ts: typed per locale, only the locales in
 // WORK_PATHS (src/i18n/routes.ts). Facts only from the projects' own public pages and READMEs.
 // cs: [needs native-speaker review]
-// onetime entry, builtPoints, labels.index and the stubarag alt (2026-12-21): sk and cs [need native-speaker review]
+// onetime entry, builtPoints, labels.index, the Chronos lines and the Agent Kováč entry (2026-12-21):
+// sk and cs [need native-speaker review]
 
 export type WorkLocale = 'en' | 'sk' | 'cs';
 
@@ -31,16 +32,23 @@ export const WORK_PROJECTS: Record<
   }
 > = {
   stubarag: {
-    url: 'https://chatbot.fei.stuba.sk/',
+    url: 'https://agentkovac.sk/',
+    image: { src: '/work/agent-kovac.webp', width: 1200, height: 750 },
     stack: [
-      'FastAPI',
-      'LangChain',
+      'OpenAI (GPT-5.1)',
+      'RAG',
       'LightRAG',
-      'MongoDB',
-      'Redis',
+      'Knowledge graph',
+      'Vector search',
+      'Graph database (MongoDB)',
+      'LangGraph',
+      'LangChain',
       'MCP',
+      'FastAPI',
+      'Redis semantic cache',
+      'Langfuse',
       'Vue',
-      'Keycloak',
+      'Keycloak (SSO)',
       'Kubernetes',
     ],
     icon: 'chatbots_ai_assistants',
@@ -51,7 +59,24 @@ export const WORK_PROJECTS: Record<
     url: 'https://devopsacid.github.io/language-analytics/',
     repo: 'https://github.com/devopsacid/language-analytics',
     image: { src: '/work/language-analytics.webp', width: 1200, height: 750 },
-    stack: ['OCR', 'LLM'],
+    stack: [
+      'OpenAI',
+      'RAG',
+      'Vector search',
+      'Web and document scraping',
+      'Data analysis',
+      'FastAPI',
+      'LangGraph',
+      'MongoDB',
+      'Redis + Dramatiq',
+      'Stanza (Slovak NLP)',
+      'Tesseract OCR',
+      'React + TypeScript',
+      'Vite',
+      'Tailwind',
+      'TanStack Query',
+      'Recharts',
+    ],
     icon: 'glossary',
     blogKey: 'measuring-terminology-extraction',
     inhouse: true,
@@ -167,34 +192,48 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     },
     projects: {
       stubarag: {
-        name: 'STU AI Platform (STUBARAG)',
+        name: 'Agent Kováč (STU AI Platform)',
         role: 'Mentoring a vedenie tímu na univerzite',
-        tagline: 'AI asistent, ktorý odpovedá z univerzitných informácií.',
+        tagline:
+          'AI asistent, ktorý odpovedá študentom aj zamestnancom z webu a dokumentov ich školy, s odkazom na zdroj.',
         problem:
-          'Študenti aj zamestnanci hľadajú odpovede v desiatkach dokumentov, smerníc a webov fakulty. Bežné vyhľadávanie vráti zoznam súborov, nie odpoveď.',
+          'Študijné oddelenia odpovedajú e-mailom aj telefonicky stále na tie isté otázky, najmä na začiatku semestra. Odpovede sú roztrúsené po weboch, v PDF dokumentoch (aj naskenovaných) a v interných smerniciach a často nie je jasné, odkiaľ odpoveď pochádza a či platí pre vašu fakultu.',
         built:
-          'RAG platformu, ktorá najprv vyhľadá relevantné pasáže v univerzitných zdrojoch a až potom z nich napíše odpoveď. Funguje cez webový chat aj Discord, s prihlásením univerzitným účtom.',
+          'Grafovú RAG platformu, ktorá zo schválených univerzitných zdrojov postaví znalostný graf a odpovedá z neho, vždy s odkazom na zdroj.',
+        builtPoints: [
+          'Dokumenty (PDF, DOCX, skeny), FAQ a povolené webové stránky spracuje LightRAG, ktorý pomocou modelov OpenAI z nich vytiahne entity a vzťahy do znalostného grafu. Web pravidelne prechádza znova.',
+          'Každá odpoveď spája vektorové vyhľadávanie s vyhľadávaním v grafe, zobrazuje sa priebežne a odkazuje na dokumenty, z ktorých vychádza. Sémantická cache v Redise odpovedá na opakované otázky rýchlejšie.',
+          'Verejné znalosti pre študentov, interné len pre prihlásených zamestnancov, cez univerzitné jednotné prihlásenie (Keycloak) a roly.',
+          'MCP nástroje pre rozvrhy, jedálne lístky, študentský kalendár a navigáciu po budove medzi miestnosťami.',
+          'Akčné karty: asistent navrhne zmenu v kalendári alebo v profile a študent ju potvrdí skôr, než sa čokoľvek zmení.',
+          'Administrácia obsahu, prehľad konverzácií, hodnotenia od používateľov a správy o kvalite v porovnaní s overenými odpoveďami, s každým krokom zaznamenaným v Langfuse.',
+          'Chat vo webovej aplikácii aj v Discorde, po slovensky, anglicky a ukrajinsky.',
+        ],
         outcome:
-          'Je v prevádzke na chatbot.fei.stuba.sk a používa ju viac ako 15 000 študentov a zamestnancov.',
-        partner: 'FEI STU (Fakulta elektrotechniky a informatiky STU v Bratislave)',
-        alt: 'Ilustrácia: odpoveď v chate, ktorá odkazuje na pasáže v dvoch zdrojových dokumentoch',
+          'Je v prevádzke na Slovenskej technickej univerzite v Bratislave, na univerzitnej úrovni aj na fakultách FEI, FAD a SvF: štyri nasadenia na jednej platforme, ktoré používa viac ako 15 000 študentov a zamestnancov.',
+        partner:
+          'STU (Slovenská technická univerzita v Bratislave): univerzitná úroveň a fakulty FEI, FAD a SvF',
+        alt: 'Úvodná stránka Agenta Kováča: nadpis „AI asistent pre školy, ktorý odpovedá z vašich materiálov“ a odpoveď v chate s odkazom na študijný poriadok a návody pre študentov',
       },
       'language-analytics': {
         name: 'language-analytics',
-        tagline: 'Terminológia zo slovenských odborných dokumentov, dohľadateľná až po stranu.',
+        tagline:
+          'Výskum slovenského odborného jazyka: terminológia z dokumentov, dohľadateľná až po stranu.',
         problem:
           'Glosár odborných termínov sa zvyčajne skladá ručne a pri každom termíne je ťažké overiť, odkiaľ pochádza a či je správny.',
         built:
-          'Aplikáciu, ktorá číta slovenské odborné dokumenty, nachádza v nich terminológiu a buduje schválený glosár.',
+          'Výskumnú aplikáciu, ktorá číta slovenské odborné dokumenty, nachádza v nich terminológiu a buduje schválený glosár.',
         builtPoints: [
-          'Číta PDF, DOCX, DOC, XLSX, HTML aj skeny cez OCR.',
-          'Záznamy glosára majú definície, anglické ekvivalenty a poddomény.',
-          'Každý termín odkazuje na dokument, stranu a presný rozsah znakov.',
-          'Recenzent termíny schvaľuje, upravuje alebo zlučuje.',
-          'Kvalitu meriame voči zmrazeným zlatým datasetom.',
+          'Dokumenty získava nahraním aj scrapovaním webu a dokumentov a číta PDF, DOCX, DOC, XLSX, HTML aj skeny cez OCR.',
+          'Kandidátov na termíny najprv ohodnotí slovenská NLP (Stanza) a štatistika; až potom model OpenAI roztriedi užší výber a napíše definície, anglické ekvivalenty a poddomény.',
+          'Každý termín odkazuje na dokument, stranu a presný rozsah znakov a recenzent ho schváli, upraví alebo zlúči.',
+          'Hybridné vyhľadávanie spája vektorové vyhľadávanie nad embeddingmi s fulltextovým.',
+          'RAG chatový asistent odpovedá z dokumentov a cituje ich.',
+          'Analýza dát: prehľad metrík korpusu a terminológie, s kvalitou meranou voči zmrazeným zlatým datasetom.',
+          'Frontend: jednostránková aplikácia v Reacte a TypeScripte (Vite, Tailwind, TanStack Query, Recharts) na nahrávanie, prehliadanie termínov, frontu na recenziu, vyhľadávanie, asistenta a analytiku, nad backendom vo FastAPI.',
         ],
         outcome:
-          'Repozitár obsahuje 193 zdrojových súborov v šiestich doménach. Projekt je verejný vrátane zdrojového kódu.',
+          'Repozitár obsahuje 193 zdrojových súborov v šiestich doménach a z práce vznikol vedecký článok o meraní extrakcie terminológie v slovenčine, ktorý je v recenznom konaní. Projekt je verejný vrátane zdrojového kódu.',
         partner: 'EUBA (Ekonomická univerzita v Bratislave)',
         alt: 'Úvodná stránka language-analytics: úryvok zákona so zvýrazneným termínom a schválený záznam glosára s odkazom na stranu a rozsah znakov',
       },
@@ -281,35 +320,48 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     },
     projects: {
       stubarag: {
-        name: 'STU AI Platform (STUBARAG)',
+        name: 'Agent Kováč (STU AI Platform)',
         role: 'Mentoring and leading the university team',
-        tagline: 'An AI assistant that answers from university information.',
+        tagline:
+          'An AI assistant that answers students and staff from their school’s own web pages and documents, with a link to the source.',
         problem:
-          'Students and staff look for answers across dozens of faculty documents, regulations and web pages. Ordinary search returns a list of files, not an answer.',
+          'Study offices answer the same questions by email and phone again and again, above all at the start of a semester. The answers are scattered across web pages, PDFs (some of them scanned) and internal regulations, and it is often unclear where an answer comes from and whether it applies to your faculty.',
         built:
-          'A RAG platform that first finds the relevant passages in university sources and only then writes an answer from them. It works through a web chat and Discord, with sign-in through the university account.',
+          'A graph RAG platform that turns approved university sources into a knowledge graph and answers from it, always citing the source.',
+        builtPoints: [
+          'Documents (PDF, DOCX, scans), FAQs and allowlisted web pages are ingested into LightRAG, which uses OpenAI models to extract entities and relations into a knowledge graph. The web is re-crawled on a schedule.',
+          'Each answer combines vector search with graph lookups, streams in as it is written and links to the documents it relies on. A Redis semantic cache answers repeated questions faster.',
+          'Public knowledge for students, internal knowledge only for signed-in staff, through university single sign-on (Keycloak) and roles.',
+          'MCP tools for timetables, canteen menus, the student calendar and indoor navigation between rooms.',
+          'Action cards: the assistant proposes a change to the calendar or profile, and the student confirms it before anything changes.',
+          'An admin panel for content, conversation review, user ratings and quality reports against verified answers, with every step traced in Langfuse.',
+          'Chat in a web app and on Discord, in Slovak, English and Ukrainian.',
+        ],
         outcome:
-          'It runs at chatbot.fei.stuba.sk and is used by more than 15,000 students and staff.',
+          'It runs at the Slovak University of Technology in Bratislava, university-wide and at the FEI, FAD and SvF faculties: four deployments on one platform, used by more than 15,000 students and staff.',
         partner:
-          'FEI STU (Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava)',
-        alt: 'Illustration: a chat answer that points to passages in two source documents',
+          'STU (Slovak University of Technology in Bratislava): university-wide and the FEI, FAD and SvF faculties',
+        alt: 'Agent Kováč home page: the heading “AI assistant for schools that answers from your materials” and a chat answer that cites the study regulations and the school’s student guides',
       },
       'language-analytics': {
         name: 'language-analytics',
-        tagline: 'Terminology from Slovak professional documents, traceable to the page.',
+        tagline:
+          'Research on Slovak professional language: terminology from documents, traceable to the page.',
         problem:
           'A glossary of technical terms is usually put together by hand, and for each term it is hard to check where it came from and whether it is right.',
         built:
-          'An application that reads Slovak professional documents, finds their terminology and builds an approved glossary.',
+          'A research application that reads Slovak professional documents, finds their terminology and builds an approved glossary.',
         builtPoints: [
-          'Reads PDF, DOCX, DOC, XLSX, HTML and scans through OCR.',
-          'Glossary entries carry definitions, English equivalents and subdomains.',
-          'Every term links to its document, page and exact character range.',
-          'A reviewer approves, edits or merges terms.',
-          'Quality is measured against frozen gold datasets.',
+          'Collects documents by upload and by web and document scraping, and reads PDF, DOCX, DOC, XLSX, HTML and scans through OCR.',
+          'Scores term candidates with Slovak NLP (Stanza) and statistics first; only then does an OpenAI model classify the shortlist and write definitions, English equivalents and subdomains.',
+          'Every term links to its document, page and exact character range, and a reviewer approves, edits or merges it.',
+          'Hybrid search combines vector search over embeddings with full-text search.',
+          'A RAG chat assistant answers from the documents and cites them.',
+          'Data analysis: a dashboard of corpus and terminology metrics, with quality measured against frozen gold datasets.',
+          'Frontend: a React and TypeScript single-page app (Vite, Tailwind, TanStack Query, Recharts) for upload, term browsing, the review queue, search, the assistant and analytics, on a FastAPI backend.',
         ],
         outcome:
-          'Its repository includes 193 source files in six domains. The project is public, source code included.',
+          'Its repository includes 193 source files in six domains, and the work led to a research paper on measuring terminology extraction in Slovak, now under peer review. The project is public, source code included.',
         partner: 'EUBA (Bratislava University of Economics and Business)',
         alt: 'language-analytics home page: a passage of Slovak law with a highlighted term and an approved glossary entry citing the page and character range',
       },
@@ -396,34 +448,48 @@ export const WORK_UI: Record<WorkLocale, WorkUi> = {
     },
     projects: {
       stubarag: {
-        name: 'STU AI Platform (STUBARAG)',
+        name: 'Agent Kováč (STU AI Platform)',
         role: 'Mentoring a vedení týmu na univerzitě',
-        tagline: 'AI asistent, který odpovídá z univerzitních informací.',
+        tagline:
+          'AI asistent, který odpovídá studentům i zaměstnancům z webu a dokumentů jejich školy, s odkazem na zdroj.',
         problem:
-          'Studenti i zaměstnanci hledají odpovědi v desítkách dokumentů, směrnic a webů fakulty. Běžné vyhledávání vrátí seznam souborů, ne odpověď.',
+          'Studijní oddělení odpovídají e-mailem i telefonicky stále na tytéž otázky, hlavně na začátku semestru. Odpovědi jsou roztroušené po webech, v PDF dokumentech (i naskenovaných) a v interních směrnicích a často není jasné, odkud odpověď pochází a zda platí pro vaši fakultu.',
         built:
-          'RAG platformu, která nejprve vyhledá relevantní pasáže v univerzitních zdrojích a teprve potom z nich napíše odpověď. Funguje přes webový chat i Discord, s přihlášením univerzitním účtem.',
+          'Grafovou RAG platformu, která ze schválených univerzitních zdrojů postaví znalostní graf a odpovídá z něj, vždy s odkazem na zdroj.',
+        builtPoints: [
+          'Dokumenty (PDF, DOCX, skeny), FAQ a povolené webové stránky zpracuje LightRAG, který pomocí modelů OpenAI vytáhne entity a vztahy do znalostního grafu. Web pravidelně prochází znovu.',
+          'Každá odpověď spojuje vektorové vyhledávání s vyhledáváním v grafu, zobrazuje se průběžně a odkazuje na dokumenty, ze kterých vychází. Sémantická cache v Redisu odpovídá na opakované otázky rychleji.',
+          'Veřejné znalosti pro studenty, interní jen pro přihlášené zaměstnance, přes univerzitní jednotné přihlášení (Keycloak) a role.',
+          'MCP nástroje pro rozvrhy, jídelní lístky, studentský kalendář a navigaci po budově mezi místnostmi.',
+          'Akční karty: asistent navrhne změnu v kalendáři nebo v profilu a student ji potvrdí dřív, než se cokoli změní.',
+          'Administrace obsahu, přehled konverzací, hodnocení od uživatelů a zprávy o kvalitě ve srovnání s ověřenými odpověďmi, s každým krokem zaznamenaným v Langfuse.',
+          'Chat ve webové aplikaci i na Discordu, slovensky, anglicky a ukrajinsky.',
+        ],
         outcome:
-          'Je v provozu na chatbot.fei.stuba.sk a používá ji více než 15 000 studentů a zaměstnanců.',
-        partner: 'FEI STU (Fakulta elektrotechniky a informatiky STU v Bratislavě)',
-        alt: 'Ilustrace: odpověď v chatu, která odkazuje na pasáže ve dvou zdrojových dokumentech',
+          'Je v provozu na Slovenské technické univerzitě v Bratislavě, na univerzitní úrovni i na fakultách FEI, FAD a SvF: čtyři nasazení na jedné platformě, která používá více než 15 000 studentů a zaměstnanců.',
+        partner:
+          'STU (Slovenská technická univerzita v Bratislavě): univerzitní úroveň a fakulty FEI, FAD a SvF',
+        alt: 'Úvodní stránka Agenta Kováče: nadpis „AI asistent pre školy, ktorý odpovedá z vašich materiálov“ a odpověď v chatu s odkazem na studijní řád a návody pro studenty',
       },
       'language-analytics': {
         name: 'language-analytics',
-        tagline: 'Terminologie ze slovenských odborných dokumentů, dohledatelná až po stranu.',
+        tagline:
+          'Výzkum slovenského odborného jazyka: terminologie z dokumentů, dohledatelná až po stranu.',
         problem:
           'Glosář odborných termínů se obvykle skládá ručně a u každého termínu je těžké ověřit, odkud pochází a zda je správný.',
         built:
-          'Aplikaci, která čte slovenské odborné dokumenty, nachází v nich terminologii a buduje schválený glosář.',
+          'Výzkumnou aplikaci, která čte slovenské odborné dokumenty, nachází v nich terminologii a buduje schválený glosář.',
         builtPoints: [
-          'Čte PDF, DOCX, DOC, XLSX, HTML i skeny přes OCR.',
-          'Záznamy glosáře mají definice, anglické ekvivalenty a subdomény.',
-          'Každý termín odkazuje na dokument, stranu a přesný rozsah znaků.',
-          'Recenzent termíny schvaluje, upravuje nebo slučuje.',
-          'Kvalitu měříme vůči zmrazeným zlatým datasetům.',
+          'Dokumenty získává nahráním i scrapováním webu a dokumentů a čte PDF, DOCX, DOC, XLSX, HTML i skeny přes OCR.',
+          'Kandidáty na termíny nejprve ohodnotí slovenská NLP (Stanza) a statistika; teprve potom model OpenAI roztřídí užší výběr a napíše definice, anglické ekvivalenty a subdomény.',
+          'Každý termín odkazuje na dokument, stranu a přesný rozsah znaků a recenzent ho schválí, upraví nebo sloučí.',
+          'Hybridní vyhledávání spojuje vektorové vyhledávání nad embeddingy s fulltextovým.',
+          'RAG chatovací asistent odpovídá z dokumentů a cituje je.',
+          'Analýza dat: přehled metrik korpusu a terminologie, s kvalitou měřenou vůči zmrazeným zlatým datasetům.',
+          'Frontend: jednostránková aplikace v Reactu a TypeScriptu (Vite, Tailwind, TanStack Query, Recharts) pro nahrávání, procházení termínů, frontu k recenzi, vyhledávání, asistenta a analytiku, nad backendem ve FastAPI.',
         ],
         outcome:
-          'Repozitář obsahuje 193 zdrojových souborů v šesti doménách. Projekt je veřejný včetně zdrojového kódu.',
+          'Repozitář obsahuje 193 zdrojových souborů v šesti doménách a z práce vznikl vědecký článek o měření extrakce terminologie ve slovenštině, který je v recenzním řízení. Projekt je veřejný včetně zdrojového kódu.',
         partner: 'EUBA (Ekonomická univerzita v Bratislavě)',
         alt: 'Úvodní stránka language-analytics: úryvek zákona se zvýrazněným termínem a schválený záznam glosáře s odkazem na stranu a rozsah znaků',
       },
