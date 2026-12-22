@@ -15,7 +15,7 @@ The site is an Astro static build (`dist/`) plus one PHP handler (`/api/contact.
 | ------------------------ | -------------------------------------------------------------------------------------------- |
 | Upload host              | `ftp.moonbloomlabs.com`, SFTP port 22 (mod_sftp)                                             |
 | Host key                 | ED25519 `SHA256:TOrowKXddlznHLJ/cqXuGxcK8azFsE7dilCbrrvwZDs`, pinned in `~/.ssh/known_hosts` |
-| SFTP login               | `web.moonbloomlabs.com` (not the pass entry name)                                            |
+| SFTP login               | `web.moonbloomlabs.com` by default; override with `SFTP_USER=` (2026-12-22 deploy used `boris.moonbloomlabs.com`) |
 | Password                 | `pass show www.moonbloomlabs.com`, line 1                                                    |
 | Docroot                  | `moonbloomlabs.com/web/` (chrooted home: `/` = `~`)                                          |
 | Config (outside docroot) | `moonbloomlabs.com/config.php`, from `server/config.example.php`, never committed            |

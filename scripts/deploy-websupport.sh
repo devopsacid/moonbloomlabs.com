@@ -25,7 +25,7 @@
 set -euo pipefail
 
 SFTP_HOST="ftp.moonbloomlabs.com"
-SFTP_USER="web.moonbloomlabs.com"
+SFTP_USER="${SFTP_USER:-web.moonbloomlabs.com}"
 PASS_ENTRY="www.moonbloomlabs.com"
 REMOTE_BASE="moonbloomlabs.com"                 # relative to home
 SITE_URL="moonbloomlabs.com"
@@ -149,7 +149,7 @@ unset password
 # Common options emitted for every curl config group.
 common_opts() {
   printf 'netrc-file = %s\n' "$(cfgq "$netrc")"
-  printf 'ftp-create-dirs\nshow-error\nsilent\nfail\nconnect-timeout = 20\nretry = 2\n'
+  printf 'ftp-create-dirs\nshow-error\nsilent\nfail\nconnect-timeout = 20\nretry = 2\nfail-early\n'
 }
 
 group=0
