@@ -13,6 +13,9 @@ export const BLOG_UI: Record<
     published: string;
     related: string;
     draft: string;
+    /** Topic filter on the index: group label and the "all topics" chip. */
+    filter: string;
+    all: string;
   }
 > = {
   en: {
@@ -25,6 +28,8 @@ export const BLOG_UI: Record<
     published: 'Published',
     related: 'Related service',
     draft: 'Draft, not published',
+    filter: 'Show posts on',
+    all: 'All topics',
   },
   cs: {
     nav: 'Blog',
@@ -36,6 +41,8 @@ export const BLOG_UI: Record<
     published: 'Publikováno',
     related: 'Související služba',
     draft: 'Koncept, nepublikováno',
+    filter: 'Zobrazit články k tématu',
+    all: 'Všechna témata',
   },
   sk: {
     nav: 'Blog',
@@ -47,6 +54,8 @@ export const BLOG_UI: Record<
     published: 'Publikované',
     related: 'Súvisiaca služba',
     draft: 'Koncept, nepublikované',
+    filter: 'Zobraziť články k téme',
+    all: 'Všetky témy',
   },
   de: {
     nav: 'Blog',
@@ -58,6 +67,8 @@ export const BLOG_UI: Record<
     published: 'Veröffentlicht',
     related: 'Passende Leistung',
     draft: 'Entwurf, nicht veröffentlicht',
+    filter: 'Beiträge zum Thema',
+    all: 'Alle Themen',
   },
   es: {
     nav: 'Blog',
@@ -69,5 +80,7 @@ export const BLOG_UI: Record<
     published: 'Publicado',
     related: 'Servicio relacionado',
     draft: 'Borrador, no publicado',
+    filter: 'Artículos sobre',
+    all: 'Todos los temas',
   },
 };

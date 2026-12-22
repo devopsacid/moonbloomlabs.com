@@ -383,9 +383,10 @@
 .portrait__frame img {
   object-fit: cover;
 }
+/* Team: each person is a box, same as the project boxes. */
 .team {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-5);
 }
 @media (min-width: 48rem) {
   .team {
@@ -393,15 +394,27 @@
   }
 }
 .team .portrait__frame {
-  width: min(100%, 16rem);
-  margin-bottom: var(--space-5);
+  width: min(100%, 14rem);
+  margin-bottom: var(--space-2);
 }
-.team__role {
-  margin-bottom: var(--space-4);
-  color: var(--fg-muted);
+.team .badge {
+  align-self: flex-start;
 }
-.team__links {
-  margin-top: var(--space-4);
+.team .btn-row {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+.team .btn {
+  overflow-wrap: anywhere;
+}
+.principles {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 48rem) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .portrait figcaption {
   margin-top: var(--space-3);
@@ -831,15 +844,97 @@
 }
 
 /* Blog */
-.post-list > li + li {
-  margin-top: var(--space-8);
+/* Topic filter: pills like the project index, shown only once the script runs. */
+.topic-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
-.post-list h2 {
+.topic-filter[hidden] {
+  display: none;
+}
+.topic-filter button {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.topic-filter button:hover {
+  border-color: var(--link);
+}
+.topic-filter button[aria-pressed='true'] {
+  background: var(--color-night-950);
+  border-color: var(--color-night-950);
+  color: var(--color-white);
+}
+.post-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+.post-grid > li[hidden] {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .post-grid > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+.post-box,
+.team > .box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.post-box {
+  position: relative;
+}
+.post-box:hover,
+.post-box:focus-within {
+  border-color: var(--link);
+}
+.post-box .box__title {
+  align-items: start;
   font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
   font-weight: 500;
 }
-.post-list p {
-  margin-top: var(--space-2);
+.post-box .box__title a {
+  color: var(--color-night-950);
+  text-decoration: none;
+}
+.post-box .box__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.post-box .box__title a:hover {
+  text-decoration: underline;
+}
+.post-box--lead .box__title {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+}
+.post-box--lead .box__title,
+.post-box--lead > p {
+  max-width: 44rem;
+}
+.box > .post-box__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  font-size: var(--text-small);
 }
 .post > * + * {
   margin-top: var(--space-4);

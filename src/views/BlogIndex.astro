@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Bloom from '../components/art/Bloom.astro';
+import { getDictionary } from '../i18n';
 import { BLOG_UI } from '../i18n/blog-ui';
 import { posts } from '../lib/blog';
 import { webPage } from '../lib/schema-org';
 import { SITE_URL, SHOW_DRAFTS } from '../config/site';
-import { BLOG_PATHS, type Locale, type PageRef } from '../i18n/routes';
+import { BLOG_PATHS, type Locale, type PageRef, type ServiceKey } from '../i18n/routes';
 
 interface Props {
   locale: Locale;
@@ -13,6 +15,10 @@ interface Props {
 const { locale, pageRef } = Astro.props;
 const ui = BLOG_UI[locale];
 const list = posts([locale], SHOW_DRAFTS);
+// Topic names come from the service cards, so a topic reads the same as on Services.
+const cards = getDictionary(locale).home.services.cards;
+const topic = (k?: ServiceKey) => cards.find((c) => c.key === k)?.title;
+const topics = [...new Set(list.map((p) => p.service).filter((s) => !!s))] as ServiceKey[];
 const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
 ---
 
@@ -33,20 +39,42 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
   </section>
   <section class="section surface-dawn" style="padding-top: var(--space-8)">
     <div class="container">
-      <ul class="post-list reading" role="list">
-        {list.map((p) => (
-          <li>
-            <h2>
-              <a href={p.path}>{p.title}</a>
-            </h2>
-            <p class="small muted">
-              <time datetime={p.date}>{fmt.format(new Date(p.date))}</time>
-              {p.draft && <> · {ui.draft}</>}
-            </p>
-            <p>{p.description}</p>
+      {topics.length > 1 && (
+        <div class="topic-filter" data-filter role="group" aria-label={ui.filter} hidden>
+          <button type="button" data-value="" aria-pressed="true">
+            {ui.all}
+          </button>
+          {topics.map((t) => (
+            <button type="button" data-value={t} aria-pressed="false">
+              {topic(t)}
+            </button>
+          ))}
+        </div>
+      )}
+      <ul class="post-grid" role="list" data-filter-list>
+        {list.map((p, i) => (
+          <li data-kind={p.service ?? ''}>
+            <article class:list={['box', 'post-box', i === 0 && 'post-box--lead']}>
+              <h2 class="box__title">
+                <Bloom
+                  state={i === 0 ? 'open' : 'half'}
+                  stem={false}
+                  stroke={5}
+                  class="box__glyph"
+                />
+                <a href={p.path}>{p.title}</a>
+              </h2>
+              <p>{p.description}</p>
+              <p class="post-box__meta">
+                <time datetime={p.date}>{fmt.format(new Date(p.date))}</time>
+                {topic(p.service) && <span class="badge">{topic(p.service)}</span>}
+                {p.draft && <span class="badge">{ui.draft}</span>}
+              </p>
+            </article>
           </li>
         ))}
       </ul>
     </div>
   </section>
+  <script src="../scripts/filter.ts"></script>
 </Base>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Horizon from '../components/art/Horizon.astro';
 import AboutArt from '../components/art/AboutArt.astro';
+import Bloom from '../components/art/Bloom.astro';
 import { getDictionary } from '../i18n';
 import { people, webPage } from '../lib/schema-org';
 import { SITE_URL, TEAM } from '../config/site';
@@ -13,6 +14,8 @@ interface Props {
 const { locale } = Astro.props;
 const d = getDictionary(locale);
 const a = d.about;
+// Principles: the same seed, half, open glyphs as the story boxes on Projects.
+const glyphs = ['seed', 'half', 'half', 'open'] as const;
 const url = `${SITE_URL}${pagePath(locale, 'about')}`;
 ---
 
@@ -52,7 +55,7 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
         {TEAM.map((m) => {
           const p = a.team.people[m.key];
           return (
-            <li class="team__member">
+            <li class="box team__member">
               <div class="portrait__frame">
                 <img
                   src={m.photo}
@@ -64,18 +67,27 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
                 />
               </div>
               <h3>{m.name}</h3>
-              <p class="team__role">{p.role}</p>
-              <div class="stack">
-                {p.body.map((t) => (
-                  <p>{t}</p>
-                ))}
-              </div>
-              <p class="team__links">
-                <a href={`mailto:${m.email}`}>{m.email}</a> ·{' '}
-                <a href={m.linkedin} rel="me noopener">
-                  LinkedIn
+              <p class="badge">{p.role}</p>
+              {p.body.map((t) => (
+                <p>{t}</p>
+              ))}
+              {m.knowsAbout.length > 0 && (
+                <ul class="chips" role="list">
+                  {m.knowsAbout.map((k) => (
+                    <li class="chip" lang="en">
+                      {k}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div class="btn-row">
+                <a class="btn btn--secondary" href={`mailto:${m.email}`}>
+                  {m.email}
                 </a>
-              </p>
+                <a class="btn btn--secondary" href={m.linkedin} rel="me noopener">
+                  LinkedIn<span class="sr-only">: {m.name}</span>
+                </a>
+              </div>
             </li>
           );
         })}
@@ -87,10 +99,13 @@ const url = `${SITE_URL}${pagePath(locale, 'about')}`;
       <div class="section-head">
         <h2 id="principles-title">{a.principles.title}</h2>
       </div>
-      <ul class="pillars pillars--2" role="list">
-        {a.principles.items.map((p) => (
-          <li class="pillar">
-            <h3>{p.title}</h3>
+      <ul class="principles" role="list">
+        {a.principles.items.map((p, i) => (
+          <li class="box">
+            <h3 class="box__title">
+              <Bloom state={glyphs[i] ?? 'open'} stem={false} stroke={5} class="box__glyph" />
+              {p.title}
+            </h3>
             <p>{p.body}</p>
           </li>
         ))}
